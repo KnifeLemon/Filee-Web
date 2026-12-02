@@ -276,13 +276,13 @@ ${scripts}
 }
 
 /**
- * The language menu: a globe and the current language that open a list of every language with its flag. The header
+ * The language menu: a globe and the current language that open a list of every language by its own name. The header
  * and the footer use the same one (extra: a class for the footer's, which opens upwards, see styles.css).
  */
 function languageMenu(t, languages, alternates, extra = '') {
   return `<details class="lang-menu${extra ? ` ${extra}` : ''}">
         <summary aria-label="${escape(t.nav.language)}">${icon('globe')}<span>${escape(t.name)}</span></summary>
-        <ul>${languages.map(l => `<li><a href="${alternates[l.lang]}" hreflang="${l.htmlLang}" lang="${l.htmlLang}"${l.lang === t.lang ? ' aria-current="page"' : ''}><img class="flag" src="/media/flags/${l.flag}.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>${escape(l.name)}</span></a></li>`).join('')}</ul>
+        <ul>${languages.map(l => `<li><a href="${alternates[l.lang]}" hreflang="${l.htmlLang}" lang="${l.htmlLang}"${l.lang === t.lang ? ' aria-current="page"' : ''}><span>${escape(l.name)}</span></a></li>`).join('')}</ul>
       </details>`;
 }
 
