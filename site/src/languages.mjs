@@ -166,6 +166,12 @@ export const LANGUAGES = [
     list: { sep: ', ', last: ' ба ' }, size: 'ойролцоогоор {mb} MB', paren: ' ({size})',
     engineFor: '{name} – {what}{size}', engineSep: '; ',
   },
+  {
+    lang: 'uk', path: '/uk/', htmlLang: 'uk', ogLocale: 'uk_UA', name: 'Українська', englishName: 'Ukrainian',
+    match: ['uk'], aliases: ['/ua', '/ua/*'], font: 'inter', media: 'en', snippet: { title: 70, description: 160 },
+    list: { sep: ', ', last: ' і ' }, size: 'близько {mb} МБ', paren: ' ({size})',
+    engineFor: '{name} — {what}{size}', engineSep: '; ',
+  },
 ];
 
 /** Language codes in page order. */
