@@ -21,7 +21,7 @@ export const DOWNLOAD = `${REPO}/releases/latest`;
 export const STORE = 'https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=site&mode=full';
 const STORE_BADGE_WIDTH = { tr: 180, de: 183 }; // the others are 161 × 44
 // Languages without a badge of their own in public/media/badges/ms-store show the English one.
-const STORE_BADGE_LANG = { mn: 'en' };
+const STORE_BADGE_LANG = { mn: 'en', uk: 'en' };
 
 /** Filee's AlternativeTo page (footer badge; the badge SVGs are kept in public/media/badges, the CSP allows no other hosts). */
 /**
