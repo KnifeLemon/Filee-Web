@@ -218,6 +218,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF è lo standard per condividere documenti che devono apparire uguali ovunque. Font, impaginazione e immagini sono fissi e si apre su qualsiasi dispositivo. Proprio per questo i PDF sono difficili da modificare.`],
   [`one page`, `una pagina`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `ogni tabella diventa un foglio a sé; il testo fuori dalle tabelle viene omesso`],
 
   // Documents
   [`Documents`, `Documenti`],
@@ -342,6 +343,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI è il contenitore video di Microsoft degli anni '90. Videocamere, fotocamere più vecchie e archivi contengono ancora file AVI, spesso grandi e poco supportati sui telefoni.`],
   [`one still frame or every frame`, `un fotogramma o ogni fotogramma`],
+  [`DVD-Video disc images without copy protection`, `immagini di dischi DVD-Video senza protezione dalla copia`],
 
   // Audio
   [`Audio`, `Audio`],
@@ -378,6 +380,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `Sottotitoli SAMI (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) è il formato di sottotitoli di Microsoft simile all'HTML. In Corea è ancora il classico file di sottotitoli, spesso salvato nella vecchia codifica CP949 che i lettori più recenti mostrano come testo illeggibile.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `il testo delle immagini viene riconosciuto con Tesseract, o con Apple Vision su Mac`],
 
   // Archives
   [`Archives`, `Archivi`],

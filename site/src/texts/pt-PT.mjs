@@ -230,6 +230,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `O PDF é a norma para partilhar documentos que têm de ter o mesmo aspeto em todo o lado. Os tipos de letra, a disposição e as imagens são fixos, e abre em qualquer dispositivo. É também por isso que os PDF são difíceis de editar.`],
   [`one page`, `uma página`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `cada tabela ocupa uma folha; o texto fora das tabelas é omitido`],
 
   // Documents
   [`Documents`, `Documentos`],
@@ -354,6 +355,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `O AVI é o contentor de vídeo da Microsoft dos anos 90. Câmaras de vídeo, câmaras antigas e arquivos ainda guardam ficheiros AVI, que costumam ser grandes e ter pouco suporte nos telemóveis.`],
   [`one still frame or every frame`, `uma imagem fixa ou todos os fotogramas`],
+  [`DVD-Video disc images without copy protection`, `imagens de discos DVD-Video sem proteção contra cópia`],
 
   // Audio
   [`Audio`, `Áudio`],
@@ -390,6 +392,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `Legendas SAMI (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `O SAMI (.smi) é o formato de legendas da Microsoft, semelhante a HTML. Continua a ser o ficheiro de legendas clássico na Coreia, muitas vezes guardado na antiga codificação CP949, que os leitores mais recentes mostram como texto ilegível.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `o texto das imagens é reconhecido com o Tesseract, ou com o Apple Vision no Mac`],
 
   // Archives
   [`Archives`, `Ficheiros comprimidos`],

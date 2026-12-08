@@ -231,6 +231,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF to standard udostępniania dokumentów, które muszą wszędzie wyglądać tak samo. Czcionki, układ i obrazy są stałe, a plik otworzy się na każdym urządzeniu. Z tego samego powodu PDF trudno edytować.`],
   [`one page`, `jedna strona`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `każda tabela trafia na osobny arkusz; tekst poza tabelami jest pomijany`],
 
   // Documents
   [`Documents`, `Dokumenty`],
@@ -355,6 +356,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI to kontener wideo Microsoftu z lat 90. Na kamerach, starszych aparatach i w archiwach wciąż są pliki AVI, które często są duże i słabo obsługiwane przez telefony.`],
   [`one still frame or every frame`, `jedna nieruchoma klatka lub każda klatka`],
+  [`DVD-Video disc images without copy protection`, `obrazy płyt DVD-Video bez zabezpieczenia przed kopiowaniem`],
 
   // Audio
   [`Audio`, `Audio`],
@@ -391,6 +393,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `Napisy SAMI (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) to podobny do HTML format napisów Microsoftu. W Korei to wciąż klasyczny plik napisów, często zapisany w starym kodowaniu CP949, które nowsze odtwarzacze wyświetlają jako krzaki.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `tekst z obrazów rozpoznaje Tesseract, a na Macu Apple Vision`],
 
   // Archives
   [`Archives`, `Archiwa`],

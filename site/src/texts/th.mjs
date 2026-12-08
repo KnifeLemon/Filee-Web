@@ -232,6 +232,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF คือมาตรฐานสำหรับแชร์เอกสารที่ต้องแสดงผลเหมือนกันทุกที่ ฟอนต์ เค้าโครง และรูปภาพจะคงที่ และเปิดได้บนทุกอุปกรณ์ ด้วยเหตุนี้ PDF จึงแก้ไขได้ยาก`],
   [`one page`, `หนึ่งหน้า`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `ตารางแต่ละตารางจะเป็นชีตของตัวเอง ข้อความนอกตารางจะถูกละไว้`],
 
   // Documents
   [`Documents`, `เอกสาร`],
@@ -356,6 +357,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI คือคอนเทนเนอร์วิดีโอของ Microsoft จากยุค 1990 กล้องวิดีโอ กล้องรุ่นเก่า และคลังไฟล์เก่ายังมีไฟล์ AVI อยู่ ซึ่งมักมีขนาดใหญ่และโทรศัพท์รองรับได้ไม่ดี`],
   [`one still frame or every frame`, `ภาพนิ่งหนึ่งภาพหรือทุกเฟรม`],
+  [`DVD-Video disc images without copy protection`, `อิมเมจดิสก์ DVD-Video ที่ไม่มีการป้องกันการคัดลอก`],
 
   // Audio
   [`Audio`, `เสียง`],
@@ -392,6 +394,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `คำบรรยาย SAMI (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) คือฟอร์แมตคำบรรยายคล้าย HTML ของ Microsoft ยังเป็นไฟล์คำบรรยายแบบดั้งเดิมในเกาหลี และมักบันทึกด้วยการเข้ารหัส CP949 แบบเก่าที่เครื่องเล่นรุ่นใหม่แสดงเป็นตัวอักษรเพี้ยน`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `ข้อความในภาพจะถูกรู้จำด้วย Tesseract หรือ Apple Vision บน Mac`],
 
   // Archives
   [`Archives`, `ไฟล์บีบอัด`],

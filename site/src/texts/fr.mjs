@@ -231,6 +231,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `Le PDF est la norme pour partager des documents qui doivent s'afficher de la même façon partout. Polices, mise en page et images sont figées, et il s'ouvre sur tous les appareils. C'est aussi ce qui rend les PDF difficiles à modifier.`],
   [`one page`, `une page`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `chaque tableau devient une feuille ; le texte hors des tableaux est omis`],
 
   // Documents
   [`Documents`, `Documents`],
@@ -355,6 +356,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `L'AVI est le conteneur vidéo de Microsoft des années 1990. Les caméscopes, les anciens appareils photo et les archives contiennent encore des fichiers AVI, souvent lourds et mal pris en charge par les téléphones.`],
   [`one still frame or every frame`, `une image fixe ou chaque image`],
+  [`DVD-Video disc images without copy protection`, `images de disques DVD-Video sans protection contre la copie`],
 
   // Audio
   [`Audio`, `Audio`],
@@ -391,6 +393,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `Sous-titres SAMI (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `Le SAMI (.smi) est le format de sous-titres de Microsoft, proche du HTML. C'est toujours le fichier de sous-titres classique en Corée, souvent enregistré dans l'ancien encodage CP949 que les lecteurs récents affichent en caractères illisibles.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `le texte des images est reconnu par Tesseract, ou par Apple Vision sur Mac`],
 
   // Archives
   [`Archives`, `Archives`],
