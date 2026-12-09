@@ -507,8 +507,18 @@ kbd { display: inline-block; padding: 2px 8px; border-radius: 7px; font: 700 13p
 .footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 21px; letter-spacing: -0.03em; }
 .footer-logo .logo { width: 36px; height: 36px; }
 .footer-brand p { color: var(--muted); font-size: 14px; }
-.footer-badge { margin-top: 6px; line-height: 0; border-radius: 12px; }
+.footer-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+.footer-badge { line-height: 0; border-radius: 12px; }
 .footer-badge img { height: 44px; width: auto; }
+/* A square next to the AlternativeTo badge, drawn to match it: same height, rounded corners, a 1 px brand-blue border. */
+.footer-linkedin { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px;
+  border: 1px solid #0a66c2; border-radius: 7px; background: #fff; color: #0a66c2; transition: background-color 0.2s; }
+.footer-linkedin:hover { background: #eef5fc; }
+.footer-linkedin svg { width: 24px; height: 24px; fill: currentColor; }
+@media (prefers-color-scheme: dark) {
+  .footer-linkedin { background: #0b2238; color: #fff; }
+  .footer-linkedin:hover { background: #10304f; }
+}
 .footer-col h2 { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
 .lang-hi .footer-col h2, .lang-ne .footer-col h2, .lang-bn-BD .footer-col h2, .lang-ja .footer-col h2, .lang-ko .footer-col h2, .lang-zh-CN .footer-col h2, .lang-zh-TW .footer-col h2 { letter-spacing: 0; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
@@ -849,7 +859,7 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
   .hwp { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 18px; }
-  .footer-badge { margin: 0; margin-inline-start: auto; }
+  .footer-badges { margin: 0; margin-inline-start: auto; }
   .showcase-rail { display: none; }
   .feature, .feature:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px 0; max-width: 600px; margin: 0 auto; width: 100%; }
   .feature .feature-index, .feature:nth-child(even) .feature-index { grid-column: 1; grid-row: 1; justify-self: start; }
@@ -880,7 +890,7 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
   .format-table th, .format-table td { border: 0; padding: 2px 0; }
   .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 20px; padding: 44px 16px 32px; }
   .footer-brand, .footer-popular { grid-column: 1 / -1; }
-  .footer-badge { margin: 0; }
+  .footer-badges { margin: 0; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   /* The footer's menu keeps its name, and its list opens upwards in one column instead of spanning the screen. */
   .footer .lang-menu summary span { display: inline; }
