@@ -159,7 +159,7 @@
       ["Moteurs facultatifs", "{engineNames}"],
       ["Ligne de commande", "filee convert et filee watch, ajoutées au PATH par le programme d'installation"],
       ["Langues", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
-      ["Mises à jour", "Installées depuis l'application en un clic ; chacune indique si elle est obligatoire, recommandée ou facultative"]
+      ["Mises à jour", "Installées depuis l'application en un clic, copies portables et macOS compris ; chacune indique si elle est obligatoire, recommandée ou facultative, et « Plus tard » ou « Ignorer cette version » la repousse"]
     ]
   },
   "download": {
@@ -393,6 +393,10 @@
           [
             "--pages <range>",
             "Pages des PDF, par ex. `13-55` ou `1-3,8,12-15` (par défaut, celles du préréglage)"
+          ],
+          [
+            "--password <password>",
+            "Mot de passe des archives chiffrées (ZIP, 7Z, RAR) à décompresser ; `-` le lit sur l'entrée, pour qu'il n'apparaisse pas dans la ligne de commande"
           ],
           [
             "--overwrite",

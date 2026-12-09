@@ -159,7 +159,7 @@
       ["Motores opcionais", "{engineNames}"],
       ["Linha de comandos", "filee convert e filee watch, adicionados ao PATH pelo instalador"],
       ["Idiomas", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
-      ["Atualizações", "Instaladas a partir da aplicação com um clique; cada uma indica se é necessária, recomendada ou opcional"]
+      ["Atualizações", "Instaladas a partir da aplicação com um clique, também nas cópias portáteis e no macOS; cada uma indica se é necessária, recomendada ou opcional, e «Mais tarde» ou «Ignorar esta versão» adia-a"]
     ]
   },
   "download": {
@@ -393,6 +393,10 @@
           [
             "--pages <range>",
             "Páginas dos PDF, por exemplo `13-55` ou `1-3,8,12-15` (por omissão, as da predefinição)"
+          ],
+          [
+            "--password <password>",
+            "Palavra-passe dos arquivos encriptados (ZIP, 7Z, RAR) a extrair; `-` lê-a da entrada, para não ficar na linha de comandos"
           ],
           [
             "--overwrite",

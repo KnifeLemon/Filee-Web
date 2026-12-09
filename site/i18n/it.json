@@ -159,7 +159,7 @@
       ["Motori facoltativi", "{engineNames}"],
       ["Riga di comando", "filee convert e filee watch, aggiunti al PATH dall'installazione"],
       ["Lingue", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
-      ["Aggiornamenti", "Installati dall'app con un clic; ognuno indica se è obbligatorio, consigliato o facoltativo"]
+      ["Aggiornamenti", "Installati dall'app con un clic, anche nelle copie portatili e su macOS; ognuno indica se è obbligatorio, consigliato o facoltativo, e “Più tardi” o “Salta questa versione” lo rimanda"]
     ]
   },
   "download": {
@@ -393,6 +393,10 @@
           [
             "--pages <range>",
             "Pagine dei PDF, ad es. `13-55` o `1-3,8,12-15` (di default quelle del preset)"
+          ],
+          [
+            "--password <password>",
+            "Password degli archivi cifrati (ZIP, 7Z, RAR) da estrarre; `-` la legge dall'input, così non resta nella riga di comando"
           ],
           [
             "--overwrite",

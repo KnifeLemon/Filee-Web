@@ -159,7 +159,7 @@
       ["可選引擎", "{engineNames}"],
       ["命令列", "filee convert 和 filee watch，由安裝程式加入 PATH"],
       ["語言", "English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی、Монгол、Українська"],
-      ["更新", "在應用程式內按一下即可安裝，並標示為必要、建議或可選"]
+      ["更新", "在應用程式內按一下即可安裝（可攜版和 macOS 也一樣），並標示為必要、建議或可選，也可以「稍後」或「略過此版本」"]
     ]
   },
   "download": {
@@ -393,6 +393,10 @@
           [
             "--pages <range>",
             "PDF 的頁碼，例如 `13-55` 或 `1-3,8,12-15`（未指定時使用預設中的頁碼）"
+          ],
+          [
+            "--password <password>",
+            "解壓加密壓縮檔（ZIP、7Z、RAR）所用的密碼；用 `-` 則從輸入讀取，不會留在命令列中"
           ],
           [
             "--overwrite",
