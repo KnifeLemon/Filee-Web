@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Apa yang baru di Filee {release}",
-    "lead": "Sorotan rilis ini, dalam klip pendek langsung dari aplikasinya.",
-    "items": [
-      { "title": "Galeri preset", "text": "Jelajahi preset yang dibagikan orang lain, lihat apa yang dilakukan masing-masing pada file Anda, lalu pasang dengan sekali klik. Buka dari Preset → Galeri preset." },
-      { "title": "Bagikan preset Anda", "text": "“Ekspor untuk galeri…” memeriksa preset Anda seperti galeri memeriksanya, menunjukkan apa yang perlu diperbaiki, dan menyimpan preset.json untuk dikirim." },
-      { "title": "File asli ke Tong Sampah", "text": "Preset dapat memindahkan file asli ke Tong Sampah setelah hasilnya selesai. Tidak ada yang dihapus: Anda bisa memulihkannya dari sana." },
-      { "title": "Format baru", "text": "Tekstur Valve (VTF), papan sirkuit Gerber, Obsidian Canvas, G-code, rekaman NOV Wisenet, sketsa Arduino, dan lainnya." },
-      { "title": "Windows on Arm dan bahasa Mongolia", "text": "Filee kini berjalan secara native di PC Windows on Arm, dan tersedia dalam bahasa Mongolia (Монгол)." },
-      { "title": "Dan masih banyak lagi", "text": "Image ISO UDF 2.01, PDF gabungan dalam satu ukuran kertas, Gabungkan PDF di donut Gambar, PDF/A yang mempertahankan tautan, dan Yazi di Linux." }
-    ]
+  "featureVideos": {
+    "title": "Lihat cara kerjanya",
+    "lead": "Klip pendek langsung dari aplikasinya. Label menunjukkan versi tempat setiap fitur hadir.",
+    "since": "Sejak {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Arsip dengan kata sandi", "text": "ZIP, 7Z, RAR, dan arsip lain yang memakai kata sandi kini bisa diekstrak. Filee menanyakan kata sandinya dan melupakannya setelah konversi selesai." },
+        "dvd": { "title": "DVD jadi video", "text": "Letakkan image disk DVD (ISO) di format video. Pilih judul serta trek audio dan subtitel yang ingin disimpan; babnya ikut terbawa." },
+        "captions": { "title": "Subtitel terjemahan", "text": "Centang “Terjemahkan subtitel” di bawah “Buat subtitle (Whisper)” untuk mendapatkannya dalam bahasa lain. Ollama atau server lokal apa pun yang kompatibel dengan OpenAI menerjemahkannya." },
+        "frames": { "title": "Bingkai bertanda di Potong klip", "text": "Potong klip menampilkan bingkai yang Anda tandai beserta catatannya, lalu mengekspornya sebagai satu PDF atau PNG. Musiknya bisa diulang sampai klip selesai." },
+        "updates": { "title": "Pembaruan yang menunggu Anda", "text": "Kartu pembaruan punya “Nanti” dan “Lewati versi ini”, dan tidak muncul di atas game dan video layar penuh. Versi portabel dan Filee di macOS memperbarui dirinya sendiri." },
+        "formats": { "title": "Format baru, dan sedikit lagi", "text": "Subtitel Blu-ray (SUP), MSI dan MSIX, jamovi, model 3DS dan MDL, BLP, bordir JEF, BIN/CUE, palet warna, dan .zst. Juga PDF skala abu-abu dan bitrate video." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galeri preset", "text": "Jelajahi preset yang dibagikan orang lain, lihat apa yang dilakukan masing-masing pada file Anda, lalu pasang dengan sekali klik. Buka dari Preset → Galeri preset." },
+        "share": { "title": "Bagikan preset Anda", "text": "“Ekspor untuk galeri…” memeriksa preset Anda seperti galeri memeriksanya, menunjukkan apa yang perlu diperbaiki, dan menyimpan preset.json untuk dikirim." },
+        "trash": { "title": "File asli ke Tong Sampah", "text": "Preset dapat memindahkan file asli ke Tong Sampah setelah hasilnya selesai. Tidak ada yang dihapus: Anda bisa memulihkannya dari sana." },
+        "formats": { "title": "Format baru", "text": "Tekstur Valve (VTF), papan sirkuit Gerber, Obsidian Canvas, G-code, rekaman NOV Wisenet, sketsa Arduino, dan lainnya." },
+        "mongolian": { "title": "Windows on Arm dan bahasa Mongolia", "text": "Filee kini berjalan secara native di PC Windows on Arm, dan tersedia dalam bahasa Mongolia (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Anotasi gambar", "text": "Gambar panah, bingkai, sorotan, teks, dan nomor langsung di atas gambar. Tambahkan Anotasi ke donut di Pengaturan → Toolbar donut." },
+        "crop_video": { "title": "Pangkas video", "text": "Hapus bilah hitam yang ditemukan otomatis, atau pangkas ke 16:9, 9:16, 4:3, 1:1, atau 21:9. Video HDR tetap HDR." },
+        "sheets": { "title": "Halaman per lembar", "text": "Taruh 2, 4, 6, 8, atau 9 halaman PDF di setiap lembar. Halaman tetap vektor, jadi teks tetap tajam." },
+        "fields": { "title": "Hanya format yang Anda pakai", "text": "Matikan bidang yang tidak Anda kerjakan, seperti CAD, 3D, atau font, di Pengaturan → Bidang. Formatnya hilang dari donut dan daftar." },
+        "translate": { "title": "Subtitle dan terjemahan di PC Anda", "text": "Buat subtitle SRT dari video, dan terjemahkan dokumen, e-book, serta subtitle dengan AI lokal. Tidak ada yang keluar dari PC Anda." }
+      }
+    }
   },
   "features": {
     "title": "Apa yang dilakukan Filee",

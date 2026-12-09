@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Novidades do Filee {release}",
-    "lead": "Os destaques desta versão, em vídeos curtos tirados da própria aplicação.",
-    "items": [
-      { "title": "Galeria de predefinições", "text": "Explora as predefinições que outras pessoas partilharam, vê o que cada uma faz aos teus ficheiros e instala-a com um clique. Abre-a em Predefinições → Galeria de predefinições." },
-      { "title": "Partilha as tuas predefinições", "text": "«Exportar para a galeria…» verifica as tuas predefinições como a galeria as verifica, indica o que corrigir e guarda um preset.json para submeter." },
-      { "title": "Originais para a Reciclagem", "text": "Uma predefinição pode mover o original para a Reciclagem ou para o Lixo quando o resultado fica pronto. Nada é apagado: podes restaurá-lo a partir daí." },
-      { "title": "Novos formatos", "text": "Texturas da Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, gravações NOV da Wisenet, sketches do Arduino e mais." },
-      { "title": "Windows on Arm e mongol", "text": "O Filee já funciona de forma nativa em PCs Windows on Arm e fala mongol (Монгол)." },
-      { "title": "E mais algumas novidades", "text": "Imagens ISO UDF 2.01, PDF juntos num só tamanho de papel, Juntar PDF na barra de Imagens, PDF/A que mantém as ligações e Yazi no Linux." }
-    ]
+  "featureVideos": {
+    "title": "Veja em ação",
+    "lead": "Clipes curtos da própria aplicação. A etiqueta indica a versão em que cada funcionalidade chegou.",
+    "since": "Desde a {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Arquivos com palavra-passe", "text": "ZIP, 7Z, RAR e outros arquivos com palavra-passe já se extraem. O Filee pede a palavra-passe e esquece-a quando a conversão termina." },
+        "dvd": { "title": "De DVD para vídeo", "text": "Larga uma imagem de disco de DVD (ISO) num formato de vídeo. Escolhe o título e as faixas de áudio e de legendas a manter; os capítulos vêm junto." },
+        "captions": { "title": "Legendas traduzidas", "text": "Marca «Traduzir as legendas» em «Gerar legendas (Whisper)» para as teres noutra língua. O Ollama ou qualquer servidor local compatível com OpenAI faz a tradução." },
+        "frames": { "title": "Fotogramas marcados em Cortar um excerto", "text": "Cortar um excerto lista os fotogramas que marcaste, com as suas notas, e exporta-os como um único PDF ou em PNG. A música pode repetir-se até ao fim do excerto." },
+        "updates": { "title": "Atualizações que esperam por ti", "text": "O cartão de atualização tem «Mais tarde» e «Ignorar esta versão» e não aparece por cima de jogos e vídeos em ecrã inteiro. As cópias portáteis e o Filee no macOS atualizam-se sozinhos." },
+        "formats": { "title": "Novos formatos e mais algumas novidades", "text": "Legendas de Blu-ray (SUP), MSI e MSIX, jamovi, modelos 3DS e MDL, BLP, bordados JEF, BIN/CUE, paletas e .zst. E ainda PDF em escala de cinzentos e taxa de bits do vídeo." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galeria de predefinições", "text": "Explora as predefinições que outras pessoas partilharam, vê o que cada uma faz aos teus ficheiros e instala-a com um clique. Abre-a em Predefinições → Galeria de predefinições." },
+        "share": { "title": "Partilha as tuas predefinições", "text": "«Exportar para a galeria…» verifica as tuas predefinições como a galeria as verifica, indica o que corrigir e guarda um preset.json para submeter." },
+        "trash": { "title": "Originais para a Reciclagem", "text": "Uma predefinição pode mover o original para a Reciclagem ou para o Lixo quando o resultado fica pronto. Nada é apagado: podes restaurá-lo a partir daí." },
+        "formats": { "title": "Novos formatos", "text": "Texturas da Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, gravações NOV da Wisenet, sketches do Arduino e mais." },
+        "mongolian": { "title": "Windows on Arm e mongol", "text": "O Filee já funciona de forma nativa em PCs Windows on Arm e fala mongol (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Anota as tuas imagens", "text": "Desenha setas, molduras, destaques, texto e números diretamente na imagem. Adiciona Anotar a uma barra em Definições → Barra circular." },
+        "crop_video": { "title": "Recorta vídeos", "text": "Remove as barras pretas detetadas automaticamente ou recorta em 16:9, 9:16, 4:3, 1:1 ou 21:9. O vídeo HDR continua em HDR." },
+        "sheets": { "title": "Páginas por folha", "text": "Coloca 2, 4, 6, 8 ou 9 páginas de PDF em cada folha. As páginas continuam vetoriais e o texto fica nítido." },
+        "fields": { "title": "Só os formatos que usas", "text": "Em Definições → Áreas, desativa as que não usas, como CAD, 3D ou tipos de letra. Os formatos delas saem da barra circular e das listas." },
+        "translate": { "title": "Legendas e traduções no teu computador", "text": "Cria legendas SRT a partir de um vídeo e traduz documentos, livros digitais e legendas com uma IA local. Nada sai do teu computador." }
+      }
+    }
   },
   "features": {
     "title": "O que o Filee faz",

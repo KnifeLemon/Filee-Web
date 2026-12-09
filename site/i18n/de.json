@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Neu in Filee {release}",
-    "lead": "Die Highlights dieser Version, gezeigt in kurzen Clips direkt aus der App.",
-    "items": [
-      { "title": "Vorlagengalerie", "text": "Stöbere in Vorlagen, die andere geteilt haben, sieh nach, was jede mit deinen Dateien macht, und installiere sie mit einem Klick. Du öffnest sie unter Vorlagen → Vorlagengalerie." },
-      { "title": "Eigene Vorlagen teilen", "text": "„Für die Galerie exportieren …“ prüft deine Vorlagen wie die Galerie, zeigt, was noch zu ändern ist, und speichert eine preset.json zum Einreichen." },
-      { "title": "Originale in den Papierkorb", "text": "Eine Vorlage kann das Original in den Papierkorb verschieben, sobald das Ergebnis fertig ist. Gelöscht wird nichts: Du kannst es dort wiederherstellen." },
-      { "title": "Neue Formate", "text": "Valve-Texturen (VTF), Gerber-Leiterplatten, Obsidian Canvas, G-Code, Wisenet-NOV-Aufnahmen, Arduino-Sketches und mehr." },
-      { "title": "Windows on Arm und Mongolisch", "text": "Filee läuft jetzt nativ auf PCs mit Windows on Arm und spricht Mongolisch (Монгол)." },
-      { "title": "Und noch mehr", "text": "ISO-Abbilder mit UDF 2.01, zusammengeführte PDFs in einem Papierformat, PDF zusammenführen im Bilder-Ringmenü, PDF/A mit Links und Yazi unter Linux." }
-    ]
+  "featureVideos": {
+    "title": "So sieht es aus",
+    "lead": "Kurze Clips direkt aus der App. Die Markierung zeigt, mit welcher Version die Funktion kam.",
+    "since": "Seit {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Archive mit Passwort", "text": "ZIP-, 7Z-, RAR- und andere Archive mit Passwort lassen sich jetzt entpacken. Filee fragt nach dem Passwort und vergisst es nach der Konvertierung." },
+        "dvd": { "title": "DVDs als Video", "text": "Zieh ein DVD-Abbild (ISO) auf ein Videoformat. Wähle den Titel und die Ton- und Untertitelspuren, die bleiben sollen; die Kapitel kommen mit." },
+        "captions": { "title": "Übersetzte Untertitel", "text": "Setz unter „Untertitel erstellen (Whisper)“ den Haken bei „Untertitel übersetzen“, um sie in einer anderen Sprache zu bekommen. Ollama oder ein OpenAI-kompatibler lokaler Server übersetzt sie." },
+        "frames": { "title": "Markierte Einzelbilder in „Clip schneiden“", "text": "„Clip schneiden“ listet deine markierten Einzelbilder mit Notizen auf und exportiert sie als ein PDF oder als PNGs. Die Musik kann bis zum Clipende wiederholt werden." },
+        "updates": { "title": "Updates, die warten", "text": "Die Update-Karte hat „Später“ und „Diese Version überspringen“ und hält sich von Spielen und Videos im Vollbild fern. Portable Kopien und Filee auf macOS aktualisieren sich selbst." },
+        "formats": { "title": "Neue Formate und noch mehr", "text": "Blu-ray-Untertitel (SUP), MSI und MSIX, jamovi, 3DS- und MDL-Modelle, BLP, JEF-Stickmuster, BIN/CUE, Farbpaletten und .zst. Dazu Graustufen-PDFs und eine Video-Bitrate." }
+      },
+      "2.5": {
+        "gallery": { "title": "Vorlagengalerie", "text": "Stöbere in Vorlagen, die andere geteilt haben, sieh nach, was jede mit deinen Dateien macht, und installiere sie mit einem Klick. Du öffnest sie unter Vorlagen → Vorlagengalerie." },
+        "share": { "title": "Eigene Vorlagen teilen", "text": "„Für die Galerie exportieren …“ prüft deine Vorlagen wie die Galerie, zeigt, was noch zu ändern ist, und speichert eine preset.json zum Einreichen." },
+        "trash": { "title": "Originale in den Papierkorb", "text": "Eine Vorlage kann das Original in den Papierkorb verschieben, sobald das Ergebnis fertig ist. Gelöscht wird nichts: Du kannst es dort wiederherstellen." },
+        "formats": { "title": "Neue Formate", "text": "Valve-Texturen (VTF), Gerber-Leiterplatten, Obsidian Canvas, G-Code, Wisenet-NOV-Aufnahmen, Arduino-Sketches und mehr." },
+        "mongolian": { "title": "Windows on Arm und Mongolisch", "text": "Filee läuft jetzt nativ auf PCs mit Windows on Arm und spricht Mongolisch (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Bilder beschriften", "text": "Zeichne Pfeile, Rahmen, Markierungen, Text und Nummern direkt aufs Bild. Leg Beschriften unter Einstellungen → Ringmenü auf ein Ringmenü." },
+        "crop_video": { "title": "Videos zuschneiden", "text": "Entferne automatisch erkannte schwarze Balken oder schneide auf 16:9, 9:16, 4:3, 1:1 oder 21:9 zu. HDR-Videos bleiben HDR." },
+        "sheets": { "title": "Seiten pro Blatt", "text": "Bring 2, 4, 6, 8 oder 9 PDF-Seiten auf jedes Blatt. Die Seiten bleiben Vektoren, Text bleibt scharf." },
+        "fields": { "title": "Nur die Formate, die du brauchst", "text": "Schalte unter Einstellungen → Bereiche aus, womit du nicht arbeitest, etwa CAD, 3D oder Schriftarten. Ihre Formate verschwinden aus dem Ringmenü und den Listen." },
+        "translate": { "title": "Untertitel und Übersetzungen auf deinem PC", "text": "Erstelle SRT-Untertitel aus Videos und übersetze Dokumente, E-Books und Untertitel mit einer lokalen KI. Nichts verlässt deinen PC." }
+      }
+    }
   },
   "features": {
     "title": "Was Filee kann",

@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Nowości w Filee {release}",
-    "lead": "Najważniejsze nowości tej wersji w krótkich klipach prosto z aplikacji.",
-    "items": [
-      { "title": "Galeria ustawień wstępnych", "text": "Przeglądaj ustawienia udostępnione przez innych, sprawdź, co każde robi z plikami, i zainstaluj je jednym kliknięciem. Otwórz ją w Ustawienia wstępne → Galeria." },
-      { "title": "Udostępnij swoje ustawienia", "text": "„Eksportuj do galerii…” sprawdza ustawienia tak jak galeria, wypisuje, co poprawić, i zapisuje plik preset.json do zgłoszenia." },
-      { "title": "Oryginały do Kosza", "text": "Ustawienie wstępne może przenieść oryginał do Kosza, gdy wynik jest gotowy. Nic nie jest usuwane: możesz go stamtąd przywrócić." },
-      { "title": "Nowe formaty", "text": "Tekstury Valve (VTF), płytki drukowane Gerber, Obsidian Canvas, G-code, nagrania NOV z Wisenet, szkice Arduino i więcej." },
-      { "title": "Windows on Arm i mongolski", "text": "Filee działa teraz natywnie na komputerach z Windows on Arm i mówi po mongolsku (Монгол)." },
-      { "title": "I jeszcze trochę", "text": "Obrazy ISO UDF 2.01, połączone PDF w jednym rozmiarze papieru, Połącz PDF w pierścieniu Obrazy, PDF/A z zachowanymi linkami i Yazi w Linuksie." }
-    ]
+  "featureVideos": {
+    "title": "Zobacz w działaniu",
+    "lead": "Krótkie klipy prosto z aplikacji. Etykieta pokazuje, w której wersji pojawiła się każda funkcja.",
+    "since": "Od wersji {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Archiwa z hasłem", "text": "ZIP, 7Z, RAR i inne archiwa z hasłem można teraz rozpakować. Filee pyta o hasło i zapomina je po zakończeniu konwersji." },
+        "dvd": { "title": "Z DVD do wideo", "text": "Upuść obraz płyty DVD (ISO) na format wideo. Wybierz tytuł oraz ścieżki dźwiękowe i napisy do zachowania; rozdziały też zostają." },
+        "captions": { "title": "Przetłumaczone napisy", "text": "Zaznacz „Przetłumacz napisy” pod „Generuj napisy (Whisper)”, a dostaniesz je w innym języku. Tłumaczy Ollama albo dowolny lokalny serwer zgodny z OpenAI." },
+        "frames": { "title": "Oznaczone klatki w „Wytnij klip”", "text": "„Wytnij klip” pokazuje oznaczone klatki z notatkami i eksportuje je do jednego pliku PDF lub PNG. Jego muzykę można zapętlić do końca klipu." },
+        "updates": { "title": "Aktualizacje, które poczekają", "text": "Karta aktualizacji ma „Później” i „Pomiń tę wersję” i nie pojawia się nad grami ani filmami na pełnym ekranie. Wersje przenośne i Filee w macOS aktualizują się same." },
+        "formats": { "title": "Nowe formaty i jeszcze trochę", "text": "Napisy Blu-ray (SUP), MSI i MSIX, jamovi, modele 3DS i MDL, BLP, hafty JEF, BIN/CUE, palety kolorów i .zst. Do tego PDF w skali szarości i bitrate wideo." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galeria ustawień wstępnych", "text": "Przeglądaj ustawienia udostępnione przez innych, sprawdź, co każde robi z plikami, i zainstaluj je jednym kliknięciem. Otwórz ją w Ustawienia wstępne → Galeria." },
+        "share": { "title": "Udostępnij swoje ustawienia", "text": "„Eksportuj do galerii…” sprawdza ustawienia tak jak galeria, wypisuje, co poprawić, i zapisuje plik preset.json do zgłoszenia." },
+        "trash": { "title": "Oryginały do Kosza", "text": "Ustawienie wstępne może przenieść oryginał do Kosza, gdy wynik jest gotowy. Nic nie jest usuwane: możesz go stamtąd przywrócić." },
+        "formats": { "title": "Nowe formaty", "text": "Tekstury Valve (VTF), płytki drukowane Gerber, Obsidian Canvas, G-code, nagrania NOV z Wisenet, szkice Arduino i więcej." },
+        "mongolian": { "title": "Windows on Arm i mongolski", "text": "Filee działa teraz natywnie na komputerach z Windows on Arm i mówi po mongolsku (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Adnotacje na obrazach", "text": "Rysuj strzałki, ramki, zakreślenia, tekst i numery bezpośrednio na obrazie. Dodaj Adnotacje do pierścienia w Ustawienia → Pasek-pierścień." },
+        "crop_video": { "title": "Kadrowanie wideo", "text": "Usuń automatycznie wykryte czarne pasy albo wykadruj do 16:9, 9:16, 4:3, 1:1 lub 21:9. Wideo HDR zostaje w HDR." },
+        "sheets": { "title": "Stron na arkusz", "text": "Umieść 2, 4, 6, 8 lub 9 stron PDF na każdym arkuszu. Strony pozostają wektorowe, więc tekst jest ostry." },
+        "fields": { "title": "Tylko formaty, których używasz", "text": "Wyłącz w Ustawienia → Dziedziny to, czym się nie zajmujesz, np. CAD, 3D czy czcionki. Ich formaty znikną z pierścienia i z list." },
+        "translate": { "title": "Napisy i tłumaczenia na twoim komputerze", "text": "Twórz napisy SRT z wideo i tłumacz dokumenty, e-booki oraz napisy lokalną AI. Nic nie opuszcza twojego komputera." }
+      }
+    }
   },
   "features": {
     "title": "Co potrafi Filee",

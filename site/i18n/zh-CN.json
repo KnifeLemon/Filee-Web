@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Filee {release} 新功能",
-    "lead": "本次更新的主要新功能，每段短片都取自应用本身。",
-    "items": [
-      { "title": "预设广场", "text": "浏览其他人分享的预设，先看清它会对文件做什么，再一键安装。在“预设”→“预设广场”中打开。" },
-      { "title": "分享您的预设", "text": "“导出到预设广场…”会按广场的标准检查您的预设，列出需要修改的地方，并保存用于提交的 preset.json。" },
-      { "title": "原文件移到回收站", "text": "预设可以在转换完成后把原文件移到回收站/废纸篓。文件不会被删除，随时可以从那里恢复。" },
-      { "title": "新格式", "text": "Valve 纹理（VTF）、Gerber 电路板文件、Obsidian Canvas、G-code、Wisenet NOV 录像、Arduino 草图等。" },
-      { "title": "Windows on Arm 与蒙古语", "text": "Filee 现在可以在 Windows on Arm 电脑上原生运行，还新增了蒙古语（Монгол）。" },
-      { "title": "还有更多", "text": "UDF 2.01 ISO 映像、合并 PDF 时统一纸张大小、图片圆环上的“合并 PDF”、保留链接的 PDF/A，以及 Linux 上的 Yazi 集成。" }
-    ]
+  "featureVideos": {
+    "title": "看看实际效果",
+    "lead": "每段短片都取自应用本身。标签表示该功能从哪个版本开始提供。",
+    "since": "自 {release} 起",
+    "items": {
+      "2.6": {
+        "password": { "title": "带密码的压缩包", "text": "带密码的 ZIP、7Z、RAR 等压缩包现在可以解压了。Filee 会询问密码，转换结束后即忘记。" },
+        "dvd": { "title": "DVD 转视频", "text": "把 DVD 光盘镜像（ISO）拖到视频格式上，选择标题以及要保留的音轨和字幕轨，章节也会一并保留。" },
+        "captions": { "title": "翻译字幕", "text": "在“生成字幕 (Whisper)”下勾选“翻译字幕”，即可得到另一种语言的字幕。翻译由 Ollama 或任何兼容 OpenAI 的本地服务器完成。" },
+        "frames": { "title": "剪切片段中已标记的帧", "text": "“剪切片段”会列出您标记的帧及其备注，并可导出为一个 PDF 或 PNG。音乐可以循环播放到片段结束。" },
+        "updates": { "title": "等您方便时再更新", "text": "更新卡片新增“稍后”和“跳过此版本”，也不会在全屏游戏或视频上方弹出。便携版和 macOS 上的 Filee 能自行更新。" },
+        "formats": { "title": "新格式，还有更多", "text": "蓝光字幕（SUP）、MSI 和 MSIX、jamovi、3DS 和 MDL 模型、BLP、JEF 刺绣、BIN/CUE、调色板和 .zst。另外还有灰度 PDF 和视频比特率。" }
+      },
+      "2.5": {
+        "gallery": { "title": "预设广场", "text": "浏览其他人分享的预设，先看清它会对文件做什么，再一键安装。在“预设”→“预设广场”中打开。" },
+        "share": { "title": "分享您的预设", "text": "“导出到预设广场…”会按广场的标准检查您的预设，列出需要修改的地方，并保存用于提交的 preset.json。" },
+        "trash": { "title": "原文件移到回收站", "text": "预设可以在转换完成后把原文件移到回收站/废纸篓。文件不会被删除，随时可以从那里恢复。" },
+        "formats": { "title": "新格式", "text": "Valve 纹理（VTF）、Gerber 电路板文件、Obsidian Canvas、G-code、Wisenet NOV 录像、Arduino 草图等。" },
+        "mongolian": { "title": "Windows on Arm 与蒙古语", "text": "Filee 现在可以在 Windows on Arm 电脑上原生运行，还新增了蒙古语（Монгол）。" }
+      },
+      "2.3": {
+        "annotate": { "title": "给图片加批注", "text": "直接在图片上画箭头、方框、高亮、文字和编号。可在“设置 → 环形工具栏”中把批注加到圆环上。" },
+        "crop_video": { "title": "裁剪视频画面", "text": "自动找出并去除黑边，或裁剪为 16:9、9:16、4:3、1:1 或 21:9。HDR 视频仍保持 HDR。" },
+        "sheets": { "title": "多页合一", "text": "每张纸放 2、4、6、8 或 9 页 PDF。页面保持矢量，文字依然清晰。" },
+        "fields": { "title": "只显示您用的格式", "text": "在“设置 → 领域”中关闭不用的领域，比如 CAD、3D 或字体，它们的格式就会从圆环和列表中消失。" },
+        "translate": { "title": "在本机生成字幕和翻译", "text": "从视频生成 SRT 字幕，并用本机 AI 翻译文档、电子书和字幕。文件不会离开您的电脑。" }
+      }
+    }
   },
   "features": {
     "title": "转换器该有的都有，不该有的一概没有",

@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Filee {release} yenilikleri",
-    "lead": "Bu sürümün öne çıkanları, doğrudan uygulamadan alınmış kısa kliplerle.",
-    "items": [
-      { "title": "Ön ayar galerisi", "text": "Başkalarının paylaştığı ön ayarlara göz atın, her birinin dosyalarınıza ne yaptığını görün ve tek tıkla yükleyin. Ön ayarlar → Ön ayar galerisi'nden açın." },
-      { "title": "Ön ayarlarınızı paylaşın", "text": "\"Galeri için dışa aktar…\" ön ayarlarınızı galerinin denetlediği gibi denetler, düzeltilecekleri listeler ve gönderilecek preset.json dosyasını kaydeder." },
-      { "title": "Özgün dosyalar Geri Dönüşüm Kutusu'na", "text": "Bir ön ayar, sonuç hazır olunca özgün dosyayı Geri Dönüşüm Kutusu'na taşıyabilir. Hiçbir şey silinmez: oradan geri yükleyebilirsiniz." },
-      { "title": "Yeni biçimler", "text": "Valve dokuları (VTF), Gerber devre kartları, Obsidian Canvas, G-code, Wisenet NOV kayıtları, Arduino çizimleri ve daha fazlası." },
-      { "title": "Windows on Arm ve Moğolca", "text": "Filee artık Windows on Arm bilgisayarlarda yerel olarak çalışıyor ve Moğolca (Монгол) konuşuyor." },
-      { "title": "Ve biraz daha fazlası", "text": "UDF 2.01 ISO görüntüleri, tek kâğıt boyutunda birleştirilen PDF'ler, Görseller halkasında PDF birleştir, bağlantıları koruyan PDF/A ve Linux'ta Yazi." }
-    ]
+  "featureVideos": {
+    "title": "Nasıl çalıştığını görün",
+    "lead": "Doğrudan uygulamanın kendisinden kısa klipler. Etiket, her özelliğin hangi sürümle geldiğini gösterir.",
+    "since": "{release} sürümünden beri",
+    "items": {
+      "2.6": {
+        "password": { "title": "Parolalı arşivler", "text": "Parolalı ZIP, 7Z, RAR ve diğer arşivler artık açılıyor. Filee parolayı sorar ve dönüştürme bitince unutur." },
+        "dvd": { "title": "DVD'den videoya", "text": "Bir DVD disk görüntüsünü (ISO) bir video biçiminin üzerine bırakın. Başlığı ve saklanacak ses ve altyazı parçalarını seçin; bölümler de korunur." },
+        "captions": { "title": "Çevrilmiş altyazılar", "text": "\"Altyazı oluştur (Whisper)\" altında \"Altyazıları çevir\" kutusunu işaretleyin, altyazılar başka bir dilde çıksın. Çeviriyi Ollama ya da OpenAI uyumlu herhangi bir yerel sunucu yapar." },
+        "frames": { "title": "Klip kes'te işaretli kareler", "text": "Klip kes, işaretlediğiniz kareleri notlarıyla listeler ve tek bir PDF ya da PNG olarak dışa aktarır. Müziği klip bitene kadar tekrarlanabilir." },
+        "updates": { "title": "Sizi bekleyen güncellemeler", "text": "Güncelleme kartında \"Daha sonra\" ve \"Bu sürümü atla\" var ve kart tam ekran oyun ve videoların üzerinde açılmıyor. Taşınabilir sürümler ve macOS'taki Filee kendini güncelliyor." },
+        "formats": { "title": "Yeni biçimler ve biraz daha fazlası", "text": "Blu-ray altyazıları (SUP), MSI ve MSIX, jamovi, 3DS ve MDL modelleri, BLP, JEF nakışları, BIN/CUE, renk paletleri ve .zst. Ayrıca gri tonlamalı PDF'ler ve video bit hızı." }
+      },
+      "2.5": {
+        "gallery": { "title": "Ön ayar galerisi", "text": "Başkalarının paylaştığı ön ayarlara göz atın, her birinin dosyalarınıza ne yaptığını görün ve tek tıkla yükleyin. Ön ayarlar → Ön ayar galerisi'nden açın." },
+        "share": { "title": "Ön ayarlarınızı paylaşın", "text": "\"Galeri için dışa aktar…\" ön ayarlarınızı galerinin denetlediği gibi denetler, düzeltilecekleri listeler ve gönderilecek preset.json dosyasını kaydeder." },
+        "trash": { "title": "Özgün dosyalar Geri Dönüşüm Kutusu'na", "text": "Bir ön ayar, sonuç hazır olunca özgün dosyayı Geri Dönüşüm Kutusu'na taşıyabilir. Hiçbir şey silinmez: oradan geri yükleyebilirsiniz." },
+        "formats": { "title": "Yeni biçimler", "text": "Valve dokuları (VTF), Gerber devre kartları, Obsidian Canvas, G-code, Wisenet NOV kayıtları, Arduino çizimleri ve daha fazlası." },
+        "mongolian": { "title": "Windows on Arm ve Moğolca", "text": "Filee artık Windows on Arm bilgisayarlarda yerel olarak çalışıyor ve Moğolca (Монгол) konuşuyor." }
+      },
+      "2.3": {
+        "annotate": { "title": "Resimlere not ekleyin", "text": "Resmin üzerine doğrudan ok, çerçeve, vurgu, metin ve numara çizin. Not ekle'yi Ayarlar → Halka araç çubuğu bölümünden bir halkaya ekleyin." },
+        "crop_video": { "title": "Videoları kırpın", "text": "Otomatik bulunan siyah bantları kaldırın ya da 16:9, 9:16, 4:3, 1:1 veya 21:9 oranında kırpın. HDR video HDR olarak kalır." },
+        "sheets": { "title": "Yaprak başına sayfa", "text": "Her yaprağa 2, 4, 6, 8 veya 9 PDF sayfası yerleştirin. Sayfalar vektör olarak kalır, metin net görünür." },
+        "fields": { "title": "Yalnızca kullandığınız biçimler", "text": "CAD, 3B veya yazı tipleri gibi çalışmadığınız alanları Ayarlar → Alanlar bölümünden kapatın. Biçimleri halkadan ve listelerden kalkar." },
+        "translate": { "title": "Bilgisayarınızda altyazı ve çeviri", "text": "Videodan SRT altyazı oluşturun; belgeleri, e-kitapları ve altyazıları yerel bir yapay zekâyla çevirin. Hiçbir şey bilgisayarınızdan çıkmaz." }
+      }
+    }
   },
   "features": {
     "title": "Filee neler yapar",

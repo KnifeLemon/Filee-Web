@@ -31,11 +31,19 @@ const SHOWCASE = [{ clip: 'expand', dark: true }, { clip: 'flip' }, { clip: 'bro
 const CLIP_SIZE = 720;
 
 /**
- * "What's new": the app's What's new slides of a release (src/Filee.App/Assets/WhatsNew/<version>/slides.json), one
- * clip per t.whatsNew.items entry, in that order, from public/media/whats-new/<release> (marketing/export.py
- * whats-new <version>: <clip>.mp4 and its poster <clip>.webp, 768 × 432, light theme only). The texts are the app's.
+ * Feature videos: short clips of what Filee can do, kept from release to release, newest release first, each card
+ * tagged with the release its feature arrived in (t.featureVideos.since). A release's clips are the app's What's new
+ * slides of that release (src/Filee.App/Assets/WhatsNew/latest/slides.json in the app at its tag), in slide order, from
+ * public/media/whats-new/<release> (marketing/export.py whats-new latest: <clip>.mp4 and its poster <clip>.webp,
+ * 768 × 432, light theme only); their texts are the app's (whats_new.latest.<clip>.title/.text), in
+ * t.featureVideos.items[release][clip]. Catch-all slides ("And a little more") are left out.
+ * Next release: export its slides, add its entry at the top here and its texts to every i18n/<lang>.json.
  */
-const WHATS_NEW = { release: '2.5', clips: ['gallery', 'share', 'trash', 'formats', 'mongolian', 'more'] };
+const FEATURE_VIDEOS = [
+  { release: '2.6', clips: ['password', 'dvd', 'captions', 'frames', 'updates', 'formats'] },
+  { release: '2.5', clips: ['gallery', 'share', 'trash', 'formats', 'mongolian'] },
+  { release: '2.3', clips: ['annotate', 'crop_video', 'sheets', 'fields', 'translate'] },
+];
 const WIDE_CLIP = [768, 432];
 
 /** The terminal on the home page's automation section (output as the filee command prints it). */
@@ -198,23 +206,23 @@ function showcase(t, assets) {
   </section>`;
 }
 
-/** "What's new in Filee <release>": the release's What's new clips (WHATS_NEW) as cards, each with its title and text. */
-function whatsNew(t) {
-  const w = t.whatsNew;
-  const { release, clips } = WHATS_NEW;
-  if (w.items.length !== clips.length) throw new Error(`whatsNew: ${w.items.length} texts for ${clips.length} clips`);
-  const cards = clips.map((name, i) => {
-    const item = w.items[i];
-    return `
-      <li class="news-card" data-reveal style="--i:${i}">
+/** Feature videos (FEATURE_VIDEOS): every release's clips as cards, newest first, each tagged with its release. */
+function featureVideos(t) {
+  const w = t.featureVideos;
+  const texts = Object.entries(w.items).flatMap(([release, clips]) => Object.keys(clips).map(name => `${release}/${name}`));
+  const shown = FEATURE_VIDEOS.flatMap(({ release, clips }) => clips.map(name => `${release}/${name}`));
+  if (texts.join() !== shown.join()) throw new Error(`featureVideos: texts for ${texts.join(', ')}; clips ${shown.join(', ')}`);
+  const cards = FEATURE_VIDEOS.flatMap(({ release, clips }) => clips.map(name => ({ release, name, item: w.items[release][name] })))
+    .map(({ release, name, item }, i) => `
+      <li class="news-card" data-reveal style="--i:${i % 3}">
         ${clip({ media: `/media/whats-new/${release}/${name}`, label: item.title, play: t.showcase.play, size: WIDE_CLIP, className: 'clip-wide' })}
+        <p class="news-since"><span class="tag tag-release">${escape(fill(w.since, { _lang: t.lang, release }))}</span></p>
         <h3>${escape(item.title)}</h3>
         <p>${escape(item.text)}</p>
-      </li>`;
-  }).join('');
-  return `<section class="section whats-new" id="whats-new" data-clips data-play="${escape(t.showcase.play)}" data-pause="${escape(t.showcase.pause)}">
+      </li>`).join('');
+  return `<section class="section feature-videos" id="feature-videos" data-clips data-play="${escape(t.showcase.play)}" data-pause="${escape(t.showcase.pause)}">
     <header class="section-head" data-reveal>
-      <h2>${escape(fill(w.title, { ...vars(t.lang), release }))}</h2>
+      <h2>${escape(w.title)}</h2>
       <p>${escape(w.lead)}</p>
     </header>
     <ul class="news-grid">${cards}
@@ -298,7 +306,7 @@ export function renderPage(t, languages, assets) {
 
   ${showcase(t, assets)}
 
-  ${whatsNew(t)}
+  ${featureVideos(t)}
 
   <section class="section" id="features">
     <header class="section-head" data-reveal><h2>${escape(t.features.title)}</h2></header>
