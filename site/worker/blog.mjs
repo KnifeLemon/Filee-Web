@@ -398,8 +398,8 @@ async function postPage(env, route, found, now) {
       <ol>${citations.map(c => `<li><a href="${esc(c.url)}" rel="nofollow noopener">${esc(c.title || c.url)}</a><span class="blog-source-host">${esc(hostOf(c.url))}</span></li>`).join('')}</ol>
     </section>` : '';
   const adjacent = older || newer ? `<nav class="blog-adjacent" aria-label="${esc(`${t.previous}, ${t.next}`)}">
-      ${older ? `<a class="blog-adjacent-prev" rel="prev" href="${esc(blogPaths.post(t, older.slug))}"><span>${esc(t.previous)}</span><strong>${esc(older.title)}</strong></a>` : '<span></span>'}
-      ${newer ? `<a class="blog-adjacent-next" rel="next" href="${esc(blogPaths.post(t, newer.slug))}"><span>${esc(t.next)}</span><strong>${esc(newer.title)}</strong></a>` : '<span></span>'}
+      ${older ? `<a class="blog-adjacent-prev" rel="prev" href="${esc(blogPaths.post(t, older.slug))}"><span>${esc(t.previous)}</span><strong>${esc(older.title)}</strong></a>` : ''}
+      ${newer ? `<a class="blog-adjacent-next" rel="next" href="${esc(blogPaths.post(t, newer.slug))}"><span>${esc(t.next)}</span><strong>${esc(newer.title)}</strong></a>` : ''}
     </nav>` : '';
   const more = related.length ? `<section class="blog-related" aria-labelledby="blog-related-title">
       <h2 id="blog-related-title">${esc(fillText(t.related, { category: category?.name ?? '' }))}</h2>

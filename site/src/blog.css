@@ -1,9 +1,9 @@
 /* Hallmark · built: the project (filee.sh's styles.css system, kept: its tokens, faces, radius and chrome) · shape: long document (blog list, post) · genre: editorial · job: read · nav: the site's header · footer: the site's footer · v2.0.0 */
-/* critique: the site is loud on purpose (moving blobs, gradient buttons); a reading page needs the same voice turned down: still backdrop, one accent for links and the current filter, a 68ch column, generous leading per script, nothing that moves while you read. */
+/* critique: the site is loud on purpose (moving blobs, gradient buttons); a reading page needs the same voice turned down: still backdrop, one accent for links and the current filter, a reading column of about 68 characters, generous leading per script, nothing that moves while you read. */
 /* Loaded on blog pages only (the Worker's shells, src/blog-shell.mjs), after styles.css. Logical properties throughout: Arabic and Persian mirror by themselves. */
 
 :root {
-  --blog-measure: 68ch;
+  --blog-measure: 45.5rem; /* about 68 characters of the 18px body; in rem so every block of the column lines up */
   --blog-wide: 1040px;
   --blog-text: 18px;
   --blog-leading: 1.75;
@@ -190,7 +190,8 @@ html:has(.blog-page), .blog-page { overflow-x: clip; }
 .blog-sources a { color: var(--blog-link); overflow-wrap: anywhere; text-underline-offset: 0.18em; }
 .blog-source-host { display: block; color: var(--muted); font-size: 14px; }
 
-.blog-adjacent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 880px; margin: 64px auto 0; padding-inline: 24px; }
+/* Same width and start edge as the reading column; side by side when both exist, one alone fills the column. */
+.blog-adjacent { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; box-sizing: content-box; max-width: var(--blog-measure); margin: 64px auto 0; padding-inline: 24px; }
 .blog-adjacent a { display: grid; gap: 4px; align-content: start; padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; transition: border-color 0.2s; }
 .blog-adjacent a:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .blog-adjacent span { color: var(--muted); font-size: 14px; }
@@ -221,7 +222,7 @@ html:has(.blog-page), .blog-page { overflow-x: clip; }
   .prose .table-wrap { margin-inline: -16px; border-inline: 0; border-radius: 0; }
   .blog-cover { margin-inline: -16px; }
   .blog-cover img { border-radius: 0; }
-  .blog-adjacent { grid-template-columns: minmax(0, 1fr); }
+  .blog-adjacent { grid-auto-flow: row; }
   .blog-adjacent-next { text-align: start; }
   .blog-pages { grid-template-columns: 1fr 1fr; }
   .blog-pages-at { grid-column: 1 / -1; grid-row: 1; text-align: center; }
