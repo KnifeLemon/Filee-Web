@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Novidades do Filee {release}",
-    "lead": "Os destaques desta versão, em clipes curtos tirados do próprio app.",
-    "items": [
-      { "title": "Galeria de predefinições", "text": "Veja as predefinições que outras pessoas compartilharam, confira o que cada uma faz com seus arquivos e instale com um clique. Abra em Predefinições → Galeria de predefinições." },
-      { "title": "Compartilhe suas predefinições", "text": "“Exportar para a galeria…” verifica suas predefinições do jeito que a galeria verifica, mostra o que corrigir e salva um preset.json para enviar." },
-      { "title": "Originais para a Lixeira", "text": "Uma predefinição pode mover o original para a Lixeira quando o resultado fica pronto. Nada é apagado: dá para restaurar de lá." },
-      { "title": "Novos formatos", "text": "Texturas da Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, gravações NOV da Wisenet, sketches do Arduino e mais." },
-      { "title": "Windows on Arm e mongol", "text": "O Filee agora roda nativamente em PCs Windows on Arm e fala mongol (Монгол)." },
-      { "title": "E um pouco mais", "text": "Imagens ISO UDF 2.01, PDFs mesclados em um só tamanho de papel, Mesclar PDF no menu de Imagens, PDF/A que mantém os links e Yazi no Linux." }
-    ]
+  "featureVideos": {
+    "title": "Veja em ação",
+    "lead": "Clipes curtos do próprio app. A etiqueta mostra em qual versão cada recurso chegou.",
+    "since": "Desde a {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Arquivos compactados com senha", "text": "ZIP, 7Z, RAR e outros arquivos compactados com senha agora são extraídos. O Filee pede a senha e a esquece quando a conversão termina." },
+        "dvd": { "title": "De DVD para vídeo", "text": "Solte uma imagem de disco de DVD (ISO) em um formato de vídeo. Escolha o título e as faixas de áudio e de legenda que quer manter; os capítulos vêm junto." },
+        "captions": { "title": "Legendas traduzidas", "text": "Marque “Traduzir as legendas” em “Gerar legendas (Whisper)” para tê-las em outro idioma. O Ollama ou qualquer servidor local compatível com OpenAI faz a tradução." },
+        "frames": { "title": "Quadros marcados em Cortar um clipe", "text": "Cortar um clipe lista os quadros que você marcou, com suas notas, e os exporta como um único PDF ou em PNGs. A música pode se repetir até o fim do clipe." },
+        "updates": { "title": "Atualizações que esperam por você", "text": "O cartão de atualização tem “Depois” e “Pular esta versão” e não aparece sobre jogos e vídeos em tela cheia. As cópias portáteis e o Filee no macOS se atualizam sozinhos." },
+        "formats": { "title": "Novos formatos e um pouco mais", "text": "Legendas de Blu-ray (SUP), MSI e MSIX, jamovi, modelos 3DS e MDL, BLP, bordados JEF, BIN/CUE, paletas e .zst. E mais: PDFs em tons de cinza e taxa de bits do vídeo." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galeria de predefinições", "text": "Veja as predefinições que outras pessoas compartilharam, confira o que cada uma faz com seus arquivos e instale com um clique. Abra em Predefinições → Galeria de predefinições." },
+        "share": { "title": "Compartilhe suas predefinições", "text": "“Exportar para a galeria…” verifica suas predefinições do jeito que a galeria verifica, mostra o que corrigir e salva um preset.json para enviar." },
+        "trash": { "title": "Originais para a Lixeira", "text": "Uma predefinição pode mover o original para a Lixeira quando o resultado fica pronto. Nada é apagado: dá para restaurar de lá." },
+        "formats": { "title": "Novos formatos", "text": "Texturas da Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, gravações NOV da Wisenet, sketches do Arduino e mais." },
+        "mongolian": { "title": "Windows on Arm e mongol", "text": "O Filee agora roda nativamente em PCs Windows on Arm e fala mongol (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Anote suas imagens", "text": "Desenhe setas, molduras, destaques, texto e números direto na imagem. Adicione Anotar a um menu em Configurações → Menu circular." },
+        "crop_video": { "title": "Recorte vídeos", "text": "Remova as barras pretas encontradas automaticamente ou recorte em 16:9, 9:16, 4:3, 1:1 ou 21:9. Vídeo HDR continua HDR." },
+        "sheets": { "title": "Páginas por folha", "text": "Coloque 2, 4, 6, 8 ou 9 páginas de PDF em cada folha. As páginas continuam vetoriais e o texto fica nítido." },
+        "fields": { "title": "Só os formatos que você usa", "text": "Em Configurações → Áreas, desative as que você não usa, como CAD, 3D ou fontes. Os formatos delas saem do menu circular e das listas." },
+        "translate": { "title": "Legendas e traduções no seu PC", "text": "Crie legendas SRT a partir de um vídeo e traduza documentos, e-books e legendas com uma IA local. Nada sai do seu PC." }
+      }
+    }
   },
   "features": {
     "title": "O que o Filee faz",

@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Nouveautés de Filee {release}",
-    "lead": "Les nouveautés phares de cette version, en courts extraits tirés de l'application.",
-    "items": [
-      { "title": "Galerie de préréglages", "text": "Parcourez les préréglages partagés par d'autres, voyez ce que chacun fait à vos fichiers et installez-le en un clic. Ouvrez-la depuis Préréglages → Galerie de préréglages." },
-      { "title": "Partagez vos préréglages", "text": "« Exporter pour la galerie… » vérifie vos préréglages comme la galerie, liste ce qu'il faut corriger et enregistre un preset.json à soumettre." },
-      { "title": "Les originaux à la Corbeille", "text": "Un préréglage peut mettre l'original à la Corbeille une fois le résultat prêt. Rien n'est effacé : vous pouvez le restaurer depuis la Corbeille." },
-      { "title": "Nouveaux formats", "text": "Textures Valve (VTF), circuits imprimés Gerber, Obsidian Canvas, G-code, enregistrements NOV de Wisenet, croquis Arduino et plus encore." },
-      { "title": "Windows on Arm et mongol", "text": "Filee fonctionne désormais nativement sur les PC Windows on Arm et parle mongol (Монгол)." },
-      { "title": "Et encore un peu plus", "text": "Images ISO UDF 2.01, PDF fusionnés sur un seul format de papier, Fusionner les PDF sur le menu Images, PDF/A qui garde les liens et Yazi sous Linux." }
-    ]
+  "featureVideos": {
+    "title": "Voyez-le en action",
+    "lead": "De courts extraits tirés de l'application. L'étiquette indique la version qui a apporté chaque fonction.",
+    "since": "Depuis la {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Archives protégées par mot de passe", "text": "Les ZIP, 7Z, RAR et autres archives protégées par mot de passe s'extraient désormais. Filee demande le mot de passe et l'oublie à la fin de la conversion." },
+        "dvd": { "title": "Des DVD en vidéo", "text": "Déposez une image disque de DVD (ISO) sur un format vidéo. Choisissez le titre et les pistes audio et de sous-titres à garder ; les chapitres suivent." },
+        "captions": { "title": "Sous-titres traduits", "text": "Cochez « Traduire les sous-titres » sous « Générer des sous-titres (Whisper) » pour les obtenir dans une autre langue. Ollama ou un serveur local compatible OpenAI les traduit." },
+        "frames": { "title": "Images marquées dans Couper un extrait", "text": "Couper un extrait liste les images que vous avez marquées, avec leurs notes, et les exporte en un seul PDF ou en PNG. Sa musique peut tourner en boucle jusqu'à la fin de l'extrait." },
+        "updates": { "title": "Des mises à jour qui attendent", "text": "La carte de mise à jour propose « Plus tard » et « Ignorer cette version » et ne s'affiche plus sur les jeux et vidéos en plein écran. Les copies portables et Filee sur macOS se mettent à jour seules." },
+        "formats": { "title": "Nouveaux formats, et encore un peu plus", "text": "Sous-titres Blu-ray (SUP), MSI et MSIX, jamovi, modèles 3DS et MDL, BLP, broderies JEF, BIN/CUE, palettes et .zst. Et aussi des PDF en niveaux de gris et un débit vidéo." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galerie de préréglages", "text": "Parcourez les préréglages partagés par d'autres, voyez ce que chacun fait à vos fichiers et installez-le en un clic. Ouvrez-la depuis Préréglages → Galerie de préréglages." },
+        "share": { "title": "Partagez vos préréglages", "text": "« Exporter pour la galerie… » vérifie vos préréglages comme la galerie, liste ce qu'il faut corriger et enregistre un preset.json à soumettre." },
+        "trash": { "title": "Les originaux à la Corbeille", "text": "Un préréglage peut mettre l'original à la Corbeille une fois le résultat prêt. Rien n'est effacé : vous pouvez le restaurer depuis la Corbeille." },
+        "formats": { "title": "Nouveaux formats", "text": "Textures Valve (VTF), circuits imprimés Gerber, Obsidian Canvas, G-code, enregistrements NOV de Wisenet, croquis Arduino et plus encore." },
+        "mongolian": { "title": "Windows on Arm et mongol", "text": "Filee fonctionne désormais nativement sur les PC Windows on Arm et parle mongol (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Annoter les images", "text": "Dessinez flèches, cadres, surlignages, texte et numéros directement sur l'image. Ajoutez Annoter à un menu dans Paramètres → Menu circulaire." },
+        "crop_video": { "title": "Recadrer les vidéos", "text": "Supprimez les bandes noires détectées automatiquement ou recadrez en 16:9, 9:16, 4:3, 1:1 ou 21:9. Une vidéo HDR reste en HDR." },
+        "sheets": { "title": "Pages par feuille", "text": "Placez 2, 4, 6, 8 ou 9 pages PDF sur chaque feuille. Les pages restent vectorielles et le texte reste net." },
+        "fields": { "title": "Seulement les formats qui vous servent", "text": "Dans Paramètres → Domaines, désactivez ceux où vous ne travaillez pas, comme la CAO, la 3D ou les polices. Leurs formats quittent le menu circulaire et les listes." },
+        "translate": { "title": "Sous-titres et traductions sur votre PC", "text": "Créez des sous-titres SRT à partir d'une vidéo et traduisez documents, livres numériques et sous-titres avec une IA locale. Rien ne quitte votre PC." }
+      }
+    }
   },
   "features": {
     "title": "Ce que fait Filee",

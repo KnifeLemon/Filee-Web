@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Novità di Filee {release}",
-    "lead": "Le novità principali di questa versione, in brevi clip prese dall'app stessa.",
-    "items": [
-      { "title": "Galleria dei preset", "text": "Sfoglia i preset condivisi da altre persone, guarda cosa fa ciascuno ai tuoi file e installalo con un clic. Aprila da Preset → Galleria dei preset." },
-      { "title": "Condividi i tuoi preset", "text": "«Esporta per la galleria…» controlla i tuoi preset come fa la galleria, elenca cosa sistemare e salva un preset.json da inviare." },
-      { "title": "Originali nel Cestino", "text": "Un preset può spostare l'originale nel Cestino quando il risultato è pronto. Non viene eliminato nulla: puoi ripristinarlo da lì." },
-      { "title": "Nuovi formati", "text": "Texture Valve (VTF), circuiti stampati Gerber, Obsidian Canvas, G-code, registrazioni NOV di Wisenet, sketch Arduino e altro." },
-      { "title": "Windows on Arm e mongolo", "text": "Filee ora funziona in modo nativo sui PC Windows on Arm e parla mongolo (Монгол)." },
-      { "title": "E qualcosa in più", "text": "Immagini ISO UDF 2.01, PDF uniti su un solo formato carta, Unisci PDF nel donut Immagini, PDF/A che mantiene i link e Yazi su Linux." }
-    ]
+  "featureVideos": {
+    "title": "Guardalo in azione",
+    "lead": "Brevi clip prese dall'app stessa. L'etichetta indica in quale versione è arrivata ogni funzione.",
+    "since": "Dalla {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Archivi protetti da password", "text": "ZIP, 7Z, RAR e altri archivi con password ora si estraggono. Filee chiede la password e la dimentica quando la conversione finisce." },
+        "dvd": { "title": "Dai DVD ai video", "text": "Trascina un'immagine disco DVD (ISO) su un formato video. Scegli il titolo e le tracce audio e dei sottotitoli da tenere; i capitoli restano." },
+        "captions": { "title": "Sottotitoli tradotti", "text": "Spunta «Traduci i sottotitoli» sotto «Genera sottotitoli (Whisper)» per averli in un'altra lingua. Li traduce Ollama o qualsiasi server locale compatibile con OpenAI." },
+        "frames": { "title": "Fotogrammi segnati in Taglia una clip", "text": "Taglia una clip elenca i fotogrammi che hai segnato, con le loro note, e li esporta in un unico PDF o in PNG. La sua musica può ripetersi fino alla fine della clip." },
+        "updates": { "title": "Aggiornamenti che aspettano", "text": "La scheda dell'aggiornamento ha «Più tardi» e «Salta questa versione» e non compare sopra giochi e video a schermo intero. Le copie portatili e Filee su macOS si aggiornano da sole." },
+        "formats": { "title": "Nuovi formati e qualcosa in più", "text": "Sottotitoli Blu-ray (SUP), MSI e MSIX, jamovi, modelli 3DS e MDL, BLP, ricami JEF, BIN/CUE, palette e .zst. In più PDF in scala di grigi e un bitrate video." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galleria dei preset", "text": "Sfoglia i preset condivisi da altre persone, guarda cosa fa ciascuno ai tuoi file e installalo con un clic. Aprila da Preset → Galleria dei preset." },
+        "share": { "title": "Condividi i tuoi preset", "text": "«Esporta per la galleria…» controlla i tuoi preset come fa la galleria, elenca cosa sistemare e salva un preset.json da inviare." },
+        "trash": { "title": "Originali nel Cestino", "text": "Un preset può spostare l'originale nel Cestino quando il risultato è pronto. Non viene eliminato nulla: puoi ripristinarlo da lì." },
+        "formats": { "title": "Nuovi formati", "text": "Texture Valve (VTF), circuiti stampati Gerber, Obsidian Canvas, G-code, registrazioni NOV di Wisenet, sketch Arduino e altro." },
+        "mongolian": { "title": "Windows on Arm e mongolo", "text": "Filee ora funziona in modo nativo sui PC Windows on Arm e parla mongolo (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Annota le immagini", "text": "Disegna frecce, cornici, evidenziazioni, testo e numeri direttamente sull'immagine. Aggiungi Annota a un donut in Impostazioni → Barra donut." },
+        "crop_video": { "title": "Ritaglia i video", "text": "Rimuovi le bande nere trovate in automatico o ritaglia in 16:9, 9:16, 4:3, 1:1 o 21:9. I video HDR restano HDR." },
+        "sheets": { "title": "Pagine per foglio", "text": "Metti 2, 4, 6, 8 o 9 pagine PDF su ogni foglio. Le pagine restano vettoriali e il testo resta nitido." },
+        "fields": { "title": "Solo i formati che usi", "text": "In Impostazioni → Settori disattiva quelli in cui non lavori, come CAD, 3D o caratteri. I loro formati spariscono dal donut e dagli elenchi." },
+        "translate": { "title": "Sottotitoli e traduzioni sul tuo PC", "text": "Crea sottotitoli SRT da un video e traduci documenti, ebook e sottotitoli con un'IA locale. Niente lascia il tuo PC." }
+      }
+    }
   },
   "features": {
     "title": "Cosa fa Filee",

@@ -92,17 +92,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Novedades de Filee {release}",
-    "lead": "Lo más destacado de esta versión, en clips cortos tomados de la propia app.",
-    "items": [
-      { "title": "Galería de ajustes preestablecidos", "text": "Explora los ajustes que otras personas han compartido, mira qué hace cada uno con tus archivos e instálalo con un clic. Ábrela en Ajustes preestablecidos → Galería." },
-      { "title": "Comparte tus ajustes", "text": "«Exportar para la galería…» revisa tus ajustes como lo hace la galería, te dice qué corregir y guarda un preset.json para enviarlo." },
-      { "title": "Los originales, a la Papelera", "text": "Un ajuste puede mover el original a la Papelera de reciclaje cuando el resultado está listo. No se borra nada: puedes restaurarlo desde allí." },
-      { "title": "Nuevos formatos", "text": "Texturas de Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, grabaciones NOV de Wisenet, sketches de Arduino y más." },
-      { "title": "Windows on Arm y mongol", "text": "Filee ya funciona de forma nativa en equipos Windows on Arm y habla mongol (Монгол)." },
-      { "title": "Y un poco más", "text": "Imágenes ISO UDF 2.01, PDF combinados en un solo tamaño de papel, Combinar PDF en el menú de Imágenes, PDF/A que conserva los enlaces y Yazi en Linux." }
-    ]
+  "featureVideos": {
+    "title": "Míralo en acción",
+    "lead": "Clips cortos de la propia aplicación. La etiqueta indica en qué versión llegó cada función.",
+    "since": "Desde la {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Archivos comprimidos con contraseña", "text": "Los ZIP, 7Z, RAR y otros archivos comprimidos con contraseña ya se descomprimen. Filee pide la contraseña y la olvida al terminar la conversión." },
+        "dvd": { "title": "De DVD a vídeo", "text": "Suelta una imagen de disco de DVD (ISO) sobre un formato de vídeo. Elige el título y las pistas de audio y subtítulos que quieres conservar; los capítulos se mantienen." },
+        "captions": { "title": "Subtítulos traducidos", "text": "Marca «Traducir los subtítulos» en «Generar subtítulos (Whisper)» para tenerlos en otro idioma. Los traduce Ollama o cualquier servidor local compatible con OpenAI." },
+        "frames": { "title": "Fotogramas marcados en Cortar un clip", "text": "Cortar un clip muestra los fotogramas que marcaste, con sus notas, y los exporta como un solo PDF o en PNG. Su música puede repetirse hasta el final del clip." },
+        "updates": { "title": "Actualizaciones que esperan", "text": "La tarjeta de actualización tiene «Más tarde» y «Omitir esta versión» y no aparece sobre juegos ni vídeos a pantalla completa. Las copias portátiles y Filee en macOS se actualizan solas." },
+        "formats": { "title": "Nuevos formatos y un poco más", "text": "Subtítulos de Blu-ray (SUP), MSI y MSIX, jamovi, modelos 3DS y MDL, BLP, bordados JEF, BIN/CUE, paletas y .zst. Además, PDF en grises y tasa de bits del vídeo." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galería de ajustes preestablecidos", "text": "Explora los ajustes que otras personas han compartido, mira qué hace cada uno con tus archivos e instálalo con un clic. Ábrela en Ajustes preestablecidos → Galería." },
+        "share": { "title": "Comparte tus ajustes", "text": "«Exportar para la galería…» revisa tus ajustes como lo hace la galería, te dice qué corregir y guarda un preset.json para enviarlo." },
+        "trash": { "title": "Los originales, a la Papelera", "text": "Un ajuste puede mover el original a la Papelera de reciclaje cuando el resultado está listo. No se borra nada: puedes restaurarlo desde allí." },
+        "formats": { "title": "Nuevos formatos", "text": "Texturas de Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, grabaciones NOV de Wisenet, sketches de Arduino y más." },
+        "mongolian": { "title": "Windows on Arm y mongol", "text": "Filee ya funciona de forma nativa en equipos Windows on Arm y habla mongol (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Anota tus imágenes", "text": "Dibuja flechas, recuadros, resaltados, texto y números directamente sobre la imagen. Añade Anotar a un menú en Ajustes → Menú circular." },
+        "crop_video": { "title": "Recorta vídeos", "text": "Quita las bandas negras detectadas automáticamente o recorta a 16:9, 9:16, 4:3, 1:1 o 21:9. El vídeo HDR sigue en HDR." },
+        "sheets": { "title": "Páginas por hoja", "text": "Pon 2, 4, 6, 8 o 9 páginas de un PDF en cada hoja. Las páginas siguen siendo vectoriales y el texto se ve nítido." },
+        "fields": { "title": "Solo los formatos que usas", "text": "En Ajustes → Áreas, desactiva las que no usas, como CAD, 3D o fuentes. Sus formatos desaparecen del menú circular y de las listas." },
+        "translate": { "title": "Subtítulos y traducciones en tu equipo", "text": "Crea subtítulos SRT a partir de un vídeo y traduce documentos, libros electrónicos y subtítulos con una IA local. Nada sale de tu equipo." }
+      }
+    }
   },
   "features": {
     "title": "Lo que hace Filee",
