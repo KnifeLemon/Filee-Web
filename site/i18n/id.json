@@ -176,7 +176,7 @@
       ["Engine opsional", "{engineNames}"],
       ["Baris perintah", "filee convert dan filee watch, ditambahkan ke PATH oleh Setup"],
       ["Bahasa", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
-      ["Pembaruan", "Dipasang dari dalam aplikasi dengan satu klik; setiap pembaruan menyebutkan apakah wajib, disarankan, atau opsional"]
+      ["Pembaruan", "Dipasang dari dalam aplikasi dengan satu klik, termasuk versi portabel dan macOS; setiap pembaruan menyebutkan apakah wajib, disarankan, atau opsional, dan bisa ditunda dengan “Nanti” atau “Lewati versi ini”"]
     ]
   },
   "download": {
@@ -410,6 +410,10 @@
           [
             "--pages <range>",
             "Halaman PDF, misalnya `13-55` atau `1-3,8,12-15` (bawaan: halaman dari preset)"
+          ],
+          [
+            "--password <password>",
+            "Kata sandi arsip terenkripsi (ZIP, 7Z, RAR) yang akan diekstrak; `-` membacanya dari input sehingga tidak muncul di baris perintah"
           ],
           [
             "--overwrite",

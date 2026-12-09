@@ -176,7 +176,7 @@
       ["İsteğe bağlı motorlar", "{engineNames}"],
       ["Komut satırı", "filee convert ve filee watch, Kurulum tarafından PATH'e eklenir"],
       ["Diller", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
-      ["Güncellemeler", "Tek tıklamayla uygulamanın içinden kurulur; her güncelleme gerekli, önerilen veya isteğe bağlı olduğunu belirtir"]
+      ["Güncellemeler", "Taşınabilir sürümler ve macOS dahil, tek tıklamayla uygulamanın içinden kurulur; her güncelleme gerekli, önerilen veya isteğe bağlı olduğunu belirtir ve “Daha sonra” ya da “Bu sürümü atla” ile ertelenebilir"]
     ]
   },
   "download": {
@@ -410,6 +410,10 @@
           [
             "--pages <range>",
             "PDF'lerin sayfaları, örneğin `13-55` veya `1-3,8,12-15` (varsayılan olarak ön ayardakiler)"
+          ],
+          [
+            "--password <password>",
+            "Açılacak şifreli arşivlerin (ZIP, 7Z, RAR) parolası; `-` parolayı girdiden okur, böylece komut satırında görünmez"
           ],
           [
             "--overwrite",
