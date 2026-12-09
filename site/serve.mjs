@@ -1,12 +1,17 @@
 // Local preview of dist/ that behaves like Cloudflare's static assets (folder index pages, trailing-slash
 // redirects, 404.html, the Worker's preset downloads, served but not counted) and rebuilds when src/, i18n/ or public/
-// change. Usage: node serve.mjs [port]
+// change. The blog (/blog/… in every language) goes through the Worker's own code without a database: an empty blog,
+// as on a fresh deploy. To see posts, use `npm run preview` (wrangler dev) with a local D1, see README.md. The blog's
+// frame is loaded once: restart after changing src/ to see it there. Usage: node serve.mjs [port]
 
 import { spawn } from 'node:child_process';
 import { createReadStream, watch } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
+import { Readable } from 'node:stream';
+import { pathToFileURL } from 'node:url';
+import { isBlogPath } from './src/blog-paths.mjs';
 
 const ROOT = import.meta.dirname;
 
@@ -42,8 +47,22 @@ for (const folder of ['src', 'i18n', 'public']) {
 
 const isFile = async path => (await stat(path).catch(() => null))?.isFile() ?? false;
 
+// The Worker's blog (after the first build: it imports the generated shells), with the site's 404 page as ASSETS.
+const { handleBlog } = await import(pathToFileURL(join(ROOT, 'worker', 'blog.mjs')).href);
+const ASSETS = { fetch: async () => new Response(Readable.toWeb(createReadStream(join(DIST, '404.html'))), { status: 404 }) };
+
+async function blog(req, res, url) {
+  const body = req.method === 'POST' ? Readable.toWeb(req) : undefined;
+  const request = new Request(url, { method: req.method, headers: req.headers, body, duplex: 'half' });
+  const response = await handleBlog(request, { ASSETS }, { waitUntil() {} });
+  res.writeHead(response.status, Object.fromEntries(response.headers));
+  if (response.body) Readable.fromWeb(response.body).pipe(res);
+  else res.end();
+}
+
 createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
+  const url = new URL(req.url, `http://localhost:${PORT}`);
+  if (isBlogPath(url.pathname)) return blog(req, res, url);
   // The Worker's preset download link (worker/index.mjs), without the counting.
   const download = /^\/presets\/download\/([a-z0-9-]+)\/?$/.exec(url.pathname);
   if (download) url.pathname = `/presets/files/presets/${download[1]}/preset.json`;

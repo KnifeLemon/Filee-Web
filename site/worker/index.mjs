@@ -1,5 +1,6 @@
-// The site's Worker. It runs only for /presets/download/<id> (wrangler.jsonc → assets.run_worker_first); every other
-// request goes straight to the static assets, as before.
+// The site's Worker. It runs only for the paths in wrangler.jsonc → assets.run_worker_first: /presets/download/<id>
+// (below) and the blog, /blog/… in every language and /api/blog/beacon (worker/blog.mjs, rendered from the D1 database
+// filee-blog). Every other request goes straight to the static assets, as before.
 //
 // /presets/download/<id>: serves the preset's mirrored preset.json (dist/presets/files/presets/<id>/preset.json, written
 // by the build) as a download and adds one to that preset's counter for the day (UTC) in D1:
@@ -12,6 +13,8 @@
 // would need the IP) that keeps a single script hammering the link from inflating a preset's count by much. Unknown ids
 // get the 404 page and are never counted, so the table only ever holds published presets. If counting fails (no D1
 // binding, D1 down), the download still works.
+
+import { handleBlog } from './blog.mjs';
 
 export const LIMIT = 30;
 const ID = /^\/presets\/download\/([a-z0-9][a-z0-9-]{1,46}[a-z0-9])\/?$/;
@@ -43,6 +46,8 @@ async function count(db, id, now) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const blog = await handleBlog(request, env, ctx);
+    if (blog) return blog;
     const match = ID.exec(url.pathname);
     if (!match) return env.ASSETS.fetch(request);
     if (request.method !== 'GET' && request.method !== 'HEAD') {

@@ -74,6 +74,12 @@ ${PAIRS.map(p => `- [${pairMeta(t, p).h1}](${SITE}${paths.convert(t, pairSlug(p)
 
 ${languages.map(l => `- [${l.name}](${SITE}${l.path}), [format catalog](${SITE}${paths.formats(l)}), [command line guide](${SITE}${paths.cli(l)})`).join('\n')}
 
+## Blogs & News
+
+- [Blogs & News](${SITE}/blog/): release news and how-tos from the Filee team, in every language of the site
+- [Latest posts for AI assistants](${SITE}/blog/llms.txt): titles, summaries and links to a Markdown copy of each post
+- [RSS feed](${SITE}/blog/feed.xml)
+
 ## Source code and documentation
 
 - [GitHub repository](${REPO})
