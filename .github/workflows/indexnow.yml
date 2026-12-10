@@ -1,0 +1,50 @@
+# Sends the sitemap to IndexNow (Bing, Naver, Yandex, Seznam…) after Workers Builds deploys main, the way
+# "npm run deploy" does after a deploy by hand. Skipped when the deployed commit changed nothing under site/,
+# so commits that only touch marketing/ or the workflows don't ping. Google does not take IndexNow; it reads the
+# sitemap submitted in Search Console.
+
+name: IndexNow after deploy
+
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.check_run.name == 'Workers Builds: filee-site' &&
+       github.event.check_run.conclusion == 'success' &&
+       github.event.check_run.check_suite.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.check_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - name: Did this deploy change the site?
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || ! git rev-parse -q --verify HEAD^ >/dev/null; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet HEAD^ HEAD -- site/; then
+            echo "site=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing under site/ changed; no IndexNow ping."
+          else
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.changed.outputs.site == 'true'
+        with:
+          node-version: 22
+      - if: steps.changed.outputs.site == 'true'
+        run: node site/indexnow.mjs --live
