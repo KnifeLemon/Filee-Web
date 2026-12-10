@@ -433,7 +433,7 @@ async function postPage(env, route, found, now) {
       <h2 id="blog-related-title">${esc(fillText(t.related, { category: category?.name ?? '' }))}</h2>
       <ul class="blog-grid blog-grid-small">${related.map(r => card(t, r, cats, { heading: 'h3' })).join('')}</ul>
     </section>` : '';
-  const coverImage = post.cover_key ? `<figure class="blog-cover">${cover(post, { eager: true, sizes: '(min-width: 1100px) 1040px, 100vw' })}</figure>` : '';
+  const coverImage = post.cover_key ? `<figure class="blog-cover">${cover(post, { eager: true, sizes: '(min-width: 928px) 880px, 100vw' })}</figure>` : '';
 
   const main = `
   <article class="blog-post" data-blog-post="${Number(post.id)}" data-blog-lang="${esc(shown)}"${textAttrs(t, shown)}>
