@@ -436,6 +436,6 @@ test('counting: bots on the request (target md for Markdown), people through the
     { post_id: 1, kind: 'view', ref_host: 'chatgpt.com', device: 'ios', agent: 'human', agent_name: '', from_ai: 1, target: '', n: 2, dwell_ms: 0 },
     { post_id: 1, kind: 'view', ref_host: 'perplexity.ai', device: 'windows', agent: 'human', agent_name: '', from_ai: 1, target: 'md', n: 1, dwell_ms: 0 },
   ]);
-  await countEvent(BLOG_DB, { post: 1, lang: 'en', kind: 'view' }, Date.parse('2026-12-10T00:00:01Z'));
-  assert.equal(BLOG_DB.db.prepare("SELECT COUNT(*) AS n FROM blog_stats WHERE day = '2026-12-10'").get().n, 1);
+  await countEvent(BLOG_DB, { post: 1, lang: 'en', kind: 'view' }, Date.parse('2031-01-01T00:00:01Z'));
+  assert.equal(BLOG_DB.db.prepare("SELECT COUNT(*) AS n FROM blog_stats WHERE day = '2031-01-01'").get().n, 1);
 });
