@@ -218,6 +218,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF бол хаана ч адилхан харагдах ёстой баримт хуваалцах стандарт. Фонт, бүтэц, зураг тогтмол бөгөөд ямар ч төхөөрөмж дээр нээгдэнэ. Энэ нь бас PDF-ийг засварлахад хэцүү болгодог.`],
   [`one page`, `нэг хуудас`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `хүснэгт бүр тусдаа ажлын хуудас болж, хүснэгтээс гадуурх текст орхигдоно`],
 
   // Documents
   [`Documents`, `Баримт бичиг`],
@@ -342,6 +343,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI бол 1990-ээд оны Microsoft-ын видео сав. Видео камер, хуучин камер, архивт одоо ч AVI файл байдаг бөгөөд тэдгээр нь ихэвчлэн том, утсан дээр муу дэмжигддэг.`],
   [`one still frame or every frame`, `нэг хөдөлгөөнгүй кадр эсвэл бүх кадр`],
+  [`DVD-Video disc images without copy protection`, `хуулбарлахаас хамгаалалтгүй DVD-Video дискний дүрс`],
 
   // Audio
   [`Audio`, `Аудио`],
@@ -378,6 +380,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `SAMI хадмал (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) бол Microsoft-ын HTML-тэй төстэй хадмалын формат. Солонгост одоо ч сонгодог хадмалын файл хэвээр бөгөөд ихэвчлэн хуучин CP949 кодчилолоор хадгалагдсан байдаг тул шинэ тоглуулагчид эвдэрсэн текст харуулдаг.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `зургуудын текстийг Tesseract-аар, Mac дээр Apple Vision-оор таньдаг`],
 
   // Archives
   [`Archives`, `Архив`],

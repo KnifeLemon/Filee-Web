@@ -231,6 +231,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF es el estándar para compartir documentos que deben verse igual en todas partes. Las fuentes, el diseño y las imágenes son fijos, y se abre en cualquier dispositivo. Por eso mismo los PDF son difíciles de editar.`],
   [`one page`, `una página`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `cada tabla pasa a su propia hoja; el texto fuera de las tablas se omite`],
 
   // Documents
   [`Documents`, `Documentos`],
@@ -355,6 +356,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI es el contenedor de vídeo de Microsoft de los años noventa. Las videocámaras, las cámaras antiguas y los archivos guardan todavía ficheros AVI, que suelen ser grandes y se reproducen mal en los móviles.`],
   [`one still frame or every frame`, `una imagen fija o cada fotograma`],
+  [`DVD-Video disc images without copy protection`, `imágenes de discos DVD-Video sin protección anticopia`],
 
   // Audio
   [`Audio`, `Audio`],
@@ -391,6 +393,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `Subtítulos SAMI (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) es el formato de subtítulos de Microsoft, parecido a HTML. En Corea sigue siendo el archivo de subtítulos clásico, a menudo guardado en la antigua codificación CP949, que los reproductores modernos muestran como texto ilegible.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `el texto de las imágenes se reconoce con Tesseract, o con Apple Vision en un Mac`],
 
   // Archives
   [`Archives`, `Archivos comprimidos`],

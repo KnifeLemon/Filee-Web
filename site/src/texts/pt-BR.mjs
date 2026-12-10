@@ -230,6 +230,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF é o padrão para compartilhar documentos que precisam ter a mesma aparência em qualquer lugar. Fontes, layout e imagens são fixos, e ele abre em qualquer dispositivo. Por isso mesmo, PDFs são difíceis de editar.`],
   [`one page`, `uma página`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `cada tabela vira uma planilha própria; o texto fora das tabelas fica de fora`],
 
   // Documents
   [`Documents`, `Documentos`],
@@ -354,6 +355,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI é o contêiner de vídeo da Microsoft dos anos 1990. Filmadoras, câmeras antigas e acervos ainda guardam arquivos AVI, que costumam ser grandes e têm pouco suporte em celulares.`],
   [`one still frame or every frame`, `um quadro estático ou todos os quadros`],
+  [`DVD-Video disc images without copy protection`, `imagens de discos DVD-Video sem proteção contra cópia`],
 
   // Audio
   [`Audio`, `Áudio`],
@@ -390,6 +392,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `Legendas SAMI (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) é o formato de legenda da Microsoft parecido com HTML. Ainda é o arquivo de legenda clássico na Coreia, muitas vezes salvo na antiga codificação CP949, que players mais novos mostram como texto corrompido.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `o texto das imagens é reconhecido com o Tesseract, ou com o Apple Vision no Mac`],
 
   // Archives
   [`Archives`, `Arquivos compactados`],
