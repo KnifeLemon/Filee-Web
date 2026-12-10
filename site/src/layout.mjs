@@ -35,6 +35,10 @@ const ALTERNATIVETO = 'https://alternativeto.net/software/filee-1/about/?utm_sou
 const LINKEDIN = 'https://www.linkedin.com/company/filee-sh/';
 /** The LinkedIn logo (Simple Icons, CC0), drawn in the badge's text colour. */
 const LINKEDIN_LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>';
+/** Filee's Instagram account (footer badge next to LinkedIn). */
+const INSTAGRAM = 'https://www.instagram.com/filee.sh/';
+/** An Instagram glyph (rounded square, lens, flash), drawn in the badge's text colour. */
+const INSTAGRAM_LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>';
 
 export const escape = value => String(value)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -343,6 +347,7 @@ function footer(t, languages, alternates) {
       <div class="footer-badges">
         <a class="footer-badge" href="${ALTERNATIVETO}" rel="noopener" target="_blank"><picture><source srcset="/media/badges/alternativeto-dark.svg" media="(prefers-color-scheme: dark)"><img src="/media/badges/alternativeto-light.svg" alt="Filee on AlternativeTo" width="141" height="48" loading="lazy" decoding="async"></picture></a>
         <a class="footer-badge footer-linkedin" href="${LINKEDIN}" rel="noopener" target="_blank" aria-label="Filee on LinkedIn" title="LinkedIn">${LINKEDIN_LOGO}</a>
+        <a class="footer-badge footer-instagram" href="${INSTAGRAM}" rel="noopener" target="_blank" aria-label="Filee on Instagram" title="Instagram">${INSTAGRAM_LOGO}</a>
       </div>
     </div>
     ${column(t.footer.product, [
