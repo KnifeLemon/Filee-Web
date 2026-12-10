@@ -3,9 +3,9 @@
 // writes them, the blog's texts and icons and the security headers into worker/generated/blog-shells.mjs (gitignored);
 // Wrangler bundles that module with the Worker, so a deploy always has the frame of the same build as dist/.
 //
-// Placeholders: @@TITLE@@ @@DESCRIPTION@@ @@IMAGE@@ @@IMAGE_ALT@@ @@OG_TYPE@@ @@HREFLANG@@ @@HEAD@@ @@MAIN@@ and
-// @@ALT_<lang>@@ (the path of this page in each language: canonical, og:url, both language menus, the language
-// suggestion). The Worker fills them in one pass (worker/blog.mjs → fillShell), with values it has escaped.
+// Placeholders: @@TITLE@@ @@DESCRIPTION@@ @@IMAGE@@ @@IMAGE_ALT@@ @@OG_TYPE@@ @@HREFLANG@@ @@CANONICAL@@ @@HEAD@@ @@MAIN@@
+// and @@ALT_<lang>@@ (the path of this page in each language: og:url, both language menus, the language suggestion).
+// The Worker fills them in one pass (worker/blog.mjs → fillShell), with values it has escaped.
 
 import { fill, vars } from './catalog.mjs';
 import { downloadCard, icon, renderDocument } from './layout.mjs';
@@ -27,7 +27,7 @@ function shell(t, languages, assets) {
     t, languages, assets, alternates,
     title: '@@TITLE@@', description: '@@DESCRIPTION@@',
     image: { url: '@@IMAGE@@', alt: '@@IMAGE_ALT@@' },
-    ogType: '@@OG_TYPE@@', hreflang: '@@HREFLANG@@',
+    ogType: '@@OG_TYPE@@', hreflang: '@@HREFLANG@@', canonical: '@@CANONICAL@@',
     extraHead: '@@HEAD@@',
     main: `@@MAIN@@\n${download}`,
     nav: 'blog', bodyClass: 'blog-page',

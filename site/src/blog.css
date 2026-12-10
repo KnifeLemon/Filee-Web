@@ -76,6 +76,8 @@ html:has(.blog-page), .blog-page { overflow-x: clip; }
 .blog-meta time, .blog-meta span { font-variant-numeric: tabular-nums; }
 .blog-category { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 28px; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--blog-link); font-weight: 650; text-decoration: none; }
 .blog-category:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+/* A post shown in another language than the page's (no translation yet): which one, beside the category. */
+.blog-card-lang { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border: 1px solid var(--blog-rule); border-radius: 999px; font-size: 13px; font-weight: 600; }
 
 /* The newest post on the first page leads, wide. */
 .blog-card-featured { grid-column: 1 / -1; }
@@ -94,8 +96,6 @@ html:has(.blog-page), .blog-page { overflow-x: clip; }
 .blog-empty h2 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 780; letter-spacing: -0.02em; }
 .blog-empty p { margin-top: 12px; color: var(--muted); }
 .blog-empty .btn { margin-top: 8px; }
-.blog-empty-langs { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.blog-empty-langs a { color: var(--blog-link); font-weight: 600; }
 .blog-error { padding-bottom: 24px; }
 
 /* ───────── Category sheet (phones) ───────── */
@@ -120,6 +120,9 @@ html:has(.blog-page), .blog-page { overflow-x: clip; }
 .blog-post-head h1 { margin-top: 16px; font-size: clamp(32px, 4vw, 50px); font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .blog-post-summary { margin-top: 16px; color: var(--muted); font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; text-wrap: pretty; }
 .blog-post-head .blog-meta { margin-top: 20px; }
+/* The notice above a post shown in another language than the page's. */
+.blog-fallback { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding: 12px 16px; border-radius: 14px; background: var(--accent-soft); color: var(--ink); font-size: 15px; line-height: 1.5; }
+.blog-fallback .icon { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: var(--blog-link); }
 .blog-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 16px; color: var(--muted); font-size: 14px; }
 .blog-langs .icon { width: 16px; height: 16px; fill: currentColor; }
 .blog-langs a { display: inline-flex; align-items: center; min-height: 32px; color: var(--blog-link); font-weight: 600; text-underline-offset: 0.18em; }
