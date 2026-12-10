@@ -1,10 +1,9 @@
 /* Hallmark · built: the project (filee.sh's styles.css system, kept: its tokens, faces, radius and chrome) · shape: long document (blog list, post) · genre: editorial · job: read · nav: the site's header · footer: the site's footer · v2.0.0 */
-/* critique: the site is loud on purpose (moving blobs, gradient buttons); a reading page needs the same voice turned down: still backdrop, one accent for links and the current filter, a reading column of about 68 characters, generous leading per script, nothing that moves while you read. */
+/* critique: the site is loud on purpose (moving blobs, gradient buttons); a reading page needs the same voice turned down: still backdrop, one accent for links and the current filter, one reading column that the cover shares, generous leading per script, nothing that moves while you read. */
 /* Loaded on blog pages only (the Worker's shells, src/blog-shell.mjs), after styles.css. Logical properties throughout: Arabic and Persian mirror by themselves. */
 
 :root {
-  --blog-measure: 45.5rem; /* about 68 characters of the 18px body; in rem so every block of the column lines up */
-  --blog-wide: 1040px;
+  --blog-measure: 55rem; /* one width for the title, cover and body (about 85 characters of the 18px body), so their edges line up; in rem so every block of the column lines up */
   --blog-text: 18px;
   --blog-leading: 1.75;
   --blog-link: var(--accent-strong);
@@ -126,10 +125,10 @@ html:has(.blog-page), .blog-page { overflow-x: clip; }
 .blog-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 16px; color: var(--muted); font-size: 14px; }
 .blog-langs .icon { width: 16px; height: 16px; fill: currentColor; }
 .blog-langs a { display: inline-flex; align-items: center; min-height: 32px; color: var(--blog-link); font-weight: 600; text-underline-offset: 0.18em; }
-.blog-cover { max-width: var(--blog-wide); margin: clamp(28px, 4vw, 44px) auto 0; }
+.blog-cover { max-width: var(--blog-measure); margin: clamp(28px, 4vw, 44px) auto 0; }
 .blog-cover img { width: 100%; height: auto; border-radius: 20px; background: var(--surface-2); }
 
-/* The reading column: about 68 characters, leading by script (below). */
+/* The reading column: as wide as the cover, leading by script (below). */
 .prose { margin-top: clamp(28px, 4vw, 48px); line-height: var(--blog-leading); overflow-wrap: break-word; }
 .prose > * + * { margin-top: 1.15em; }
 .prose p, .prose li { text-wrap: pretty; }
