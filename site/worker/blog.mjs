@@ -6,8 +6,11 @@
 // sitemap and llms.txt of every language, and the reading beacon. Pages are cached at the edge for a minute
 // (s-maxage 60, stale-while-revalidate 600), so a post scheduled for 10:00 shows up by 10:01 by itself.
 //
-// Visibility: status 'published', visible 1, publish_at in the past, and a post_i18n row in the page's language.
-// Anything else is the site's 404 page. Missing tables (a database before its first migration) or no binding at all
+// Visibility: status 'published', visible 1 and publish_at in the past. Anything else is the site's 404 page.
+// Languages: a post's text is the page's language, else English, else the post's source language (see SHOWN). Lists and
+// pages show such a fallback with its language marked (lang/dir, a badge, a notice); a fallback page is noindex, its
+// canonical is the shown language's page and its hreflang lists real translations only. The feeds, the sitemap and
+// llms.txt list real translations only. Missing tables (a database before its first migration) or no binding at all
 // (local preview) give an empty blog; a failing database gives a 503 page, never a cached 404 ("couldn't fetch" is not
 // "doesn't exist").
 //
@@ -114,9 +117,15 @@ async function categories(db, lang) {
   return byId;
 }
 
-const CARD = `p.id, p.slug, p.category_id, p.publish_at, p.updated_at AS post_updated, i.updated_at AS text_updated, i.title,
-  i.summary, i.reading_minutes, m.r2_key AS cover_key, m.width AS cover_w, m.height AS cover_h`;
-const CARD_FROM = 'posts p JOIN post_i18n i ON i.post_id = p.id AND i.lang = ?2 LEFT JOIN media m ON m.id = p.cover_media_id';
+/** The language a post is shown in on pages of language ?2: that one, else English, else the post's source language. */
+const SHOWN = `(SELECT x.lang FROM post_i18n x WHERE x.post_id = p.id AND x.lang IN (?2, 'en', p.source_lang)
+  ORDER BY CASE x.lang WHEN ?2 THEN 0 WHEN 'en' THEN 1 ELSE 2 END LIMIT 1)`;
+const CARD = `p.id, p.slug, p.category_id, p.publish_at, p.updated_at AS post_updated, i.updated_at AS text_updated, i.lang AS text_lang,
+  i.title, i.summary, i.reading_minutes, m.r2_key AS cover_key, m.width AS cover_w, m.height AS cover_h`;
+/** Every public post, each in the language it is shown in (lists, neighbours, the Markdown index). */
+const CARD_FROM = `posts p JOIN post_i18n i ON i.post_id = p.id AND i.lang = ${SHOWN} LEFT JOIN media m ON m.id = p.cover_media_id`;
+/** Only the posts translated to ?2 (the feeds). */
+const TRANSLATED_FROM = 'posts p JOIN post_i18n i ON i.post_id = p.id AND i.lang = ?2 LEFT JOIN media m ON m.id = p.cover_media_id';
 const NEWEST = 'ORDER BY julianday(p.publish_at) DESC, p.id DESC';
 
 /* ───────── Responses ───────── */
@@ -146,9 +155,10 @@ function fillShell(lang, values, alternates) {
   });
 }
 
-function page(t, { title, description, main, head = '', hreflang, alternates, image, imageAlt, ogType = 'website' }) {
+function page(t, { title, description, main, head = '', hreflang, alternates, canonical, image, imageAlt, ogType = 'website' }) {
   return fillShell(t.lang, {
     TITLE: esc(title), DESCRIPTION: esc(description), MAIN: main, HEAD: head, HREFLANG: hreflang,
+    CANONICAL: esc(SITE + (canonical ?? alternates[t.lang])),
     IMAGE: esc(image ?? `${SITE}/media/og-${t.media}.jpg`), IMAGE_ALT: esc(imageAlt ?? t.ogAlt), OG_TYPE: ogType,
   }, alternates);
 }
@@ -156,9 +166,10 @@ function page(t, { title, description, main, head = '', hreflang, alternates, im
 const hreflangLinks = (entries, xDefault) => entries.map(([l, path]) => `<link rel="alternate" hreflang="${l.htmlLang}" href="${SITE}${path}">`).join('')
   + (xDefault ? `<link rel="alternate" hreflang="x-default" href="${SITE}${xDefault}">` : '');
 
-function crumbs(t, items) {
-  const html = `<nav class="crumbs" aria-label="${esc(t.breadcrumb)}"><ol>${items.map((item, i) => (i === items.length - 1
-    ? `<li><span aria-current="page">${esc(item.name)}</span></li>`
+/** Breadcrumbs (HTML and JSON-LD). attrs: extra attributes of the <nav>; an item's attrs go on its last-item <span>. */
+function crumbs(t, items, attrs = '') {
+  const html = `<nav class="crumbs" aria-label="${esc(t.breadcrumb)}"${attrs}><ol>${items.map((item, i) => (i === items.length - 1
+    ? `<li><span aria-current="page"${item.attrs ?? ''}>${esc(item.name)}</span></li>`
     : `<li><a href="${esc(item.path)}">${esc(item.name)}</a>${ICONS.chevron}</li>`)).join('')}</ol></nav>`;
   const ld = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -171,14 +182,24 @@ function crumbs(t, items) {
 
 const categoryPath = (t, c) => `${blogPaths.list(t)}?category=${encodeURIComponent(c.slug)}`;
 const langAttr = code => (code ? ` lang="${esc(LANGUAGE[code]?.htmlLang ?? code)}"` : '');
+/** lang and dir of a text in another language than the page's ('' when it is the page's). */
+const textAttrs = (t, code) => (code && code !== t.lang ? `${langAttr(code)} dir="${esc(LANGUAGE[code]?.dir ?? 'ltr')}"` : '');
+/** A language's name in the page's language ("영어" on Korean pages), else its own name. */
+function languageName(t, code) {
+  const own = LANGUAGE[code]?.name ?? code;
+  try { return new Intl.DisplayNames([t.htmlLang], { type: 'language' }).of(LANGUAGE[code]?.htmlLang ?? code) ?? own; } catch { return own; }
+}
+/** The badge on a card shown in another language than the page's. */
+const languageBadge = (t, code) => (code && code !== t.lang ? `<span class="blog-card-lang">${esc(fillText(t.fallbackBadge, { language: languageName(t, code) }))}</span>` : '');
 
-function meta(t, post, category, { updated } = {}) {
+function meta(t, post, category, { updated, badge = '', attrs = '' } = {}) {
   const parts = [];
   if (category) parts.push(`<a class="blog-category" href="${esc(categoryPath(t, category))}"${langAttr(category.nameLang)}>${esc(category.name)}</a>`);
+  if (badge) parts.push(badge);
   parts.push(`<time datetime="${esc(iso(post.publish_at) ?? '')}">${esc(formatDate(post.publish_at, t))}</time>`);
   if (post.reading_minutes) parts.push(`<span>${esc(fillText(t.readingTime, { n: formatNumber(Math.max(1, post.reading_minutes), t) }))}</span>`);
   if (updated) parts.push(`<span>${esc(fillText(t.updated, { date: formatDate(updated, t) }))}</span>`);
-  return `<p class="blog-meta">${parts.join('')}</p>`;
+  return `<p class="blog-meta"${attrs}>${parts.join('')}</p>`;
 }
 
 function cover(post, { eager = false, sizes = '(min-width: 980px) 33vw, 100vw' } = {}) {
@@ -194,9 +215,9 @@ function card(t, post, cats, { featured = false, heading = 'h2' } = {}) {
   return `<li class="blog-card${featured ? ' blog-card-featured' : ''}${image ? '' : ' blog-card-plain'}"><article>
       ${image ? `<div class="blog-card-cover">${image}</div>` : ''}
       <div class="blog-card-body">
-        <${heading} class="blog-card-title"><a href="${esc(href)}">${esc(post.title)}</a></${heading}>
-        ${post.summary ? `<p class="blog-card-summary">${esc(post.summary)}</p>` : ''}
-        ${meta(t, post, category)}
+        <${heading} class="blog-card-title"${textAttrs(t, post.text_lang)}><a href="${esc(href)}">${esc(post.title)}</a></${heading}>
+        ${post.summary ? `<p class="blog-card-summary"${textAttrs(t, post.text_lang)}>${esc(post.summary)}</p>` : ''}
+        ${meta(t, post, category, { badge: languageBadge(t, post.text_lang) })}
       </div>
     </article></li>`;
 }
@@ -229,7 +250,7 @@ async function listPage(env, url, route, now) {
   const cats = await categories(db, route.lang);
   const category = categorySlug ? [...cats.values()].find(c => c.slug === categorySlug) : null;
   if (categorySlug && !category) return null;
-  const counts = new Map((await rows(db, `SELECT p.category_id AS id, COUNT(*) AS n FROM posts p JOIN post_i18n i ON i.post_id = p.id AND i.lang = ?2 WHERE ${PUBLIC} GROUP BY p.category_id`, [now, route.lang])).map(r => [r.id, r.n]));
+  const counts = new Map((await rows(db, `SELECT p.category_id AS id, COUNT(*) AS n FROM ${CARD_FROM} WHERE ${PUBLIC} GROUP BY p.category_id`, [now, route.lang])).map(r => [r.id, r.n]));
   const total = category ? counts.get(category.id) ?? 0 : [...counts.values()].reduce((a, b) => a + b, 0);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   if (pageNo > pages) return null;
@@ -255,14 +276,11 @@ async function listPage(env, url, route, now) {
     const featured = pageNo === 1 && !category;
     body = `<ul class="blog-grid">${posts.map((post, i) => card(t, post, cats, { featured: featured && i === 0 })).join('')}</ul>`;
   } else {
-    // Empty: nothing in this language (or category) yet. Say so, and point at languages that have posts.
-    const others = category ? [] : (await rows(db, `SELECT i.lang, COUNT(*) AS n FROM posts p JOIN post_i18n i ON i.post_id = p.id WHERE ${PUBLIC} GROUP BY i.lang`, [now]))
-      .filter(r => r.lang !== t.lang && LANGUAGE[r.lang]);
+    // Empty: no public post at all (or in this category) yet; untranslated posts are listed in their fallback language.
     body = `<div class="blog-empty">
       <h2>${esc(category ? t.emptyCategory : t.empty)}</h2>
       <p>${esc(t.emptyText)}</p>
       ${category ? `<p><a class="btn btn-ghost" href="${esc(blogPaths.list(t))}">${esc(t.all)}</a></p>` : ''}
-      ${others.length ? `<p class="blog-empty-langs">${esc(t.otherLanguages)} ${others.map(r => `<a href="${esc(blogPaths.list(LANGUAGE[r.lang]))}" lang="${esc(LANGUAGE[r.lang].htmlLang)}" hreflang="${esc(LANGUAGE[r.lang].htmlLang)}">${esc(LANGUAGE[r.lang].name)}</a>`).join(' ')}</p>` : ''}
     </div>`;
   }
   const nav = pages > 1 ? `<nav class="blog-pages" aria-label="${esc(fillText(t.pageOf, { n: formatNumber(pageNo, t), total: formatNumber(pages, t) }))}">
@@ -295,7 +313,11 @@ async function listPage(env, url, route, now) {
     publisher: ORGANIZATION,
     mainEntity: {
       '@type': 'Blog', '@id': `${SITE}${blogPaths.list(t)}#blog`, name: t.h1, url: `${SITE}${blogPaths.list(t)}`, inLanguage: t.htmlLang,
-      blogPost: posts.map(post => ({ '@type': 'BlogPosting', headline: post.title, url: `${SITE}${blogPaths.post(t, post.slug)}`, datePublished: iso(post.publish_at) })),
+      // A post in a fallback language points at its canonical page (the shown language's), not this language's noindex copy.
+      blogPost: posts.map(post => ({
+        '@type': 'BlogPosting', headline: post.title, url: `${SITE}${blogPaths.post(LANGUAGE[post.text_lang] ?? t, post.slug)}`,
+        ...(post.text_lang !== t.lang ? { inLanguage: LANGUAGE[post.text_lang]?.htmlLang ?? post.text_lang } : {}), datePublished: iso(post.publish_at),
+      })),
     },
   };
   // Thin listings (a category or a page with fewer than 3 posts) stay out of the index; the main list is the hub.
@@ -311,7 +333,8 @@ async function listPage(env, url, route, now) {
 
 /* ───────── A post ───────── */
 
-/** The post of a slug in a language: { post, text, langs } or a redirect, or null. */
+/** The post of a slug for a language's page: { post, text, langs, xDefault, shown } or a redirect, or null. shown: the
+ * language of the text (the page's, else English, else the post's source language, as SHOWN). */
 async function findPost(db, route, now) {
   const [post] = await rows(db, `SELECT p.id, p.slug, p.category_id, p.source_lang, p.publish_at, p.updated_at, p.created_at,
     m.r2_key AS cover_key, m.width AS cover_w, m.height AS cover_h FROM posts p LEFT JOIN media m ON m.id = p.cover_media_id
@@ -325,16 +348,13 @@ async function findPost(db, route, now) {
   }
   const langs = (await rows(db, 'SELECT lang, updated_at FROM post_i18n WHERE post_id = ?1', [post.id])).filter(r => LANGUAGE[r.lang]);
   const xDefault = langs.some(r => r.lang === 'en') ? 'en' : langs.some(r => r.lang === post.source_lang) ? post.source_lang : langs[0]?.lang;
-  if (!langs.some(r => r.lang === route.lang)) {
-    // Not translated to this language (yet): the reader goes to the version search engines are told is the default.
-    if (!xDefault) return null;
-    const target = LANGUAGE[xDefault];
-    return { redirect: route.kind === 'markdown' ? blogPaths.markdown(target, post.slug) : blogPaths.post(target, post.slug), status: 302 };
-  }
+  // Not translated to this language (yet): the page shows the English text, else the source language's.
+  const shown = [route.lang, 'en', post.source_lang].find(l => langs.some(r => r.lang === l));
+  if (!shown) return null;
   const [text] = await rows(db, `SELECT title, summary, meta_title, meta_description, body_html, reading_minutes, updated_at
-    FROM post_i18n WHERE post_id = ?1 AND lang = ?2`, [post.id, route.lang]);
+    FROM post_i18n WHERE post_id = ?1 AND lang = ?2`, [post.id, shown]);
   if (!text) return null;
-  return { post: { ...post, reading_minutes: text.reading_minutes }, text, langs, xDefault };
+  return { post: { ...post, reading_minutes: text.reading_minutes }, text, langs, xDefault, shown };
 }
 
 const SIDE_QUERIES = {
@@ -359,47 +379,55 @@ function fileIcon(mime, name) {
 async function postPage(env, route, found, now) {
   const t = TEXTS[route.lang];
   const db = env.BLOG_DB;
-  const { post, text, langs, xDefault } = found;
+  const { post, text, langs, xDefault, shown } = found;
+  // A fallback: the page's chrome in its language, the post in the shown one (lang and dir on the article, a notice).
+  const fallback = shown !== t.lang;
+  const shownLanguage = LANGUAGE[shown];
+  const pageAttrs = fallback ? ` lang="${esc(t.htmlLang)}" dir="${esc(t.dir)}"` : '';
   const after = 'AND (julianday(p.publish_at) > julianday(?3) OR (julianday(p.publish_at) = julianday(?3) AND p.id > ?4))';
   const before = 'AND (julianday(p.publish_at) < julianday(?3) OR (julianday(p.publish_at) = julianday(?3) AND p.id < ?4))';
   const [cats, attachments, citations, [older], [newer], related] = await Promise.all([
     categories(db, route.lang),
     rows(db, SIDE_QUERIES.attachments, [post.id]),
     citationsOf(db, post.id),
-    rows(db, `SELECT p.slug, i.title FROM ${CARD_FROM} WHERE ${PUBLIC} ${before} ${NEWEST} LIMIT 1`, [now, route.lang, post.publish_at, post.id]),
-    rows(db, `SELECT p.slug, i.title FROM ${CARD_FROM} WHERE ${PUBLIC} ${after} ORDER BY julianday(p.publish_at), p.id LIMIT 1`, [now, route.lang, post.publish_at, post.id]),
+    rows(db, `SELECT p.slug, i.title, i.lang AS text_lang FROM ${CARD_FROM} WHERE ${PUBLIC} ${before} ${NEWEST} LIMIT 1`, [now, route.lang, post.publish_at, post.id]),
+    rows(db, `SELECT p.slug, i.title, i.lang AS text_lang FROM ${CARD_FROM} WHERE ${PUBLIC} ${after} ORDER BY julianday(p.publish_at), p.id LIMIT 1`, [now, route.lang, post.publish_at, post.id]),
     post.category_id == null ? [] : rows(db, `SELECT ${CARD} FROM ${CARD_FROM} WHERE ${PUBLIC} AND p.category_id = ?3 AND p.id <> ?4 ${NEWEST} LIMIT 3`, [now, route.lang, post.category_id, post.id]),
   ]);
   const category = cats.get(post.category_id) ?? null;
   const self = blogPaths.post(t, post.slug);
-  const url = SITE + self;
+  // The canonical page: this one, or for a fallback the shown language's own page.
+  const canonical = blogPaths.post(shownLanguage, post.slug);
+  const url = SITE + canonical;
   const modified = later(post.updated_at, text.updated_at);
   const showUpdated = iso(modified) && iso(post.publish_at) && iso(modified).slice(0, 10) > iso(post.publish_at).slice(0, 10);
   const title = text.meta_title || text.title;
-  const description = truncate(text.meta_description || text.summary || plainText(text.body_html), t.snippet.description);
+  const description = truncate(text.meta_description || text.summary || plainText(text.body_html), TEXTS[shown].snippet.description);
   const translated = LANGUAGES.filter(l => langs.some(r => r.lang === l.lang));
-  const alternates = Object.fromEntries(LANGUAGES.map(l => [l.lang, translated.includes(l) ? blogPaths.post(l, post.slug) : blogPaths.list(l)]));
+  // Every language's page shows the post (translated or a fallback): the language menus stay on it.
+  const alternates = Object.fromEntries(LANGUAGES.map(l => [l.lang, blogPaths.post(l, post.slug)]));
 
   const trail = [{ name: t.home, path: t.path }, { name: t.h1, path: blogPaths.list(t) }];
   if (category) trail.push({ name: category.name, path: categoryPath(t, category) });
-  trail.push({ name: text.title, path: self });
-  const crumb = crumbs(t, trail);
+  trail.push({ name: text.title, path: self, attrs: textAttrs(t, shown) });
+  const crumb = crumbs(t, trail, pageAttrs);
 
-  const otherLangs = translated.filter(l => l.lang !== t.lang);
-  const langSwitch = otherLangs.length ? `<p class="blog-langs">${ICONS.globe}<span>${esc(t.translations)}</span> ${otherLangs.map(l => `<a href="${esc(blogPaths.post(l, post.slug))}" lang="${esc(l.htmlLang)}" hreflang="${esc(l.htmlLang)}">${esc(l.name)}</a>`).join(' ')}</p>` : '';
-  const files = attachments.length ? `<section class="blog-files" aria-labelledby="blog-files-title">
+  const notice = fallback ? `<p class="blog-fallback" role="note"${pageAttrs}>${ICONS.globe}<span>${esc(fillText(t.fallbackNotice, { language: languageName(t, shown) }))}</span></p>` : '';
+  const otherLangs = translated.filter(l => l.lang !== t.lang && l.lang !== shown);
+  const langSwitch = otherLangs.length ? `<p class="blog-langs"${pageAttrs}>${ICONS.globe}<span>${esc(t.translations)}</span> ${otherLangs.map(l => `<a href="${esc(blogPaths.post(l, post.slug))}" lang="${esc(l.htmlLang)}" hreflang="${esc(l.htmlLang)}">${esc(l.name)}</a>`).join(' ')}</p>` : '';
+  const files = attachments.length ? `<section class="blog-files" aria-labelledby="blog-files-title"${pageAttrs}>
       <h2 id="blog-files-title">${esc(t.attachments)}</h2>
       <ul>${attachments.map(a => `<li><a class="blog-file" href="${esc(mediaUrl(a.r2_key ?? ''))}" data-attachment="${esc(a.id)}" download>
         <span class="blog-file-icon">${fileIcon(a.mime, a.name)}</span><span class="blog-file-name">${esc(a.name)}</span>
         <span class="blog-file-size">${esc(formatSize(Number(a.size) || 0, t))}</span>${ICONS.download}</a></li>`).join('')}</ul>
     </section>` : '';
-  const sources = citations.length ? `<section class="blog-sources" aria-labelledby="blog-sources-title">
+  const sources = citations.length ? `<section class="blog-sources" aria-labelledby="blog-sources-title"${pageAttrs}>
       <h2 id="blog-sources-title">${esc(t.sources)}</h2>
       <ol>${citations.map(c => `<li><a href="${esc(c.url)}" rel="nofollow noopener">${esc(c.title || c.url)}</a><span class="blog-source-host">${esc(hostOf(c.url))}</span></li>`).join('')}</ol>
     </section>` : '';
   const adjacent = older || newer ? `<nav class="blog-adjacent" aria-label="${esc(`${t.previous}, ${t.next}`)}">
-      ${older ? `<a class="blog-adjacent-prev" rel="prev" href="${esc(blogPaths.post(t, older.slug))}"><span>${esc(t.previous)}</span><strong>${esc(older.title)}</strong></a>` : ''}
-      ${newer ? `<a class="blog-adjacent-next" rel="next" href="${esc(blogPaths.post(t, newer.slug))}"><span>${esc(t.next)}</span><strong>${esc(newer.title)}</strong></a>` : ''}
+      ${older ? `<a class="blog-adjacent-prev" rel="prev" href="${esc(blogPaths.post(t, older.slug))}"><span>${esc(t.previous)}</span><strong${textAttrs(t, older.text_lang)}>${esc(older.title)}</strong></a>` : ''}
+      ${newer ? `<a class="blog-adjacent-next" rel="next" href="${esc(blogPaths.post(t, newer.slug))}"><span>${esc(t.next)}</span><strong${textAttrs(t, newer.text_lang)}>${esc(newer.title)}</strong></a>` : ''}
     </nav>` : '';
   const more = related.length ? `<section class="blog-related" aria-labelledby="blog-related-title">
       <h2 id="blog-related-title">${esc(fillText(t.related, { category: category?.name ?? '' }))}</h2>
@@ -408,12 +436,13 @@ async function postPage(env, route, found, now) {
   const coverImage = post.cover_key ? `<figure class="blog-cover">${cover(post, { eager: true, sizes: '(min-width: 1100px) 1040px, 100vw' })}</figure>` : '';
 
   const main = `
-  <article class="blog-post" data-blog-post="${Number(post.id)}" data-blog-lang="${esc(t.lang)}">
+  <article class="blog-post" data-blog-post="${Number(post.id)}" data-blog-lang="${esc(shown)}"${textAttrs(t, shown)}>
     <header class="blog-post-head">
       ${crumb.html}
+      ${notice}
       <h1>${esc(text.title)}</h1>
       ${text.summary ? `<p class="blog-post-summary">${esc(text.summary)}</p>` : ''}
-      ${meta(t, post, category, { updated: showUpdated ? modified : null })}
+      ${meta(t, post, category, { updated: showUpdated ? modified : null, attrs: pageAttrs })}
       ${langSwitch}
     </header>
     ${coverImage}
@@ -430,27 +459,30 @@ async function postPage(env, route, found, now) {
     headline: truncate(text.title, 110), description,
     ...(image ? { image: [image] } : {}),
     datePublished: iso(post.publish_at), dateModified: iso(modified) ?? iso(post.publish_at),
-    inLanguage: t.htmlLang, author: ORGANIZATION, publisher: ORGANIZATION,
+    inLanguage: shownLanguage.htmlLang, author: ORGANIZATION, publisher: ORGANIZATION,
     ...(category ? { articleSection: category.name } : {}),
     ...(citations.length ? { citation: citations.map(c => ({ '@type': 'CreativeWork', url: c.url, ...(c.title ? { name: c.title } : {}) })) } : {}),
     isPartOf: { '@type': 'Blog', '@id': `${SITE}${blogPaths.list(t)}#blog`, name: t.h1, url: `${SITE}${blogPaths.list(t)}` },
   };
-  const head = `<link rel="alternate" type="text/markdown" href="${SITE}${blogPaths.markdown(t, post.slug)}">
+  const head = `${fallback ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="alternate" type="text/markdown" href="${SITE}${blogPaths.markdown(shownLanguage, post.slug)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(t.feedTitle)}" href="${SITE}${blogPaths.feed(t)}">
 <meta property="article:published_time" content="${esc(iso(post.publish_at) ?? '')}">
 <meta property="article:modified_time" content="${esc(iso(modified) ?? '')}">
 ${category ? `<meta property="article:section" content="${esc(category.name)}">\n` : ''}${image && post.cover_w && post.cover_h ? `<meta property="og:image:width" content="${Number(post.cover_w)}">\n<meta property="og:image:height" content="${Number(post.cover_h)}">\n` : ''}<script type="application/ld+json">${json([posting, crumb.ld])}</script>`;
   const hreflang = hreflangLinks(translated.map(l => [l, blogPaths.post(l, post.slug)]), xDefault ? blogPaths.post(LANGUAGE[xDefault], post.slug) : null);
-  return page(t, { title: `${title} | Filee`, description, main, head, hreflang, alternates, image, imageAlt: text.title, ogType: 'article' });
+  return page(t, { title: `${title} | Filee`, description, main, head, hreflang, alternates, canonical, image, imageAlt: text.title, ogType: 'article' });
 }
 
 /* ───────── Markdown (for AI readers) ───────── */
 
+/** A post in Markdown: the shown language's copy; a fallback starts (after the front matter) with the page's notice. */
 async function postMarkdown(env, route, found) {
-  const t = TEXTS[route.lang];
+  const { post, text, shown } = found;
+  const t = TEXTS[shown];
+  const pageTexts = TEXTS[route.lang];
   const db = env.BLOG_DB;
-  const { post, text } = found;
-  const [cats, attachments, citations] = await Promise.all([categories(db, route.lang), rows(db, SIDE_QUERIES.attachments, [post.id]), citationsOf(db, post.id)]);
+  const notice = shown === route.lang ? '' : `> ${fillText(pageTexts.fallbackNotice, { language: languageName(pageTexts, shown) })}\n`;
+  const [cats, attachments, citations] = await Promise.all([categories(db, shown), rows(db, SIDE_QUERIES.attachments, [post.id]), citationsOf(db, post.id)]);
   const category = cats.get(post.category_id);
   const url = SITE + blogPaths.post(t, post.slug);
   const modified = later(post.updated_at, text.updated_at);
@@ -467,6 +499,7 @@ async function postMarkdown(env, route, found) {
       category: category?.name,
       sources: citations.map(c => ({ title: c.title || hostOf(c.url), url: c.url })),
     }),
+    notice,
     `# ${text.title}\n`,
     text.summary ? `${text.summary}\n` : '',
     post.cover_key ? `![${text.title.replace(/([\\[\]])/g, '\\$1')}](${mediaUrl(post.cover_key)})\n` : '',
@@ -480,7 +513,12 @@ async function postMarkdown(env, route, found) {
 async function indexMarkdown(env, route, now) {
   const t = TEXTS[route.lang];
   const posts = await rows(env.BLOG_DB, `SELECT ${CARD} FROM ${CARD_FROM} WHERE ${PUBLIC} ${NEWEST} LIMIT 50`, [now, route.lang]);
-  const lines = posts.map(p => `- [${p.title.replace(/([\\[\]])/g, '\\$1')}](${SITE}${blogPaths.markdown(t, p.slug)}) (${iso(p.publish_at)?.slice(0, 10) ?? ''})${p.summary ? `: ${p.summary}` : ''}`);
+  // A post not translated to this language links to the Markdown of the language it is shown in, marked so.
+  const lines = posts.map(p => {
+    const shown = p.text_lang !== t.lang ? LANGUAGE[p.text_lang] : null;
+    const note = shown ? ` (${fillText(t.fallbackBadge, { language: languageName(t, p.text_lang) })})` : '';
+    return `- [${p.title.replace(/([\\[\]])/g, '\\$1')}](${SITE}${blogPaths.markdown(shown ?? t, p.slug)}) (${iso(p.publish_at)?.slice(0, 10) ?? ''})${note}${p.summary ? `: ${p.summary}` : ''}`;
+  });
   return `# ${t.h1}\n\n> ${t.description}\n\n${lines.length ? lines.join('\n') : t.empty}\n\nHTML: ${SITE}${blogPaths.list(t)}\nRSS: ${SITE}${blogPaths.feed(t)}\n`;
 }
 
@@ -496,7 +534,7 @@ async function feed(env, route, now) {
   const db = env.BLOG_DB;
   const [cats, posts] = await Promise.all([
     categories(db, route.lang),
-    rows(db, `SELECT ${CARD}, i.body_html FROM ${CARD_FROM} WHERE ${PUBLIC} ${NEWEST} LIMIT ${FEED_SIZE}`, [now, route.lang]),
+    rows(db, `SELECT ${CARD}, i.body_html FROM ${TRANSLATED_FROM} WHERE ${PUBLIC} ${NEWEST} LIMIT ${FEED_SIZE}`, [now, route.lang]),
   ]);
   const items = posts.map(p => {
     const link = SITE + blogPaths.post(t, p.slug);
@@ -734,12 +772,14 @@ export async function handleBlog(request, env, ctx) {
       const found = await findPost(env.BLOG_DB, route, now);
       if (!found) return notFound(env, url);
       if (found.redirect) return redirect(found.redirect, found.status ?? 301);
-      const headers = { 'X-Blog-Post': String(found.post.id), ...vary };
-      if (markdown) return textResponse(await postMarkdown(env, route, found), 'text/markdown; charset=utf-8', 200, { ...headers, Link: `<${SITE}${blogPaths.post(t, found.post.slug)}>; rel="canonical"` });
+      // X-Blog-Lang: the language shown (a fallback's English text counts as English), read again below from the cache.
+      const headers = { 'X-Blog-Post': String(found.post.id), 'X-Blog-Lang': found.shown, ...vary };
+      if (markdown) return textResponse(await postMarkdown(env, route, found), 'text/markdown; charset=utf-8', 200, { ...headers, Link: `<${SITE}${blogPaths.post(LANGUAGE[found.shown], found.post.slug)}>; rel="canonical"` });
       return htmlResponse(await postPage(env, route, found, now), 200, headers);
     });
     const postId = Number(response.headers.get('X-Blog-Post'));
-    if (response.status === 200 && postId && !head) countFetch(env, ctx, request, url, postId, route.lang, markdown);
+    const shownLang = response.headers.get('X-Blog-Lang');
+    if (response.status === 200 && postId && !head) countFetch(env, ctx, request, url, postId, LANGUAGE[shownLang] ? shownLang : route.lang, markdown);
     return strip(response);
   } catch (error) {
     console.error(`blog: ${error.stack ?? error}`);

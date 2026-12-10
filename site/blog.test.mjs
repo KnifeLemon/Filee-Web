@@ -244,7 +244,7 @@ test('without a database the blog is empty, not broken; unknown posts are the 40
   assert.equal(list.status, 200);
   const html = await list.text();
   assert.match(html, /<html lang="ko"/);
-  assert.match(html, /아직 이 언어로 된 글이 없어요/);
+  assert.match(html, /아직 올라온 글이 없어요/);
   assert.match(html, /<link rel="canonical" href="https:\/\/filee\.sh\/ko\/blog\/">/);
   assert.match(html, /hreflang="x-default" href="https:\/\/filee\.sh\/blog\/"/);
   assert.equal(list.headers.get('Content-Security-Policy')?.includes('https://media.filee.sh'), true);
@@ -387,15 +387,130 @@ test('the Markdown copy: front matter, body, attachments and sources; also by Ac
   assert.doesNotMatch(llms, /scheduled-post|hidden-post|draft-post/);
 });
 
-test('old slugs redirect once (301); a missing translation goes to the default language (302)', { skip: !sqlite && 'node:sqlite is not available' }, async () => {
+test('old slugs redirect once (301)', { skip: !sqlite && 'node:sqlite is not available' }, async () => {
   const BLOG_DB = seed();
   const moved = await get('/blog/old-slug/', { BLOG_DB });
   assert.equal(moved.status, 301);
   assert.equal(moved.headers.get('Location'), '/blog/public-post/');
   assert.equal((await get('/ko/blog/old-slug.md', { BLOG_DB })).headers.get('Location'), '/ko/blog/public-post.md');
-  const missing = await get('/ja/blog/public-post/', { BLOG_DB });
-  assert.equal(missing.status, 302);
-  assert.equal(missing.headers.get('Location'), '/blog/public-post/');
+});
+
+/* ───────── Posts without a translation in the page's language ───────── */
+
+const JA = JSON.parse(readFileSync(new URL('./i18n/ja.json', import.meta.url), 'utf8')).blog;
+const EN_TEXTS = JSON.parse(readFileSync(new URL('./i18n/en.json', import.meta.url), 'utf8')).blog;
+const fill = (template, language) => template.replace('{language}', language);
+const escapeRe = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** seed() plus post 6, written in Korean only (source language ko, no English). */
+function seedWithKoreanOnly() {
+  const D1 = seed();
+  D1.db.prepare("INSERT INTO posts VALUES (6, 'ko-only', 1, 'ko', 'published', 1, ?, NULL, 'a', ?, ?)").run(PAST, PAST, LATER);
+  D1.db.prepare("INSERT INTO post_i18n (post_id, lang, title, summary, body_html, reading_minutes, state, updated_at) VALUES (6, 'ko', '한국어 글', '요약', '<p>한국어 본문</p>', 2, 'source', ?)").run(LATER);
+  return D1;
+}
+
+test('lists show every public post, untranslated ones in English with a language badge', { skip: !sqlite && 'node:sqlite is not available' }, async () => {
+  const BLOG_DB = seed();
+  const ja = await (await get('/ja/blog/', { BLOG_DB })).text();
+  assert.doesNotMatch(ja, new RegExp(escapeRe(JA.empty)));
+  assert.match(ja, /<h2 class="blog-card-title" lang="en" dir="ltr"><a href="\/ja\/blog\/public-post\/">Title 1<\/a><\/h2>/);
+  assert.match(ja, /<h2 class="blog-card-title" lang="en" dir="ltr"><a href="\/ja\/blog\/second-post\/">Title 5<\/a><\/h2>/);
+  assert.match(ja, /<p class="blog-card-summary" lang="en" dir="ltr">Short summary<\/p>/);
+  assert.match(ja, new RegExp(`<span class="blog-card-lang">${escapeRe(fill(JA.fallbackBadge, '英語'))}</span>`));
+  assert.match(ja, /"url":"https:\/\/filee\.sh\/blog\/public-post\/","inLanguage":"en"/); // JSON-LD: the canonical page
+  // Korean has post 1 translated: no badge on it, a badge on post 5.
+  const ko = await (await get('/ko/blog/', { BLOG_DB })).text();
+  assert.match(ko, /<h2 class="blog-card-title"><a href="\/ko\/blog\/public-post\/">제목 1<\/a><\/h2>/);
+  assert.match(ko, /<h2 class="blog-card-title" lang="en" dir="ltr"><a href="\/ko\/blog\/second-post\/">Title 5<\/a><\/h2>/);
+  assert.equal(ko.match(/class="blog-card-lang"/g).length, 1);
+  // A category lists them too; the English list has no badges.
+  const category = await (await get('/ja/blog/?category=guides', { BLOG_DB })).text();
+  assert.match(category, /Title 1/);
+  assert.doesNotMatch(category, new RegExp(escapeRe(JA.emptyCategory)));
+  assert.doesNotMatch(await (await get('/blog/', { BLOG_DB })).text(), /blog-card-lang/);
+  // The feeds stay real translations only.
+  assert.doesNotMatch(await (await get('/ja/blog/feed.xml', { BLOG_DB })).text(), /<item>/);
+  assert.match(await (await get('/ko/blog/feed.xml', { BLOG_DB })).text(), /<title>제목 1<\/title>/);
+});
+
+test('a post without the page language: English text, notice, canonical to English, noindex, hreflang of real translations', { skip: !sqlite && 'node:sqlite is not available' }, async () => {
+  const BLOG_DB = seed();
+  const response = await get('/ja/blog/public-post/', { BLOG_DB });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<html lang="ja"/);
+  assert.match(html, /<article class="blog-post" data-blog-post="1" data-blog-lang="en" lang="en" dir="ltr">/);
+  assert.match(html, new RegExp(`<p class="blog-fallback" role="note" lang="ja" dir="ltr">.*<span>${escapeRe(fill(JA.fallbackNotice, '英語'))}</span></p>`));
+  assert.match(html, /<h1>Title 1<\/h1>/);
+  assert.match(html, /<nav class="crumbs" aria-label="[^"]+" lang="ja" dir="ltr">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/filee\.sh\/blog\/public-post\/">/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/filee\.sh\/ja\/blog\/public-post\/">/);
+  assert.match(html, /<meta name="robots" content="noindex, follow">/);
+  assert.match(html, /hreflang="en" href="https:\/\/filee\.sh\/blog\/public-post\/"/);
+  assert.match(html, /hreflang="ko" href="https:\/\/filee\.sh\/ko\/blog\/public-post\/"/);
+  assert.doesNotMatch(html, /<link rel="alternate" hreflang="ja"/);
+  assert.match(html, /<link rel="alternate" type="text\/markdown" href="https:\/\/filee\.sh\/blog\/public-post\.md">/);
+  assert.match(html, /"@type":"BlogPosting","@id":"https:\/\/filee\.sh\/blog\/public-post\/#post"/);
+  // The language menu stays on the post in every language.
+  assert.match(html, /<a href="\/ja\/blog\/public-post\/" hreflang="ja" lang="ja" aria-current="page">/);
+  // A translated page has none of it.
+  const ko = await (await get('/ko/blog/public-post/', { BLOG_DB })).text();
+  assert.doesNotMatch(ko, /blog-fallback|noindex/);
+  assert.match(ko, /<link rel="canonical" href="https:\/\/filee\.sh\/ko\/blog\/public-post\/">/);
+  assert.match(ko, /data-blog-lang="ko">/);
+});
+
+test('with no English text the post falls back to its source language; the sitemap and llms.txt list real translations only', { skip: !sqlite && 'node:sqlite is not available' }, async () => {
+  const BLOG_DB = seedWithKoreanOnly();
+  const ja = await (await get('/ja/blog/ko-only/', { BLOG_DB })).text();
+  assert.match(ja, /<article class="blog-post" data-blog-post="6" data-blog-lang="ko" lang="ko" dir="ltr">/);
+  assert.match(ja, new RegExp(escapeRe(fill(JA.fallbackNotice, '韓国語'))));
+  assert.match(ja, /<link rel="canonical" href="https:\/\/filee\.sh\/ko\/blog\/ko-only\/">/);
+  assert.match(ja, /hreflang="x-default" href="https:\/\/filee\.sh\/ko\/blog\/ko-only\/"/);
+  assert.doesNotMatch(ja, /<link rel="alternate" hreflang="(en|ja)"/);
+  const en = await (await get('/blog/ko-only/', { BLOG_DB })).text();
+  assert.match(en, new RegExp(escapeRe(fill(EN_TEXTS.fallbackNotice, 'Korean'))));
+  assert.match(en, /<meta name="robots" content="noindex, follow">/);
+  assert.match(await (await get('/blog/', { BLOG_DB })).text(), new RegExp(`<span class="blog-card-lang">${escapeRe(fill(EN_TEXTS.fallbackBadge, 'Korean'))}</span>`));
+  const xml = await (await get('/blog/sitemap.xml', { BLOG_DB })).text();
+  assert.match(xml, /<loc>https:\/\/filee\.sh\/ko\/blog\/ko-only\/<\/loc>/);
+  assert.doesNotMatch(xml, /<loc>https:\/\/filee\.sh\/(ja\/)?blog\/ko-only\/<\/loc>/);
+  assert.doesNotMatch(xml, /<loc>https:\/\/filee\.sh\/ja\/blog\/public-post\/<\/loc>/);
+  assert.doesNotMatch(xml, /<loc>https:\/\/filee\.sh\/ja\/blog\/<\/loc>/);
+  const llms = await (await get('/blog/llms.txt', { BLOG_DB })).text();
+  assert.match(llms, /\[한국어 글\]\(https:\/\/filee\.sh\/ko\/blog\/ko-only\.md\).*\(in Korean\)/);
+});
+
+test('the Markdown of a missing language: the shown text with a note, canonical to the shown page; the index links there', { skip: !sqlite && 'node:sqlite is not available' }, async () => {
+  const BLOG_DB = seed();
+  const response = await get('/ja/blog/public-post.md', { BLOG_DB });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Link'), '<https://filee.sh/blog/public-post/>; rel="canonical"');
+  const text = await response.text();
+  assert.match(text, /^---\ntitle: "Title 1"\ndescription: "Short summary"\nlanguage: "en"\nurl: "https:\/\/filee\.sh\/blog\/public-post\/"\n/);
+  assert.match(text, new RegExp(`\\n---\\n\\n> ${escapeRe(fill(JA.fallbackNotice, '英語'))}\\n\\n# Title 1\\n`));
+  assert.match(text, /## Attachments\n/);
+  assert.doesNotMatch(await (await get('/blog/public-post.md', { BLOG_DB })).text(), /^> /m);
+  const index = await (await get('/ja/blog/index.md', { BLOG_DB })).text();
+  assert.match(index, new RegExp(`\\[Title 1\\]\\(https://filee\\.sh/blog/public-post\\.md\\) \\(2026-01-10\\) \\(${escapeRe(fill(JA.fallbackBadge, '英語'))}\\)`));
+});
+
+test('counting records the language shown', { skip: !sqlite && 'node:sqlite is not available' }, async () => {
+  const BLOG_DB = seed();
+  const waits = [];
+  const ctx = { waitUntil: p => waits.push(p) };
+  const send = (path, headers) => worker.fetch(new Request(`https://example.test${path}`, { headers }), { ASSETS, BLOG_DB }, ctx);
+  await send('/ja/blog/public-post/', { 'User-Agent': UA.gptbot });
+  await send('/ja/blog/public-post.md', { 'User-Agent': UA.chrome });
+  await send('/ko/blog/public-post/', { 'User-Agent': UA.gptbot });
+  await Promise.all(waits);
+  const rows = BLOG_DB.db.prepare('SELECT lang, kind, target, n FROM blog_stats ORDER BY lang, kind, target').all().map(r => ({ ...r }));
+  assert.deepEqual(rows, [
+    { lang: 'en', kind: 'bot', target: '', n: 1 },
+    { lang: 'en', kind: 'view', target: 'md', n: 1 },
+    { lang: 'ko', kind: 'bot', target: '', n: 1 },
+  ]);
 });
 
 test('sitemap: every public post in every language it has, with alternates and its cover', { skip: !sqlite && 'node:sqlite is not available' }, async () => {

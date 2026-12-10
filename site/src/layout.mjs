@@ -216,9 +216,10 @@ export const alternatesOf = (languages, pathOf) => Object.fromEntries(languages.
  * language suggestion). jsonLd: array of schema.org objects. main: the <main> content. image: the link preview picture
  * ({ url, alt, width?, height? }); the language's Open Graph card by default. The blog's shells (src/blog-shell.mjs) also
  * pass ogType ('article' on posts), hreflang (their own links: a post lists only the languages it was translated to),
+ * canonical (a full URL: a post shown in another language than the page's points at that language's page),
  * bodyClass and stylesheets (their own, after the site's).
  */
-export function renderDocument({ t, languages, assets, title, description, alternates, jsonLd = [], main, extraHead = '', nav = '', scripts = '', image, ogType = 'website', hreflang: hreflangHtml, bodyClass = '', stylesheets = [] }) {
+export function renderDocument({ t, languages, assets, title, description, alternates, jsonLd = [], main, extraHead = '', nav = '', scripts = '', image, ogType = 'website', hreflang: hreflangHtml, canonical, bodyClass = '', stylesheets = [] }) {
   const url = SITE + alternates[t.lang];
   const og = image ?? { url: `${SITE}/media/og-${t.media}.jpg`, width: 1200, height: 630, alt: t.meta.ogAlt };
   const others = languages.filter(l => l.lang !== t.lang);
@@ -243,7 +244,7 @@ ${ANALYTICS}
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 ${verificationMeta}
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${canonical ?? url}">
 ${hreflang}
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="Filee">
