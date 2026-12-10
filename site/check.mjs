@@ -1,12 +1,14 @@
 // Checks the built site in dist/: one <h1>, title and description (present, unique, length), canonical, hreflang
 // (complete and reciprocal), JSON-LD (valid JSON, expected types), internal links and #fragments, sitemap coverage,
 // the links in llms.txt / llms-full.txt and the preset gallery's index.json (every listed file is mirrored). Exits with 1 on errors; length warnings don't fail.
+// Links to the blog (/blog/… in every language) count as existing: the Worker renders those pages from D1, not dist/.
 // Usage: node build.mjs && node check.mjs
 
 import { existsSync } from 'node:fs';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isBlogPath } from './src/blog-paths.mjs';
 import { LANGUAGES } from './src/languages.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -133,6 +135,7 @@ async function main() {
         if (!existsSync(join(DIST, 'presets', 'files', 'presets', download[1], 'preset.json'))) error(path, `download link ${raw} has no preset.json`);
         continue;
       }
+      if (isBlogPath(clean)) continue;
       if (pages.has(clean)) {
         if (fragment && !pages.get(clean).ids.has(fragment)) error(path, `link to missing ${clean}#${fragment}`);
         continue;
@@ -175,6 +178,7 @@ async function main() {
     for (const [url] of text.matchAll(/https:\/\/filee\.sh[^\s)\],]*/g)) {
       const [path, fragment] = url.slice(SITE.length).split('#');
       const clean = path || '/';
+      if (isBlogPath(clean)) continue;
       if (pages.has(clean)) {
         if (fragment && !pages.get(clean).ids.has(fragment)) error(name, `link to missing ${clean}#${fragment}`);
       } else if (!existsSync(join(DIST, ...clean.split('/').filter(Boolean)))) error(name, `broken link ${url}`);
