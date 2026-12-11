@@ -31,6 +31,8 @@ const STORE_BADGE_LANG = { mn: 'en', uk: 'en' };
 const SPONSOR = { ko: 'https://fairy.hada.io/@filee', default: 'https://github.com/sponsors/KnifeLemon' };
 const sponsorUrl = t => SPONSOR[t.lang] ?? SPONSOR.default;
 const ALTERNATIVETO = 'https://alternativeto.net/software/filee-1/about/?utm_source=badge&utm_medium=referral';
+/** Filee's Findly.tools page (footer badge; its SVG is kept in public/media/badges, with the icon shrunk from 4000 px to 80 px). */
+const FINDLY = 'https://findly.tools/filee?utm_source=filee';
 /** Filee's LinkedIn page (footer badge next to AlternativeTo). */
 const LINKEDIN = 'https://www.linkedin.com/company/filee-sh/';
 /** The LinkedIn logo (Simple Icons, CC0), drawn in the badge's text colour. */
@@ -347,6 +349,7 @@ function footer(t, languages, alternates) {
       <p>${escape(t.footer.tagline)}</p>
       <div class="footer-badges">
         <a class="footer-badge" href="${ALTERNATIVETO}" rel="noopener" target="_blank"><picture><source srcset="/media/badges/alternativeto-dark.svg" media="(prefers-color-scheme: dark)"><img src="/media/badges/alternativeto-light.svg" alt="Filee on AlternativeTo" width="141" height="48" loading="lazy" decoding="async"></picture></a>
+        <a class="footer-badge" href="${FINDLY}" rel="noopener noreferrer" target="_blank"><img src="/media/badges/findly-tools-light.svg" alt="Featured on Findly.tools" width="139" height="44" loading="lazy" decoding="async"></a>
         <a class="footer-badge footer-linkedin" href="${LINKEDIN}" rel="noopener" target="_blank" aria-label="Filee on LinkedIn" title="LinkedIn">${LINKEDIN_LOGO}</a>
         <a class="footer-badge footer-instagram" href="${INSTAGRAM}" rel="noopener" target="_blank" aria-label="Filee on Instagram" title="Instagram">${INSTAGRAM_LOGO}</a>
       </div>
