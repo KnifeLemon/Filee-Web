@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal} formats dans {categoryCount} catégories",
+    "title": "{formatCount} formats dans {categoryCount} catégories",
     "lead": "Filee trouve automatiquement le meilleur chemin entre les formats, par exemple HWPX → PDF → PNG, et confie chaque étape au moteur qui la fait le mieux.",
     "count": "{n|one:# format|other:# formats}",
     "popular": "Conversions populaires",
-    "catalog": "Voir les {formatTotal} formats dans le catalogue"
+    "catalog": "Voir les {formatCount} formats dans le catalogue"
   },
   "hwp": {
     "eyebrow": "Pour les utilisateurs de HWP",
@@ -172,7 +172,7 @@
       ["Version", "{version}"],
       ["Plateforme", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (préversion)"],
       ["Hors ligne", "Oui, les fichiers ne quittent jamais votre PC"],
-      ["Formats", "{formatTotal} dans {categoryCount} catégories"],
+      ["Formats", "{formatCount} dans {categoryCount} catégories"],
       ["Intégrés", "{builtinTotal} formats, rien d'autre à installer"],
       ["Moteurs facultatifs", "{engineNames}"],
       ["Ligne de commande", "filee convert et filee watch, ajoutées au PATH par le programme d'installation"],
@@ -259,11 +259,11 @@
     "batch": "Par lots"
   },
   "catalog": {
-    "title": "Formats pris en charge : {formatTotal} formats dans {categoryCount} catégories | Filee",
-    "description": "Les {formatTotal} formats que Filee convertit : images, PDF, documents, HWP, vidéo, audio, sous-titres, données, 3D, cartes, livres, archives, CAO, polices.",
+    "title": "Formats pris en charge : {formatCount} formats dans {categoryCount} catégories | Filee",
+    "description": "Les {formatCount} formats que Filee convertit : images, PDF, documents, HWP, vidéo, audio, sous-titres, données, 3D, cartes, livres, archives, CAO, polices.",
     "crumb": "Formats",
     "h1": "Catalogue des formats",
-    "lead": "{formatTotal} formats dans {categoryCount} catégories. {builtinTotal} d'entre eux fonctionnent dès l'installation ; les autres utilisent un moteur facultatif gratuit que Filee ne télécharge que si vous en avez besoin.",
+    "lead": "{formatCount} formats dans {categoryCount} catégories. {builtinTotal} d'entre eux fonctionnent dès l'installation ; les autres utilisent un moteur facultatif gratuit que Filee ne télécharge que si vous en avez besoin.",
     "stats": { "formats": "{n|one:format|other:formats}", "categories": "{n|one:catégorie|other:catégories}", "builtin": "{n|one:intégré|other:intégrés}", "guides": "{n|one:guide pas à pas|other:guides pas à pas}" },
     "jump": "Catégories",
     "legendBuiltIn": "Intégré : fonctionne dès l'installation. Les moteurs intégrés comprennent",

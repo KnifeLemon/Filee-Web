@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{categoryCount} kategoride {formatTotal} biçim",
+    "title": "{categoryCount} kategoride {formatCount} biçim",
     "lead": "Filee biçimler arasındaki en iyi yolu kendiliğinden bulur, örneğin HWPX → PDF → PNG, ve her adımı en iyi yapan motoru kullanır.",
     "count": "{n|one:# biçim|other:# biçim}",
     "popular": "Popüler dönüştürmeler",
-    "catalog": "Katalogdaki {formatTotal} biçimin tümünü görün"
+    "catalog": "Katalogdaki {formatCount} biçimin tümünü görün"
   },
   "hwp": {
     "eyebrow": "HWP kullanıcıları için",
@@ -172,7 +172,7 @@
       ["Sürüm", "{version}"],
       ["Platform", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (önizleme)"],
       ["Çevrimdışı çalışır", "Evet, dosyalar bilgisayarınızdan çıkmaz"],
-      ["Biçimler", "{categoryCount} kategoride {formatTotal}"],
+      ["Biçimler", "{categoryCount} kategoride {formatCount}"],
       ["Yerleşik", "{builtinTotal} biçim, başka bir şey kurmanız gerekmez"],
       ["İsteğe bağlı motorlar", "{engineNames}"],
       ["Komut satırı", "filee convert ve filee watch, Kurulum tarafından PATH'e eklenir"],
@@ -259,11 +259,11 @@
     "batch": "Toplu"
   },
   "catalog": {
-    "title": "Desteklenen Dosya Biçimleri: {categoryCount} Kategoride {formatTotal} Biçim | Filee",
-    "description": "Filee'nin dönüştürdüğü {formatTotal} biçimin tümü ve hedefleri: görsel, PDF, belge, HWP, video, ses, altyazı, veri, 3B, harita, e-kitap, arşiv, CAD ve yazı tipi.",
+    "title": "Desteklenen Dosya Biçimleri: {categoryCount} Kategoride {formatCount} Biçim | Filee",
+    "description": "Filee'nin dönüştürdüğü {formatCount} biçimin tümü ve hedefleri: görsel, PDF, belge, HWP, video, ses, altyazı, veri, 3B, harita, e-kitap, arşiv, CAD ve yazı tipi.",
     "crumb": "Biçimler",
     "h1": "Biçim kataloğu",
-    "lead": "{categoryCount} kategoride {formatTotal} biçim. Bunların {builtinTotal} tanesi kurulumdan hemen sonra çalışır; geri kalanlar, Filee'nin yalnızca ihtiyaç duyduğunuzda indirdiği ücretsiz, isteğe bağlı bir motor kullanır.",
+    "lead": "{categoryCount} kategoride {formatCount} biçim. Bunların {builtinTotal} tanesi kurulumdan hemen sonra çalışır; geri kalanlar, Filee'nin yalnızca ihtiyaç duyduğunuzda indirdiği ücretsiz, isteğe bağlı bir motor kullanır.",
     "stats": { "formats": "biçim", "categories": "kategori", "builtin": "yerleşik", "guides": "adım adım rehber" },
     "jump": "Kategoriler",
     "legendBuiltIn": "Yerleşik: kurulumdan hemen sonra çalışır. Yerleşik motorlardan bazıları:",

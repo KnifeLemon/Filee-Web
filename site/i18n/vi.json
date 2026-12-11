@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal} định dạng thuộc {categoryCount} loại",
+    "title": "{formatCount} định dạng thuộc {categoryCount} loại",
     "lead": "Filee tự tìm đường chuyển đổi tốt nhất giữa các định dạng, ví dụ HWPX → PDF → PNG, và dùng bộ xử lý làm tốt nhất cho từng bước.",
     "count": "{n|other:# định dạng}",
     "popular": "Chuyển đổi phổ biến",
-    "catalog": "Xem cả {formatTotal} định dạng trong danh mục"
+    "catalog": "Xem cả {formatCount} định dạng trong danh mục"
   },
   "hwp": {
     "eyebrow": "Dành cho người dùng HWP",
@@ -172,7 +172,7 @@
       ["Phiên bản", "{version}"],
       ["Nền tảng", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (bản xem trước)"],
       ["Hoạt động ngoại tuyến", "Có, tệp không bao giờ rời khỏi máy tính của bạn"],
-      ["Định dạng", "{formatTotal} định dạng thuộc {categoryCount} loại"],
+      ["Định dạng", "{formatCount} định dạng thuộc {categoryCount} loại"],
       ["Tích hợp sẵn", "{builtinTotal} định dạng, không cần cài thêm gì"],
       ["Bộ xử lý tùy chọn", "{engineNames}"],
       ["Dòng lệnh", "filee convert và filee watch, được trình cài đặt thêm vào PATH"],
@@ -259,11 +259,11 @@
     "batch": "Hàng loạt"
   },
   "catalog": {
-    "title": "Định dạng tệp được hỗ trợ: {formatTotal} định dạng, {categoryCount} loại | Filee",
-    "description": "Cả {formatTotal} định dạng Filee chuyển đổi: ảnh, PDF, tài liệu, HWP, video, âm thanh, phụ đề, dữ liệu, 3D, bản đồ, sách điện tử, tệp nén, CAD, phông chữ và đích.",
+    "title": "Định dạng tệp được hỗ trợ: {formatCount} định dạng, {categoryCount} loại | Filee",
+    "description": "Cả {formatCount} định dạng Filee chuyển đổi: ảnh, PDF, tài liệu, HWP, video, âm thanh, phụ đề, dữ liệu, 3D, bản đồ, sách điện tử, tệp nén, CAD, phông chữ và đích.",
     "crumb": "Định dạng",
     "h1": "Danh mục định dạng",
-    "lead": "{formatTotal} định dạng thuộc {categoryCount} loại. {builtinTotal} định dạng dùng được ngay sau khi cài; số còn lại dùng một bộ xử lý tùy chọn miễn phí mà Filee chỉ tải xuống khi bạn cần.",
+    "lead": "{formatCount} định dạng thuộc {categoryCount} loại. {builtinTotal} định dạng dùng được ngay sau khi cài; số còn lại dùng một bộ xử lý tùy chọn miễn phí mà Filee chỉ tải xuống khi bạn cần.",
     "stats": { "formats": "định dạng", "categories": "loại", "builtin": "tích hợp", "guides": "hướng dẫn từng bước" },
     "jump": "Các loại",
     "legendBuiltIn": "Tích hợp: dùng được ngay sau khi cài. Các bộ xử lý tích hợp gồm",

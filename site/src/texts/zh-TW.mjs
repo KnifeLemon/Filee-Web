@@ -232,6 +232,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF 是分享文件的標準格式，在任何地方看起來都一樣。字型、版面和圖片都是固定的，任何裝置都能開啟，但也因此很難編輯。`],
   [`one page`, `單頁`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `每個表格會成為一個工作表，表格外的文字不包含在內`],
 
   // Documents
   [`Documents`, `文件`],
@@ -356,6 +357,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI 是 Microsoft 在 1990 年代推出的影片容器格式。攝影機、舊相機和存檔中仍有許多 AVI 檔案，通常體積很大，在手機上的支援也不佳。`],
   [`one still frame or every frame`, `一張靜態畫面或每個影格`],
+  [`DVD-Video disc images without copy protection`, `無防拷保護的 DVD 影片光碟映像`],
 
   // Audio
   [`Audio`, `音訊`],
@@ -392,6 +394,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `SAMI 字幕（SMI）`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI（.smi）是 Microsoft 類似 HTML 的字幕格式，在韓國至今仍是經典的字幕檔，常以舊的 CP949 編碼儲存，在較新的播放器中會顯示成亂碼。`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `用 Tesseract（Mac 上為 Apple Vision）辨識圖片中的文字`],
 
   // Archives
   [`Archives`, `壓縮檔`],
@@ -647,8 +650,8 @@ export default dictionary([
     `所有轉換都在你自己的電腦上進行，檔案絕不會上傳。只有下載可選引擎或檢查更新時才會連上網路，因此機密文件、照片和錄音都會留在你的電腦裡。`],
   [`Which file formats does Filee support?`,
     `Filee 支援哪些檔案格式？`],
-  [`Filee reads {formatTotal} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
-    `Filee 可讀取 {categoryCount} 大類共 {formatTotal} 種檔案格式：{categoryList}。其中 {builtinTotal} 種安裝後即可使用，其餘使用免費的可選引擎。格式目錄列出了每種格式，以及它能轉換成的格式。`],
+  [`Filee reads {formatCount} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
+    `Filee 可讀取 {categoryCount} 大類共 {formatCount} 種檔案格式：{categoryList}。其中 {builtinTotal} 種安裝後即可使用，其餘使用免費的可選引擎。格式目錄列出了每種格式，以及它能轉換成的格式。`],
   [`Do I need Microsoft Office, Hancom Office or LibreOffice?`,
     `需要 Microsoft Office、Hancom Office 或 LibreOffice 嗎？`],
   [`No. Word, Excel and PowerPoint files (DOCX, XLSX, XLS, CSV, PPTX) and Korean HWP/HWPX documents are converted by engines built into Filee. Filee doesn't use Office or Hancom Office even when they are installed; LibreOffice is only an optional in-app download for older formats such as DOC, PPT, ODT and RTF. Text that needs shaping (Arabic, Hebrew, Indic scripts, Thai and others) is the exception: DOCX, TXT, Markdown, HTML, XLSX, PPTX and HWPX files with it go to PDF and images through the optional LibreOffice engine. Without LibreOffice, that file fails with a message naming the script instead of becoming a broken PDF.`,

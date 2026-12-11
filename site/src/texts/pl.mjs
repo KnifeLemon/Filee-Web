@@ -231,6 +231,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF to standard udostępniania dokumentów, które muszą wszędzie wyglądać tak samo. Czcionki, układ i obrazy są stałe, a plik otworzy się na każdym urządzeniu. Z tego samego powodu PDF trudno edytować.`],
   [`one page`, `jedna strona`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `każda tabela trafia na osobny arkusz; tekst poza tabelami jest pomijany`],
 
   // Documents
   [`Documents`, `Dokumenty`],
@@ -355,6 +356,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI to kontener wideo Microsoftu z lat 90. Na kamerach, starszych aparatach i w archiwach wciąż są pliki AVI, które często są duże i słabo obsługiwane przez telefony.`],
   [`one still frame or every frame`, `jedna nieruchoma klatka lub każda klatka`],
+  [`DVD-Video disc images without copy protection`, `obrazy płyt DVD-Video bez zabezpieczenia przed kopiowaniem`],
 
   // Audio
   [`Audio`, `Audio`],
@@ -391,6 +393,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `Napisy SAMI (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) to podobny do HTML format napisów Microsoftu. W Korei to wciąż klasyczny plik napisów, często zapisany w starym kodowaniu CP949, które nowsze odtwarzacze wyświetlają jako krzaki.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `tekst z obrazów rozpoznaje Tesseract, a na Macu Apple Vision`],
 
   // Archives
   [`Archives`, `Archiwa`],
@@ -681,8 +684,8 @@ export default dictionary([
     `Każda konwersja odbywa się na Twoim komputerze, a pliki nigdy nie są przesyłane. Internet służy tylko do pobrania opcjonalnego silnika lub sprawdzenia aktualizacji, więc poufne dokumenty, zdjęcia i nagrania zostają u Ciebie.`],
   [`Which file formats does Filee support?`,
     `Jakie formaty plików obsługuje Filee?`],
-  [`Filee reads {formatTotal} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
-    `Filee odczytuje {formatTotal|one:# format|few:# formaty|many:# formatów|other:# formatu} plików w {categoryCount|one:# kategorii|other:# kategoriach}: {categoryList}. {builtinTotal|one:# z nich działa|few:# z nich działają|other:# z nich działa} od razu po instalacji; pozostałe korzystają z darmowego opcjonalnego silnika. Katalog formatów wymienia każdy format i to, na co można go przekonwertować.`],
+  [`Filee reads {formatCount} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
+    `Filee odczytuje {formatCount} formatów plików w {categoryCount|one:# kategorii|other:# kategoriach}: {categoryList}. {builtinTotal|one:# z nich działa|few:# z nich działają|other:# z nich działa} od razu po instalacji; pozostałe korzystają z darmowego opcjonalnego silnika. Katalog formatów wymienia każdy format i to, na co można go przekonwertować.`],
   [`Do I need Microsoft Office, Hancom Office or LibreOffice?`,
     `Czy potrzebuję Microsoft Office, Hancom Office lub LibreOffice?`],
   [`No. Word, Excel and PowerPoint files (DOCX, XLSX, XLS, CSV, PPTX) and Korean HWP/HWPX documents are converted by engines built into Filee. Filee doesn't use Office or Hancom Office even when they are installed; LibreOffice is only an optional in-app download for older formats such as DOC, PPT, ODT and RTF. Text that needs shaping (Arabic, Hebrew, Indic scripts, Thai and others) is the exception: DOCX, TXT, Markdown, HTML, XLSX, PPTX and HWPX files with it go to PDF and images through the optional LibreOffice engine. Without LibreOffice, that file fails with a message naming the script instead of becoming a broken PDF.`,

@@ -65,7 +65,7 @@ export function renderFormatsPage(t, languages, assets) {
     <h1>${escape(t.catalog.h1)}</h1>
     <p class="lead">${escape(f(t.catalog.lead))}</p>
     <ul class="stat-row">
-      <li><b>${s.formatTotal}</b><span>${escape(fill(t.catalog.stats.formats, { ...v, n: s.formatTotal }))}</span></li>
+      <li><b>${s.formatCount}</b><span>${escape(fill(t.catalog.stats.formats, { ...v, n: parseInt(s.formatCount) }))}</span></li>
       <li><b>${s.categoryCount}</b><span>${escape(fill(t.catalog.stats.categories, { ...v, n: s.categoryCount }))}</span></li>
       <li><b>${s.builtinTotal}</b><span>${escape(fill(t.catalog.stats.builtin, { ...v, n: s.builtinTotal }))}</span></li>
       <li><b>${s.pairCount}</b><span>${escape(fill(t.catalog.stats.guides, { ...v, n: s.pairCount }))}</span></li>

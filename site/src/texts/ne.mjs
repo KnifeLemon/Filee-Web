@@ -233,6 +233,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF जताततै एकै किसिमले देखिनुपर्ने कागजातहरू साझा गर्ने मानक हो। फन्ट, लेआउट र छविहरू स्थिर रहन्छन्, र यो जुनसुकै उपकरणमा खुल्छ। यही कारणले PDF सम्पादन गर्न पनि गाह्रो हुन्छ।`],
   [`one page`, `एउटा पृष्ठ`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `हरेक तालिका आफ्नै शिट बन्छ; तालिकाबाहिरको पाठ छोडिन्छ`],
 
   // Documents
   [`Documents`, `कागजातहरू`],
@@ -357,6 +358,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI 1990 को दशकको Microsoft को भिडियो कन्टेनर हो। क्यामकर्डर, पुराना क्यामेरा र अभिलेखहरूमा अझै AVI फाइलहरू भेटिन्छन्, जुन प्रायः ठूला हुन्छन् र फोनमा राम्रोसँग चल्दैनन्।`],
   [`one still frame or every frame`, `एउटा स्थिर फ्रेम वा हरेक फ्रेम`],
+  [`DVD-Video disc images without copy protection`, `प्रतिलिपि सुरक्षा नभएका DVD-Video डिस्क इमेज`],
 
   // Audio
   [`Audio`, `अडियो`],
@@ -393,6 +395,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `SAMI उपशीर्षक (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) Microsoft को HTML जस्तो उपशीर्षक ढाँचा हो। कोरियामा यो अझै क्लासिक उपशीर्षक फाइल हो, जुन प्रायः पुरानो CP949 इन्कोडिङमा सुरक्षित हुन्छ र नयाँ प्लेयरहरूमा बिग्रेका अक्षरका रूपमा देखिन्छ।`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `तस्बिरको पाठ Tesseract ले पहिचान गरिन्छ, Mac मा Apple Vision ले`],
 
   // Archives
   [`Archives`, `अभिलेखहरू`],
@@ -682,8 +685,8 @@ export default dictionary([
     `हरेक रूपान्तरण तपाईंकै PC मा हुन्छ र फाइलहरू कहिल्यै अपलोड हुँदैनन्। इन्टरनेट ऐच्छिक इन्जिन डाउनलोड गर्न वा अपडेट जाँच गर्न मात्र प्रयोग हुन्छ, त्यसैले गोप्य कागजात, फोटो र रेकर्डिङहरू तपाईंको कम्प्युटरमै रहन्छन्।`],
   [`Which file formats does Filee support?`,
     `Filee ले कुन-कुन फाइल ढाँचा समर्थन गर्छ?`],
-  [`Filee reads {formatTotal} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
-    `Filee ले {categoryCount} वर्गमा {formatTotal} फाइल ढाँचा पढ्छ: {categoryList}। तीमध्ये {builtinTotal} स्थापना गर्नेबित्तिकै काम गर्छन्; बाँकीले नि:शुल्क ऐच्छिक इन्जिन प्रयोग गर्छन्। ढाँचा क्याटलगमा हरेक ढाँचा र त्यो केमा रूपान्तरण हुन्छ भन्ने सूची छ।`],
+  [`Filee reads {formatCount} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
+    `Filee ले {categoryCount} वर्गमा {formatCount} फाइल ढाँचा पढ्छ: {categoryList}। तीमध्ये {builtinTotal} स्थापना गर्नेबित्तिकै काम गर्छन्; बाँकीले नि:शुल्क ऐच्छिक इन्जिन प्रयोग गर्छन्। ढाँचा क्याटलगमा हरेक ढाँचा र त्यो केमा रूपान्तरण हुन्छ भन्ने सूची छ।`],
   [`Do I need Microsoft Office, Hancom Office or LibreOffice?`,
     `के मलाई Microsoft Office, Hancom Office वा LibreOffice चाहिन्छ?`],
   [`No. Word, Excel and PowerPoint files (DOCX, XLSX, XLS, CSV, PPTX) and Korean HWP/HWPX documents are converted by engines built into Filee. Filee doesn't use Office or Hancom Office even when they are installed; LibreOffice is only an optional in-app download for older formats such as DOC, PPT, ODT and RTF. Text that needs shaping (Arabic, Hebrew, Indic scripts, Thai and others) is the exception: DOCX, TXT, Markdown, HTML, XLSX, PPTX and HWPX files with it go to PDF and images through the optional LibreOffice engine. Without LibreOffice, that file fails with a message naming the script instead of becoming a broken PDF.`,

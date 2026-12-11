@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal|zero:# صيغة|one:صيغة واحدة|two:صيغتان|few:# صيغ|many:# صيغة|other:# صيغة} في {categoryCount|zero:# فئة|one:فئة واحدة|two:فئتين|few:# فئات|many:# فئة|other:# فئة}",
+    "title": "{formatCount} صيغة في {categoryCount|zero:# فئة|one:فئة واحدة|two:فئتين|few:# فئات|many:# فئة|other:# فئة}",
     "lead": "يجد Filee تلقائيًا أفضل مسار بين الصيغ، مثل HWPX → PDF → PNG، ويستخدم في كل خطوة المحرك الأفضل لها.",
     "count": "{n|zero:# صيغة|one:صيغة واحدة|two:صيغتان|few:# صيغ|many:# صيغة|other:# صيغة}",
     "popular": "التحويلات الأكثر شيوعًا",
-    "catalog": "تصفّح كتالوج الصيغ كاملًا ({formatTotal|zero:# صيغة|one:صيغة واحدة|two:صيغتان|few:# صيغ|many:# صيغة|other:# صيغة})"
+    "catalog": "تصفّح كتالوج الصيغ كاملًا ({formatCount} صيغة)"
   },
   "hwp": {
     "eyebrow": "لمستخدمي HWP",
@@ -172,7 +172,7 @@
       ["الإصدار", "{version}"],
       ["النظام", "Windows 10/11 x64/ARM64‏ · Linux x64/ARM64 (Ubuntu 22.04+)‏ · macOS 13+‎ (إصدار معاينة)"],
       ["يعمل دون إنترنت", "نعم، لا تغادر الملفات جهازك أبدًا"],
-      ["الصيغ", "{formatTotal|zero:# صيغة|one:صيغة واحدة|two:صيغتان|few:# صيغ|many:# صيغة|other:# صيغة} في {categoryCount|zero:# فئة|one:فئة واحدة|two:فئتين|few:# فئات|many:# فئة|other:# فئة}"],
+      ["الصيغ", "{formatCount} صيغة في {categoryCount|zero:# فئة|one:فئة واحدة|two:فئتين|few:# فئات|many:# فئة|other:# فئة}"],
       ["مدمج في التطبيق", "{builtinTotal|zero:# صيغة|one:صيغة واحدة|two:صيغتان|few:# صيغ|many:# صيغة|other:# صيغة}، دون تثبيت أي شيء آخر"],
       ["المحركات الاختيارية", "{engineNames}"],
       ["سطر الأوامر", "filee convert وfilee watch، تضيفهما أداة التثبيت إلى PATH"],
@@ -259,11 +259,11 @@
     "batch": "تحويل جماعي"
   },
   "catalog": {
-    "title": "صيغ الملفات المدعومة: {formatTotal|zero:# صيغة|one:صيغة واحدة|two:صيغتان|few:# صيغ|many:# صيغة|other:# صيغة} في {categoryCount|zero:# فئة|one:فئة واحدة|two:فئتين|few:# فئات|many:# فئة|other:# فئة} | Filee",
-    "description": "كل الصيغ التي يحوّلها Filee وعددها {formatTotal}: الصور وPDF والمستندات وHWP والفيديو والصوت والترجمة والبيانات و3D والخرائط والكتب الإلكترونية والأرشيفات وCAD والخطوط.",
+    "title": "صيغ الملفات المدعومة: {formatCount} صيغة في {categoryCount|zero:# فئة|one:فئة واحدة|two:فئتين|few:# فئات|many:# فئة|other:# فئة} | Filee",
+    "description": "كل الصيغ التي يحوّلها Filee وعددها {formatCount}: الصور وPDF والمستندات وHWP والفيديو والصوت والترجمة والبيانات و3D والخرائط والكتب الإلكترونية والأرشيفات وCAD والخطوط.",
     "crumb": "الصيغ",
     "h1": "كتالوج الصيغ",
-    "lead": "{formatTotal|zero:# صيغة|one:صيغة واحدة|two:صيغتان|few:# صيغ|many:# صيغة|other:# صيغة} في {categoryCount|zero:# فئة|one:فئة واحدة|two:فئتين|few:# فئات|many:# فئة|other:# فئة}. منها {builtinTotal|zero:# صيغة تعمل|one:صيغة واحدة تعمل|two:صيغتان تعملان|few:# صيغ تعمل|many:# صيغة تعمل|other:# صيغة تعمل} فور التثبيت، أما البقية فتستخدم محركًا اختياريًا مجانيًا لا ينزّله Filee إلا عند حاجتك إليه.",
+    "lead": "{formatCount} صيغة في {categoryCount|zero:# فئة|one:فئة واحدة|two:فئتين|few:# فئات|many:# فئة|other:# فئة}. منها {builtinTotal|zero:# صيغة تعمل|one:صيغة واحدة تعمل|two:صيغتان تعملان|few:# صيغ تعمل|many:# صيغة تعمل|other:# صيغة تعمل} فور التثبيت، أما البقية فتستخدم محركًا اختياريًا مجانيًا لا ينزّله Filee إلا عند حاجتك إليه.",
     "stats": { "formats": "{n|zero:صيغة|one:صيغة|two:صيغتان|few:صيغ|many:صيغة|other:صيغة}", "categories": "{n|zero:فئة|one:فئة|two:فئتان|few:فئات|many:فئة|other:فئة}", "builtin": "{n|zero:صيغة مدمجة|one:صيغة مدمجة|two:صيغتان مدمجتان|few:صيغ مدمجة|many:صيغة مدمجة|other:صيغة مدمجة}", "guides": "{n|zero:دليل خطوة بخطوة|one:دليل خطوة بخطوة|two:دليلان خطوة بخطوة|few:أدلة خطوة بخطوة|many:دليلًا خطوة بخطوة|other:دليل خطوة بخطوة}" },
     "jump": "الفئات",
     "legendBuiltIn": "مدمج: يعمل فور التثبيت. وتشمل المحركات المدمجة",

@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal|one:# format|few:# formaty|many:# formatów|other:# formatu} w {categoryCount|one:# kategorii|other:# kategoriach}",
+    "title": "{formatCount} formatów w {categoryCount|one:# kategorii|other:# kategoriach}",
     "lead": "Filee samo znajduje najlepszą drogę między formatami, np. HWPX → PDF → PNG, i do każdego kroku używa silnika, który robi go najlepiej.",
     "count": "{n|one:# format|few:# formaty|many:# formatów|other:# formatu}",
     "popular": "Popularne konwersje",
-    "catalog": "Zobacz wszystkie formaty ({formatTotal}) w katalogu"
+    "catalog": "Zobacz wszystkie formaty ({formatCount}) w katalogu"
   },
   "hwp": {
     "eyebrow": "Dla użytkowników HWP",
@@ -172,7 +172,7 @@
       ["Wersja", "{version}"],
       ["Platforma", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (wersja zapoznawcza)"],
       ["Działa offline", "Tak, pliki nigdy nie opuszczają Twojego komputera"],
-      ["Formaty", "{formatTotal} w {categoryCount|one:# kategorii|other:# kategoriach}"],
+      ["Formaty", "{formatCount} w {categoryCount|one:# kategorii|other:# kategoriach}"],
       ["Wbudowane", "{builtinTotal|one:# format|few:# formaty|many:# formatów|other:# formatu}, nic więcej do instalowania"],
       ["Opcjonalne silniki", "{engineNames}"],
       ["Wiersz poleceń", "filee convert i filee watch, dodawane do PATH przez instalator"],
@@ -259,11 +259,11 @@
     "batch": "Wsadowo"
   },
   "catalog": {
-    "title": "Obsługiwane formaty plików: {formatTotal} w {categoryCount|one:# kategorii|other:# kategoriach} | Filee",
-    "description": "Wszystkie formaty ({formatTotal}), które Filee konwertuje: obrazy, PDF, dokumenty, HWP, wideo, audio, napisy, dane, 3D, geodane, e-booki, archiwa, CAD i czcionki.",
+    "title": "Obsługiwane formaty plików: {formatCount} w {categoryCount|one:# kategorii|other:# kategoriach} | Filee",
+    "description": "Wszystkie formaty ({formatCount}), które Filee konwertuje: obrazy, PDF, dokumenty, HWP, wideo, audio, napisy, dane, 3D, geodane, e-booki, archiwa, CAD i czcionki.",
     "crumb": "Formaty",
     "h1": "Katalog formatów",
-    "lead": "{formatTotal|one:# format|few:# formaty|many:# formatów|other:# formatu} w {categoryCount|one:# kategorii|other:# kategoriach}. {builtinTotal|one:# z nich działa|few:# z nich działają|other:# z nich działa} od razu po instalacji; pozostałe korzystają z darmowego opcjonalnego silnika, który Filee pobiera dopiero wtedy, gdy jest potrzebny.",
+    "lead": "{formatCount} formatów w {categoryCount|one:# kategorii|other:# kategoriach}. {builtinTotal|one:# z nich działa|few:# z nich działają|other:# z nich działa} od razu po instalacji; pozostałe korzystają z darmowego opcjonalnego silnika, który Filee pobiera dopiero wtedy, gdy jest potrzebny.",
     "stats": { "formats": "{n|one:format|few:formaty|many:formatów|other:formatu}", "categories": "{n|one:kategoria|few:kategorie|many:kategorii|other:kategorii}", "builtin": "{n|one:wbudowany|few:wbudowane|other:wbudowanych}", "guides": "{n|one:poradnik krok po kroku|few:poradniki krok po kroku|other:poradników krok po kroku}" },
     "jump": "Kategorie",
     "legendBuiltIn": "Wbudowane: działa od razu po instalacji. Wbudowane silniki to m.in.",
