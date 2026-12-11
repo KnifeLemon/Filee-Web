@@ -310,7 +310,15 @@
     "sameTarget": "Convertir d'autres formats en {to}",
     "sameCategory": "Autres guides de la catégorie {category}",
     "ctaTitle": "Convertissez {from} en {to} gratuitement",
-    "ctaText": "Filee est un convertisseur de fichiers gratuit et open source pour Windows 10 et 11. Il fonctionne hors ligne et convertit {formatCount} formats d'un simple glisser-déposer."
+    "ctaText": "Filee est un convertisseur de fichiers gratuit et open source pour Windows 10 et 11. Il fonctionne hors ligne et convertit {formatCount} formats d'un simple glisser-déposer.",
+    "faqTitle": "{from} en {to} : questions fréquentes",
+    "faq": [
+      { "q": "Puis-je convertir {from} en {to} sans envoyer mes fichiers en ligne ?", "a": "Oui. Filee convertit {from} en {to} sur votre propre PC, et les fichiers ne sont jamais envoyés. Les convertisseurs en ligne transfèrent d'abord chaque fichier sur leur serveur." },
+      { "q": "Convertir {from} en {to} avec Filee est-il gratuit ?", "a": "Oui. Filee est gratuit et open source sous licence MIT : pas de publicité, pas de filigrane, pas de compte et aucune limite propre de nombre ou de taille de fichiers." },
+      { "q": "Dois-je installer autre chose ?", "builtIn": "Non. Filee convertit {from} en {to} avec un moteur intégré à l'application : cela fonctionne dès l'installation.", "optional": "Seulement {engine}, un moteur gratuit. La première fois que vous convertissez {from} en {to}, Filee propose de le télécharger dans son propre dossier ; ensuite, la conversion fonctionne hors ligne." },
+      { "q": "Puis-je convertir de nombreux fichiers {from} en {to} en une fois ?", "a": "Oui. Sélectionnez autant de fichiers {from} que vous voulez et déposez-les une fois sur {to}. Filee les convertit en parallèle, et un fichier en échec n'arrête jamais les autres." },
+      { "q": "Où sont enregistrés les fichiers {to} ?", "a": "À côté des fichiers {from} d'origine, pour les retrouver tout de suite. Vous pouvez aussi les enregistrer dans le dossier et avec le modèle de nom de fichier de votre choix." }
+    ]
   },
   "auto": {
     "eyebrow": "Pour l'automatisation",

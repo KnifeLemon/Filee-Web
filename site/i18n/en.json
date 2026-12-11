@@ -310,7 +310,15 @@
     "sameTarget": "Convert other formats to {to}",
     "sameCategory": "More {category} guides",
     "ctaTitle": "Convert {from} to {to} for free",
-    "ctaText": "Filee is a free, open-source file converter for Windows 10 and 11. It works offline and converts {formatCount} formats with one drag and drop."
+    "ctaText": "Filee is a free, open-source file converter for Windows 10 and 11. It works offline and converts {formatCount} formats with one drag and drop.",
+    "faqTitle": "{from} to {to}: questions and answers",
+    "faq": [
+      { "q": "Can I convert {from} to {to} without uploading my files?", "a": "Yes. Filee converts {from} to {to} on your own PC, and the files are never uploaded. Online converters send every file to their server first." },
+      { "q": "Is it free to convert {from} to {to} with Filee?", "a": "Yes. Filee is free and open source under the MIT license: no ads, no watermarks, no account and no file-count or file-size limits of its own." },
+      { "q": "Do I need to install anything else?", "builtIn": "No. Filee converts {from} to {to} with an engine built into the app, so it works right after install.", "optional": "Only {engine}, a free engine. Filee offers to download it into its own folder the first time you convert {from} to {to}; after that, the conversion works offline." },
+      { "q": "Can I convert many {from} files to {to} at once?", "a": "Yes. Select as many {from} files as you like and drop them on {to} once. Filee converts them in parallel, and a file that fails never stops the others." },
+      { "q": "Where are the {to} files saved?", "a": "Next to the original {from} files, so you find them right away. You can also save them in a folder and with a file name pattern you choose." }
+    ]
   },
   "auto": {
     "eyebrow": "For automation",

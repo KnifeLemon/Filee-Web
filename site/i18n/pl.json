@@ -310,7 +310,15 @@
     "sameTarget": "Konwertuj inne formaty na {to}",
     "sameCategory": "Więcej poradników w kategorii: {category}",
     "ctaTitle": "Konwertuj {from} na {to} za darmo",
-    "ctaText": "Filee to darmowy konwerter plików open source dla Windows 10 i 11. Działa offline i konwertuje {formatCount} formatów jednym przeciągnięciem."
+    "ctaText": "Filee to darmowy konwerter plików open source dla Windows 10 i 11. Działa offline i konwertuje {formatCount} formatów jednym przeciągnięciem.",
+    "faqTitle": "{from} na {to}: pytania i odpowiedzi",
+    "faq": [
+      { "q": "Czy mogę przekonwertować {from} na {to} bez wysyłania plików?", "a": "Tak. Filee konwertuje {from} na {to} na twoim komputerze, a pliki nigdy nie są wysyłane. Konwertery online najpierw przesyłają każdy plik na swój serwer." },
+      { "q": "Czy konwersja {from} na {to} w Filee jest darmowa?", "a": "Tak. Filee jest darmowy i open source na licencji MIT: bez reklam, znaków wodnych i konta, i bez własnych limitów liczby czy rozmiaru plików." },
+      { "q": "Czy muszę instalować coś jeszcze?", "builtIn": "Nie. Filee konwertuje {from} na {to} silnikiem wbudowanym w aplikację, więc działa od razu po instalacji.", "optional": "Tylko {engine}, darmowy silnik. Przy pierwszej konwersji {from} na {to} Filee proponuje pobranie go do swojego folderu; potem konwersja działa offline." },
+      { "q": "Czy mogę przekonwertować wiele plików {from} na {to} naraz?", "a": "Tak. Zaznacz dowolnie wiele plików {from} i upuść je raz na {to}. Filee konwertuje je równolegle, a plik, który się nie uda, nigdy nie zatrzymuje pozostałych." },
+      { "q": "Gdzie zapisują się pliki {to}?", "a": "Obok oryginalnych plików {from}, więc od razu je znajdziesz. Możesz też zapisywać je w wybranym folderze i z wybranym wzorem nazwy pliku." }
+    ]
   },
   "auto": {
     "eyebrow": "Do automatyzacji",

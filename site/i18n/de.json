@@ -310,7 +310,15 @@
     "sameTarget": "Andere Formate in {to} umwandeln",
     "sameCategory": "Weitere Anleitungen der Kategorie {category}",
     "ctaTitle": "{from} kostenlos in {to} umwandeln",
-    "ctaText": "Filee ist ein kostenloser, quelloffener Dateikonverter für Windows 10 und 11. Er arbeitet offline und konvertiert {formatCount} Formate mit einem einzigen Drag & Drop."
+    "ctaText": "Filee ist ein kostenloser, quelloffener Dateikonverter für Windows 10 und 11. Er arbeitet offline und konvertiert {formatCount} Formate mit einem einzigen Drag & Drop.",
+    "faqTitle": "{from} in {to}: Fragen und Antworten",
+    "faq": [
+      { "q": "Kann ich {from} in {to} umwandeln, ohne Dateien hochzuladen?", "a": "Ja. Filee wandelt {from} auf deinem eigenen PC in {to} um, und die Dateien werden nie hochgeladen. Online-Konverter schicken jede Datei zuerst auf ihren Server." },
+      { "q": "Ist das Umwandeln von {from} in {to} mit Filee kostenlos?", "a": "Ja. Filee ist kostenlos und Open Source unter der MIT-Lizenz: keine Werbung, keine Wasserzeichen, kein Konto und keine eigenen Grenzen für Anzahl oder Größe der Dateien." },
+      { "q": "Muss ich noch etwas anderes installieren?", "builtIn": "Nein. Filee wandelt {from} mit einer eingebauten Engine in {to} um, es funktioniert also direkt nach der Installation.", "optional": "Nur {engine}, eine kostenlose Engine. Beim ersten Umwandeln von {from} in {to} bietet Filee an, sie in den eigenen Ordner zu laden; danach funktioniert die Umwandlung offline." },
+      { "q": "Kann ich viele {from}-Dateien auf einmal in {to} umwandeln?", "a": "Ja. Wähle beliebig viele {from}-Dateien aus und lege sie einmal auf {to} ab. Filee wandelt sie parallel um, und eine fehlgeschlagene Datei hält die anderen nie auf." },
+      { "q": "Wo werden die {to}-Dateien gespeichert?", "a": "Neben den ursprünglichen {from}-Dateien, damit du sie sofort findest. Du kannst sie auch in einem Ordner und mit einem Dateinamensmuster deiner Wahl speichern." }
+    ]
   },
   "auto": {
     "eyebrow": "Für die Automatisierung",
