@@ -277,7 +277,7 @@
     "ctaText": "Descarrega o Filee para Windows 10/11 e converte {formatCount} formatos offline, gratuitamente."
   },
   "convert": {
-    "title": "Converter {from} para {to}: gratuito, offline e em lote | Filee",
+    "title": "Converter {from} para {to} no Windows: gratuito e offline | Filee",
     "description": "Converte {from} para {to} gratuitamente no Windows 10/11: arrasta e larga, conversão em lote, funciona offline, sem envios. {engineShort}",
     "descBuiltIn": "Nada mais para instalar.",
     "descOptional": "Usa o motor gratuito {engine}.",

@@ -277,7 +277,7 @@
     "ctaText": "نزّل Filee لـ Windows 10/11 وحوّل {formatCount} صيغة دون إنترنت ومجانًا."
   },
   "convert": {
-    "title": "تحويل {from} إلى {to}: مجاني، دون إنترنت، ملفات متعددة | Filee",
+    "title": "تحويل {from} إلى {to} على Windows: مجاني ودون إنترنت | Filee",
     "description": "حوّل {from} إلى {to} مجانًا على Windows 10/11: بالسحب والإفلات، وتحويل جماعي، ودون إنترنت أو رفع للملفات. {engineShort}",
     "descBuiltIn": "لا حاجة إلى تثبيت أي شيء آخر.",
     "descOptional": "يستخدم محرك {engine} المجاني.",

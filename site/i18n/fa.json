@@ -277,7 +277,7 @@
     "ctaText": "Filee را برای Windows 10/11 دانلود کنید و {formatCount} فرمت را آفلاین و رایگان تبدیل کنید."
   },
   "convert": {
-    "title": "تبدیل {from} به {to}: رایگان، آفلاین، گروهی | Filee",
+    "title": "تبدیل {from} به {to} در Windows: رایگان و آفلاین | Filee",
     "description": "تبدیل رایگان {from} به {to} در Windows 10/11: کشیدن و رها کردن، تبدیل گروهی، آفلاین و بدون آپلود. {engineShort}",
     "descBuiltIn": "نیازی به نصب چیز دیگری نیست.",
     "descOptional": "از موتور رایگان {engine} استفاده می‌کند.",

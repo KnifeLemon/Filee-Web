@@ -277,7 +277,7 @@
     "ctaText": "Windows 10/11-д зориулсан Filee-г татаж, {formatCount} форматыг офлайнаар, үнэгүй хөрвүүлээрэй."
   },
   "convert": {
-    "title": "{from} → {to} хөрвүүлэгч: үнэгүй, офлайн, олноор | Filee",
+    "title": "Windows-д {from} → {to} хөрвүүлэгч: үнэгүй, офлайн | Filee",
     "description": "{from} файлыг {to} болгон Windows 10/11 дээр үнэгүй хөрвүүлнэ: чирж тавих, олноор, офлайн, байршуулалтгүй. {engineShort}",
     "descBuiltIn": "Өөр юу ч суулгах шаардлагагүй.",
     "descOptional": "Үнэгүй {engine} хөдөлгүүртэй.",
