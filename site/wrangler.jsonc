@@ -1,6 +1,7 @@
 // Cloudflare Workers: serves dist/ (static assets) on filee.sh, and runs worker/index.mjs for the preset gallery's
-// download links only (/presets/download/<id>: serves the preset file and counts it per day in D1). Every other
-// request goes straight to the static assets, without running the Worker.
+// download links (/presets/download/<id>: serves the preset file and counts it per day in D1) and for the blog (/blog/…
+// in every language and /api/blog/beacon: rendered from the D1 database filee-blog). Every other request goes straight
+// to the static assets, without running the Worker.
 // Deploy: npm run deploy (or connect the repo in Workers Builds, see README.md).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -10,8 +11,20 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Only these paths run the Worker first; the rest is served as static assets as before.
-    "run_worker_first": ["/presets/download/*"],
+    // Only these paths run the Worker first; the rest is served as static assets as before. The blog's paths are every
+    // language's /blog and /blog/* (src/blog-paths.mjs → workerFirstPatterns; blog.test.mjs checks this list).
+    "run_worker_first": [
+      "/presets/download/*",
+      "/blog", "/blog/*", "/ko/blog", "/ko/blog/*", "/zh-cn/blog", "/zh-cn/blog/*",
+      "/zh-tw/blog", "/zh-tw/blog/*", "/pl/blog", "/pl/blog/*", "/es/blog", "/es/blog/*",
+      "/hi/blog", "/hi/blog/*", "/ja/blog", "/ja/blog/*", "/ru/blog", "/ru/blog/*",
+      "/ar/blog", "/ar/blog/*", "/pt-br/blog", "/pt-br/blog/*", "/fr/blog", "/fr/blog/*",
+      "/ne/blog", "/ne/blog/*", "/th/blog", "/th/blog/*", "/tr/blog", "/tr/blog/*",
+      "/pt-pt/blog", "/pt-pt/blog/*", "/de/blog", "/de/blog/*", "/it/blog", "/it/blog/*",
+      "/id/blog", "/id/blog/*", "/vi/blog", "/vi/blog/*", "/bn-bd/blog", "/bn-bd/blog/*",
+      "/fa/blog", "/fa/blog/*", "/mn/blog", "/mn/blog/*", "/uk/blog", "/uk/blog/*",
+      "/api/blog/*"
+    ],
     // /ko → /ko/, /ko/index.html → /ko/
     "html_handling": "auto-trailing-slash",
     // Unknown paths get dist/404.html with status 404.
@@ -19,8 +32,11 @@
   },
   // The download counters. Without a database_id, `wrangler deploy` binds the D1 database of this name, creating it on
   // the first deploy (automatic provisioning); the Worker creates its table on the first download. See README.md.
+  // The blog (BLOG_DB): filee-blog, created and migrated by the owner from KnifeLemon/Filee-Admin (it owns the schema;
+  // see README.md). Bound by name like the presets database; the Worker shows an empty blog until its tables exist.
   "d1_databases": [
-    { "binding": "DB", "database_name": "filee-presets" }
+    { "binding": "DB", "database_name": "filee-presets" },
+    { "binding": "BLOG_DB", "database_name": "filee-blog" }
   ],
   "routes": [
     { "pattern": "filee.sh", "custom_domain": true }

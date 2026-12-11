@@ -14,6 +14,7 @@
     "presets": "Predefinições",
     "hwp": "HWP",
     "faq": "Dúvidas",
+    "blog": "Blog e notícias",
     "download": "Baixar",
     "github": "GitHub",
     "language": "Idioma",
@@ -21,7 +22,7 @@
     "skip": "Pular para o conteúdo"
   },
   "hero": {
-    "badge": "Novidades da {newIn}: galeria de predefinições, originais para a Lixeira, novos formatos, Windows on Arm e mongol",
+    "badge": "Novidades da {newIn}: arquivos compactados com senha, de DVD para vídeo, legendas traduzidas, novos formatos e ucraniano",
     "kicker": "Conversor de arquivos grátis para Windows, macOS e Linux",
     "title": ["Arraste.", "Solte.", "Convertido."],
     "lead": "Converta imagens, PDFs, arquivos de Word, Excel e PowerPoint, vídeos, músicas, e-books, arquivos compactados e muito mais, direto no seu PC. Segure uma tecla, arraste os arquivos e solte num formato. Sem upload, sem conta, grátis e de código aberto.",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Novidades do Filee {release}",
-    "lead": "Os destaques desta versão, em clipes curtos tirados do próprio app.",
-    "items": [
-      { "title": "Galeria de predefinições", "text": "Veja as predefinições que outras pessoas compartilharam, confira o que cada uma faz com seus arquivos e instale com um clique. Abra em Predefinições → Galeria de predefinições." },
-      { "title": "Compartilhe suas predefinições", "text": "“Exportar para a galeria…” verifica suas predefinições do jeito que a galeria verifica, mostra o que corrigir e salva um preset.json para enviar." },
-      { "title": "Originais para a Lixeira", "text": "Uma predefinição pode mover o original para a Lixeira quando o resultado fica pronto. Nada é apagado: dá para restaurar de lá." },
-      { "title": "Novos formatos", "text": "Texturas da Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, gravações NOV da Wisenet, sketches do Arduino e mais." },
-      { "title": "Windows on Arm e mongol", "text": "O Filee agora roda nativamente em PCs Windows on Arm e fala mongol (Монгол)." },
-      { "title": "E um pouco mais", "text": "Imagens ISO UDF 2.01, PDFs mesclados em um só tamanho de papel, Mesclar PDF no menu de Imagens, PDF/A que mantém os links e Yazi no Linux." }
-    ]
+  "featureVideos": {
+    "title": "Veja em ação",
+    "lead": "Clipes curtos do próprio app. A etiqueta mostra em qual versão cada recurso chegou.",
+    "since": "Desde a {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Arquivos compactados com senha", "text": "ZIP, 7Z, RAR e outros arquivos compactados com senha agora são extraídos. O Filee pede a senha e a esquece quando a conversão termina." },
+        "dvd": { "title": "De DVD para vídeo", "text": "Solte uma imagem de disco de DVD (ISO) em um formato de vídeo. Escolha o título e as faixas de áudio e de legenda que quer manter; os capítulos vêm junto." },
+        "captions": { "title": "Legendas traduzidas", "text": "Marque “Traduzir as legendas” em “Gerar legendas (Whisper)” para tê-las em outro idioma. O Ollama ou qualquer servidor local compatível com OpenAI faz a tradução." },
+        "frames": { "title": "Quadros marcados em Cortar um clipe", "text": "Cortar um clipe lista os quadros que você marcou, com suas notas, e os exporta como um único PDF ou em PNGs. A música pode se repetir até o fim do clipe." },
+        "updates": { "title": "Atualizações que esperam por você", "text": "O cartão de atualização tem “Depois” e “Pular esta versão” e não aparece sobre jogos e vídeos em tela cheia. As cópias portáteis e o Filee no macOS se atualizam sozinhos." },
+        "formats": { "title": "Novos formatos e um pouco mais", "text": "Legendas de Blu-ray (SUP), MSI e MSIX, jamovi, modelos 3DS e MDL, BLP, bordados JEF, BIN/CUE, paletas e .zst. E mais: PDFs em tons de cinza e taxa de bits do vídeo." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galeria de predefinições", "text": "Veja as predefinições que outras pessoas compartilharam, confira o que cada uma faz com seus arquivos e instale com um clique. Abra em Predefinições → Galeria de predefinições." },
+        "share": { "title": "Compartilhe suas predefinições", "text": "“Exportar para a galeria…” verifica suas predefinições do jeito que a galeria verifica, mostra o que corrigir e salva um preset.json para enviar." },
+        "trash": { "title": "Originais para a Lixeira", "text": "Uma predefinição pode mover o original para a Lixeira quando o resultado fica pronto. Nada é apagado: dá para restaurar de lá." },
+        "formats": { "title": "Novos formatos", "text": "Texturas da Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, gravações NOV da Wisenet, sketches do Arduino e mais." },
+        "mongolian": { "title": "Windows on Arm e mongol", "text": "O Filee agora roda nativamente em PCs Windows on Arm e fala mongol (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Anote suas imagens", "text": "Desenhe setas, molduras, destaques, texto e números direto na imagem. Adicione Anotar a um menu em Configurações → Menu circular." },
+        "crop_video": { "title": "Recorte vídeos", "text": "Remova as barras pretas encontradas automaticamente ou recorte em 16:9, 9:16, 4:3, 1:1 ou 21:9. Vídeo HDR continua HDR." },
+        "sheets": { "title": "Páginas por folha", "text": "Coloque 2, 4, 6, 8 ou 9 páginas de PDF em cada folha. As páginas continuam vetoriais e o texto fica nítido." },
+        "fields": { "title": "Só os formatos que você usa", "text": "Em Configurações → Áreas, desative as que você não usa, como CAD, 3D ou fontes. Os formatos delas saem do menu circular e das listas." },
+        "translate": { "title": "Legendas e traduções no seu PC", "text": "Crie legendas SRT a partir de um vídeo e traduza documentos, e-books e legendas com uma IA local. Nada sai do seu PC." }
+      }
+    }
   },
   "features": {
     "title": "O que o Filee faz",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "Bem onde você trabalha", "text": "O gesto de arrastar, Converter com o Filee no menu do botão direito (no Windows 11, também no menu principal), Enviar para, um atalho de teclado ou a área de soltar da janela principal." },
       { "icon": "sliders", "title": "Predefinições por tipo de arquivo", "text": "Qualidade, redimensionamento, girar e espelhar, DPI, tons de cinza, metadados, remoção de fundo, Vetorizar em SVG, compressão TIFF, tamanhos de ICO, mesclar e dividir PDF, intervalos de páginas, compressão e uma só imagem longa, 720p, vídeo HEVC e AV1, codificação por hardware, cada quadro como imagem, taxa de bits do MP3, pasta de saída, nomes de arquivo e as datas originais dos arquivos." },
       { "icon": "download", "title": "Motores sob demanda", "text": "Os motores grandes são opcionais. Marque-os no instalador ou baixe-os depois no app: {engineNames}. O Filee mostra as versões, a velocidade de download e o tempo restante. Já tem FFmpeg, calibre ou Pandoc? O Filee encontra e pula o download." },
-      { "icon": "code", "title": "Grátis e de código aberto", "text": "Licença MIT, sem anúncios, sem conta. Em English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی e Монгол. O Filee avisa quando sai uma versão nova; cada versão lista suas mudanças e colaboradores." }
+      { "icon": "code", "title": "Grátis e de código aberto", "text": "Licença MIT, sem anúncios, sem conta. Em English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол e Українська. O Filee avisa quando sai uma versão nova; cada versão lista suas mudanças e colaboradores." }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["Integrados", "{builtinTotal} formatos, sem nada mais para instalar"],
       ["Motores opcionais", "{engineNames}"],
       ["Linha de comando", "filee convert e filee watch, adicionados ao PATH pelo instalador"],
-      ["Idiomas", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол"],
-      ["Atualizações", "Instaladas de dentro do app com um clique; cada uma informa se é obrigatória, recomendada ou opcional"]
+      ["Idiomas", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
+      ["Atualizações", "Instaladas de dentro do app com um clique, inclusive nas cópias portáteis e no macOS; cada uma informa se é obrigatória, recomendada ou opcional, e “Depois” ou “Pular esta versão” a adia"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "Todos os formatos",
     "cli": "Linha de comando",
     "presets": "Galeria de predefinições",
+    "blog": "Blog e notícias",
     "popular": "Conversões populares"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "Páginas dos PDFs, por exemplo `13-55` ou `1-3,8,12-15` (por padrão, as da predefinição)"
+          ],
+          [
+            "--password <password>",
+            "Senha dos arquivos compactados criptografados (ZIP, 7Z, RAR) a extrair; `-` a lê da entrada, assim ela não fica na linha de comando"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "Pedidos de remoção",
     "removalText": "Para retirar uma predefinição que você compartilhou, ou denunciar uma que viole estas regras ou mostre informações pessoais, abra uma issue no repositório Filee-Presets. Depois que ela é removida lá, sai deste site e do app em até uma hora.",
     "removalLink": "Abrir uma issue"
+  },
+  "blog": {
+    "title": "Blog e notícias: novidades e guias do Filee | Filee",
+    "description": "Novidades, notas de versão e guias da equipe que cria o Filee, o conversor de arquivos gratuito e offline para Windows, Linux e macOS.",
+    "h1": "Blog e notícias",
+    "lead": "Novidades e guias práticos de quem faz o Filee.",
+    "categoryTitle": "{category}: blog e notícias | Filee",
+    "categoryDescription": "Posts de {category} da equipe que cria o Filee, o conversor de arquivos gratuito e offline.",
+    "pageTitle": "Blog e notícias, página {n} | Filee",
+    "filterLabel": "Categorias",
+    "all": "Todos os posts",
+    "sheetButton": "Categoria: {category}",
+    "close": "Fechar",
+    "empty": "Ainda não há posts",
+    "emptyText": "Os novos posts aparecem aqui assim que são publicados. Você também pode acompanhar pelo feed RSS.",
+    "emptyCategory": "Ainda não há posts nesta categoria",
+    "error": "Não foi possível carregar o blog agora",
+    "errorText": "Algo deu errado do nosso lado. Tente de novo em um minuto.",
+    "newer": "Posts mais recentes",
+    "older": "Posts mais antigos",
+    "pageOf": "Página {n} de {total}",
+    "readingTime": "{n} min de leitura",
+    "updated": "Atualizado em {date}",
+    "attachments": "Anexos",
+    "sources": "Fontes",
+    "translations": "Também em:",
+    "fallbackNotice": "Este post ainda não foi traduzido para o português, então está sendo exibido em {language}.",
+    "fallbackBadge": "Em {language}",
+    "previous": "Post anterior",
+    "next": "Próximo post",
+    "related": "Mais em {category}",
+    "rss": "Feed RSS",
+    "feedTitle": "Filee: blog e notícias",
+    "note": "Observação",
+    "tip": "Dica",
+    "warning": "Atenção"
   },
   "notFound": {
     "title": "Página não encontrada",

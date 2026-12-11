@@ -14,6 +14,7 @@
     "presets": "Ön ayarlar",
     "hwp": "HWP",
     "faq": "SSS",
+    "blog": "Blog ve haberler",
     "download": "İndir",
     "github": "GitHub",
     "language": "Dil",
@@ -21,7 +22,7 @@
     "skip": "İçeriğe geç"
   },
   "hero": {
-    "badge": "{newIn} sürümünde yeni: ön ayar galerisi, özgün dosyalar Geri Dönüşüm Kutusu'na, yeni biçimler, Windows on Arm ve Moğolca",
+    "badge": "{newIn} sürümünde yeni: parolalı arşivler, DVD'den videoya, çevrilmiş altyazılar, yeni biçimler ve Ukraynaca",
     "kicker": "Windows, macOS ve Linux için ücretsiz dosya dönüştürücü",
     "title": ["Sürükle.", "Bırak.", "Dönüştür."],
     "lead": "Görselleri, PDF'leri, Word, Excel ve PowerPoint dosyalarını, videoları, müzikleri, e-kitapları, arşivleri ve daha fazlasını doğrudan bilgisayarınızda dönüştürün. Bir tuşu basılı tutun, dosyaları sürükleyin ve bir biçimin üzerine bırakın. Yükleme yok, hesap yok; ücretsiz ve açık kaynaklı.",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Filee {release} yenilikleri",
-    "lead": "Bu sürümün öne çıkanları, doğrudan uygulamadan alınmış kısa kliplerle.",
-    "items": [
-      { "title": "Ön ayar galerisi", "text": "Başkalarının paylaştığı ön ayarlara göz atın, her birinin dosyalarınıza ne yaptığını görün ve tek tıkla yükleyin. Ön ayarlar → Ön ayar galerisi'nden açın." },
-      { "title": "Ön ayarlarınızı paylaşın", "text": "\"Galeri için dışa aktar…\" ön ayarlarınızı galerinin denetlediği gibi denetler, düzeltilecekleri listeler ve gönderilecek preset.json dosyasını kaydeder." },
-      { "title": "Özgün dosyalar Geri Dönüşüm Kutusu'na", "text": "Bir ön ayar, sonuç hazır olunca özgün dosyayı Geri Dönüşüm Kutusu'na taşıyabilir. Hiçbir şey silinmez: oradan geri yükleyebilirsiniz." },
-      { "title": "Yeni biçimler", "text": "Valve dokuları (VTF), Gerber devre kartları, Obsidian Canvas, G-code, Wisenet NOV kayıtları, Arduino çizimleri ve daha fazlası." },
-      { "title": "Windows on Arm ve Moğolca", "text": "Filee artık Windows on Arm bilgisayarlarda yerel olarak çalışıyor ve Moğolca (Монгол) konuşuyor." },
-      { "title": "Ve biraz daha fazlası", "text": "UDF 2.01 ISO görüntüleri, tek kâğıt boyutunda birleştirilen PDF'ler, Görseller halkasında PDF birleştir, bağlantıları koruyan PDF/A ve Linux'ta Yazi." }
-    ]
+  "featureVideos": {
+    "title": "Nasıl çalıştığını görün",
+    "lead": "Doğrudan uygulamanın kendisinden kısa klipler. Etiket, her özelliğin hangi sürümle geldiğini gösterir.",
+    "since": "{release} sürümünden beri",
+    "items": {
+      "2.6": {
+        "password": { "title": "Parolalı arşivler", "text": "Parolalı ZIP, 7Z, RAR ve diğer arşivler artık açılıyor. Filee parolayı sorar ve dönüştürme bitince unutur." },
+        "dvd": { "title": "DVD'den videoya", "text": "Bir DVD disk görüntüsünü (ISO) bir video biçiminin üzerine bırakın. Başlığı ve saklanacak ses ve altyazı parçalarını seçin; bölümler de korunur." },
+        "captions": { "title": "Çevrilmiş altyazılar", "text": "\"Altyazı oluştur (Whisper)\" altında \"Altyazıları çevir\" kutusunu işaretleyin, altyazılar başka bir dilde çıksın. Çeviriyi Ollama ya da OpenAI uyumlu herhangi bir yerel sunucu yapar." },
+        "frames": { "title": "Klip kes'te işaretli kareler", "text": "Klip kes, işaretlediğiniz kareleri notlarıyla listeler ve tek bir PDF ya da PNG olarak dışa aktarır. Müziği klip bitene kadar tekrarlanabilir." },
+        "updates": { "title": "Sizi bekleyen güncellemeler", "text": "Güncelleme kartında \"Daha sonra\" ve \"Bu sürümü atla\" var ve kart tam ekran oyun ve videoların üzerinde açılmıyor. Taşınabilir sürümler ve macOS'taki Filee kendini güncelliyor." },
+        "formats": { "title": "Yeni biçimler ve biraz daha fazlası", "text": "Blu-ray altyazıları (SUP), MSI ve MSIX, jamovi, 3DS ve MDL modelleri, BLP, JEF nakışları, BIN/CUE, renk paletleri ve .zst. Ayrıca gri tonlamalı PDF'ler ve video bit hızı." }
+      },
+      "2.5": {
+        "gallery": { "title": "Ön ayar galerisi", "text": "Başkalarının paylaştığı ön ayarlara göz atın, her birinin dosyalarınıza ne yaptığını görün ve tek tıkla yükleyin. Ön ayarlar → Ön ayar galerisi'nden açın." },
+        "share": { "title": "Ön ayarlarınızı paylaşın", "text": "\"Galeri için dışa aktar…\" ön ayarlarınızı galerinin denetlediği gibi denetler, düzeltilecekleri listeler ve gönderilecek preset.json dosyasını kaydeder." },
+        "trash": { "title": "Özgün dosyalar Geri Dönüşüm Kutusu'na", "text": "Bir ön ayar, sonuç hazır olunca özgün dosyayı Geri Dönüşüm Kutusu'na taşıyabilir. Hiçbir şey silinmez: oradan geri yükleyebilirsiniz." },
+        "formats": { "title": "Yeni biçimler", "text": "Valve dokuları (VTF), Gerber devre kartları, Obsidian Canvas, G-code, Wisenet NOV kayıtları, Arduino çizimleri ve daha fazlası." },
+        "mongolian": { "title": "Windows on Arm ve Moğolca", "text": "Filee artık Windows on Arm bilgisayarlarda yerel olarak çalışıyor ve Moğolca (Монгол) konuşuyor." }
+      },
+      "2.3": {
+        "annotate": { "title": "Resimlere not ekleyin", "text": "Resmin üzerine doğrudan ok, çerçeve, vurgu, metin ve numara çizin. Not ekle'yi Ayarlar → Halka araç çubuğu bölümünden bir halkaya ekleyin." },
+        "crop_video": { "title": "Videoları kırpın", "text": "Otomatik bulunan siyah bantları kaldırın ya da 16:9, 9:16, 4:3, 1:1 veya 21:9 oranında kırpın. HDR video HDR olarak kalır." },
+        "sheets": { "title": "Yaprak başına sayfa", "text": "Her yaprağa 2, 4, 6, 8 veya 9 PDF sayfası yerleştirin. Sayfalar vektör olarak kalır, metin net görünür." },
+        "fields": { "title": "Yalnızca kullandığınız biçimler", "text": "CAD, 3B veya yazı tipleri gibi çalışmadığınız alanları Ayarlar → Alanlar bölümünden kapatın. Biçimleri halkadan ve listelerden kalkar." },
+        "translate": { "title": "Bilgisayarınızda altyazı ve çeviri", "text": "Videodan SRT altyazı oluşturun; belgeleri, e-kitapları ve altyazıları yerel bir yapay zekâyla çevirin. Hiçbir şey bilgisayarınızdan çıkmaz." }
+      }
+    }
   },
   "features": {
     "title": "Filee neler yapar",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "Tam çalıştığınız yerde", "text": "Sürükleme hareketi, sağ tık menüsündeki “Filee ile dönüştür” (Windows 11'de ana menüde de), Gönder menüsü, bir klavye kısayolu veya ana penceredeki bırakma alanı." },
       { "icon": "sliders", "title": "Dosya türüne göre ön ayarlar", "text": "Kalite, yeniden boyutlandırma, döndürme ve çevirme, DPI, gri tonlama, üst veri, arka plan kaldırma, SVG'ye vektörleştirme, TIFF sıkıştırması, ICO boyutları, PDF birleştirme, bölme, sayfa aralıkları, sıkıştırma ve tek uzun görsel, 720p, HEVC ve AV1 video, donanım kodlama, videonun her karesini görsel olarak kaydetme, MP3 bit hızı, çıktı klasörü, dosya adları ve özgün dosya tarihleri." },
       { "icon": "download", "title": "İhtiyaç olunca motorlar", "text": "Büyük motorlar isteğe bağlıdır. Kurulumda işaretleyin ya da daha sonra uygulamadan indirin: {engineNames}. Filee sürümlerini, indirme hızını ve kalan süreyi gösterir. FFmpeg, calibre veya Pandoc zaten kurulu mu? Filee onları bulur ve indirmeyi atlar." },
-      { "icon": "code", "title": "Ücretsiz ve açık kaynaklı", "text": "MIT lisanslı; reklam yok, hesap yok. English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی ve Монгол dillerinde. Filee yeni sürümleri size bildirir; her sürüm değişikliklerini ve katkıda bulunanları listeler." }
+      { "icon": "code", "title": "Ücretsiz ve açık kaynaklı", "text": "MIT lisanslı; reklam yok, hesap yok. English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол ve Українська dillerinde. Filee yeni sürümleri size bildirir; her sürüm değişikliklerini ve katkıda bulunanları listeler." }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["Yerleşik", "{builtinTotal} biçim, başka bir şey kurmanız gerekmez"],
       ["İsteğe bağlı motorlar", "{engineNames}"],
       ["Komut satırı", "filee convert ve filee watch, Kurulum tarafından PATH'e eklenir"],
-      ["Diller", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол"],
-      ["Güncellemeler", "Tek tıklamayla uygulamanın içinden kurulur; her güncelleme gerekli, önerilen veya isteğe bağlı olduğunu belirtir"]
+      ["Diller", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
+      ["Güncellemeler", "Taşınabilir sürümler ve macOS dahil, tek tıklamayla uygulamanın içinden kurulur; her güncelleme gerekli, önerilen veya isteğe bağlı olduğunu belirtir ve “Daha sonra” ya da “Bu sürümü atla” ile ertelenebilir"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "Tüm biçimler",
     "cli": "Komut satırı",
     "presets": "Ön ayar galerisi",
+    "blog": "Blog ve haberler",
     "popular": "Popüler dönüştürmeler"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "PDF'lerin sayfaları, örneğin `13-55` veya `1-3,8,12-15` (varsayılan olarak ön ayardakiler)"
+          ],
+          [
+            "--password <password>",
+            "Açılacak şifreli arşivlerin (ZIP, 7Z, RAR) parolası; `-` parolayı girdiden okur, böylece komut satırında görünmez"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "Kaldırma talepleri",
     "removalText": "Paylaştığınız bir ön ayarı kaldırmak ya da bu kuralları çiğneyen veya kişisel bilgi gösteren bir ön ayarı bildirmek için Filee-Presets deposunda bir issue açın. Orada kaldırıldığında bir saat içinde bu siteden ve uygulamadan da kalkar.",
     "removalLink": "Issue açın"
+  },
+  "blog": {
+    "title": "Blog ve haberler: Filee güncellemeleri ve rehberler | Filee",
+    "description": "Filee ekibinden sürüm haberleri, sürüm notları ve rehberler. Filee, Windows, Linux ve macOS için ücretsiz ve çevrimdışı çalışan bir dosya dönüştürücüdür.",
+    "h1": "Blog ve haberler",
+    "lead": "Filee'yi yapan ekipten sürüm haberleri ve rehberler.",
+    "categoryTitle": "{category}: blog ve haberler | Filee",
+    "categoryDescription": "Ücretsiz ve çevrimdışı dosya dönüştürücü Filee'nin ekibinden {category} yazıları.",
+    "pageTitle": "Blog ve haberler, sayfa {n} | Filee",
+    "filterLabel": "Kategoriler",
+    "all": "Tüm yazılar",
+    "sheetButton": "Kategori: {category}",
+    "close": "Kapat",
+    "empty": "Henüz yazı yok",
+    "emptyText": "Yeni yazılar yayımlanır yayımlanmaz burada görünür. RSS akışıyla da takip edebilirsiniz.",
+    "emptyCategory": "Bu kategoride henüz yazı yok",
+    "error": "Blog şu anda yüklenemiyor",
+    "errorText": "Bizim tarafımızda bir sorun oluştu. Bir dakika sonra yeniden deneyin.",
+    "newer": "Daha yeni yazılar",
+    "older": "Daha eski yazılar",
+    "pageOf": "Sayfa {n} / {total}",
+    "readingTime": "{n} dk okuma",
+    "updated": "{date} tarihinde güncellendi",
+    "attachments": "Ekler",
+    "sources": "Kaynaklar",
+    "translations": "Diğer diller:",
+    "fallbackNotice": "Bu yazı henüz Türkçeye çevrilmedi, bu yüzden {language} olarak gösteriliyor.",
+    "fallbackBadge": "Dil: {language}",
+    "previous": "Önceki yazı",
+    "next": "Sonraki yazı",
+    "related": "{category} kategorisinde daha fazlası",
+    "rss": "RSS akışı",
+    "feedTitle": "Filee blog ve haberler",
+    "note": "Not",
+    "tip": "İpucu",
+    "warning": "Uyarı"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",

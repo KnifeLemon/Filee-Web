@@ -14,6 +14,7 @@
     "presets": "Presets",
     "hwp": "HWP",
     "faq": "FAQ",
+    "blog": "Blogs & News",
     "download": "Download",
     "github": "GitHub",
     "language": "Language",
@@ -21,7 +22,7 @@
     "skip": "Skip to content"
   },
   "hero": {
-    "badge": "New in {newIn}: a preset gallery, originals to the Trash, new formats, Windows on Arm and Mongolian",
+    "badge": "New in {newIn}: password-protected archives, DVDs to video, translated subtitles, new formats and Ukrainian",
     "kicker": "Free file converter for Windows, macOS and Linux",
     "title": ["Drag.", "Drop.", "Converted."],
     "lead": "Convert images, PDFs, Word, Excel and PowerPoint files, videos, music, e-books, archives and more, right on your PC. Hold a key, drag the files and drop them on a format. No upload, no account, free and open source.",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "What's new in Filee {release}",
-    "lead": "The highlights of this release, shown in short clips from the app itself.",
-    "items": [
-      { "title": "Preset gallery", "text": "Browse presets other people shared, see what each one does to your files, and install it in one click. Open it from Presets → Preset gallery." },
-      { "title": "Share your presets", "text": "“Export for the gallery…” checks your presets the way the gallery does, lists what to fix, and saves a preset.json to submit." },
-      { "title": "Originals to the Recycle Bin / Trash", "text": "A preset can move the original to the Recycle Bin / Trash once its result is done. Nothing is deleted: you can restore it from there." },
-      { "title": "New formats", "text": "Valve textures (VTF), Gerber circuit boards, Obsidian Canvas, G-code, Wisenet NOV recordings, Arduino sketches and more." },
-      { "title": "Windows on Arm, and Mongolian", "text": "Filee now runs natively on Windows on Arm PCs, and it speaks Mongolian (Монгол)." },
-      { "title": "And a little more", "text": "UDF 2.01 ISO images, merged PDFs on one paper size, Merge PDF on the Images donut, PDF/A that keeps links, and Yazi on Linux." }
-    ]
+  "featureVideos": {
+    "title": "See it in action",
+    "lead": "Short clips from the app itself. The tag says which version each one arrived in.",
+    "since": "Since {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Password-protected archives", "text": "ZIP, 7Z, RAR and other archives with a password now unpack. Filee asks for the password and forgets it once the conversion ends." },
+        "dvd": { "title": "DVDs to video", "text": "Drop a DVD disc image (ISO) on a video format. Pick the title and the audio and subtitle tracks to keep; the chapters come along." },
+        "captions": { "title": "Translated subtitles", "text": "Tick “Translate the subtitles” under “Generate subtitles (Whisper)” to get them in another language. Ollama or any OpenAI-compatible local server translates them." },
+        "frames": { "title": "Marked frames in Cut a clip", "text": "Cut a clip lists the frames you marked, with their notes, and exports them as one PDF or PNGs. Its music can loop until the clip ends." },
+        "updates": { "title": "Updates that wait for you", "text": "The update card has Later and Skip this version and stays away from full-screen games and videos. Portable copies and Filee on macOS update themselves." },
+        "formats": { "title": "New formats, and a little more", "text": "Blu-ray subtitles (SUP), MSI and MSIX, jamovi, 3DS and MDL models, BLP, JEF embroidery, BIN/CUE, palettes and .zst. Also grayscale PDFs and a video bitrate." }
+      },
+      "2.5": {
+        "gallery": { "title": "Preset gallery", "text": "Browse presets other people shared, see what each one does to your files, and install it in one click. Open it from Presets → Preset gallery." },
+        "share": { "title": "Share your presets", "text": "“Export for the gallery…” checks your presets the way the gallery does, lists what to fix, and saves a preset.json to submit." },
+        "trash": { "title": "Originals to the Recycle Bin / Trash", "text": "A preset can move the original to the Recycle Bin / Trash once its result is done. Nothing is deleted: you can restore it from there." },
+        "formats": { "title": "New formats", "text": "Valve textures (VTF), Gerber circuit boards, Obsidian Canvas, G-code, Wisenet NOV recordings, Arduino sketches and more." },
+        "mongolian": { "title": "Windows on Arm, and Mongolian", "text": "Filee now runs natively on Windows on Arm PCs, and it speaks Mongolian (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Annotate pictures", "text": "Draw arrows, boxes, highlights, text and numbers right on a picture. Add Annotate to a donut in Settings → Donut toolbar." },
+        "crop_video": { "title": "Crop videos", "text": "Remove black bars found on their own, or crop to 16:9, 9:16, 4:3, 1:1 or 21:9. HDR video stays HDR." },
+        "sheets": { "title": "Pages per sheet", "text": "Put 2, 4, 6, 8 or 9 PDF pages on each sheet. The pages stay vector, so text stays sharp." },
+        "fields": { "title": "Only the formats you use", "text": "Turn off fields you don't work in, like CAD, 3D or fonts, in Settings → Fields. Their formats leave the donut and the lists." },
+        "translate": { "title": "Captions and translations on your PC", "text": "Make SRT captions from a video, and translate documents, e-books and subtitles with a local AI. Nothing leaves your PC." }
+      }
+    }
   },
   "features": {
     "title": "What Filee does",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "Right where you work", "text": "The drag gesture, Convert with Filee in the right-click menu (on Windows 11 also in the top-level menu), Send To, a keyboard shortcut or the drop zone in the main window." },
       { "icon": "sliders", "title": "Presets per file type", "text": "Quality, resizing, rotate and flip, DPI, grayscale, metadata, background removal, Trace to SVG, TIFF compression, ICO sizes, PDF merge, split, page ranges, compression and one long image, 720p, HEVC and AV1 video, hardware encoding, every frame as pictures, MP3 bitrate, output folder, file names and the original file dates." },
       { "icon": "download", "title": "Engines on demand", "text": "Large engines are optional. Tick them in the installer or download them in the app later: {engineNames}. Filee shows their versions, download speed and time left. Already have FFmpeg, calibre or Pandoc? Filee finds them and skips the download." },
-      { "icon": "code", "title": "Free and open source", "text": "MIT licensed, no ads, no account. In English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی and Монгол. Filee tells you about new versions; every release lists its changes and contributors." }
+      { "icon": "code", "title": "Free and open source", "text": "MIT licensed, no ads, no account. In English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол and Українська. Filee tells you about new versions; every release lists its changes and contributors." }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["Built in", "{builtinTotal} formats, nothing else to install"],
       ["Optional engines", "{engineNames}"],
       ["Command line", "filee convert and filee watch, added to PATH by Setup"],
-      ["Languages", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол"],
-      ["Updates", "Installed from inside the app after one click; each says if it's required, recommended or optional"]
+      ["Languages", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
+      ["Updates", "Installed from inside the app after one click, portable copies and macOS included; each says if it's required, recommended or optional, and Later or Skip this version puts it off"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "All formats",
     "cli": "Command line",
     "presets": "Preset gallery",
+    "blog": "Blogs & News",
     "popular": "Popular conversions"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "Pages of PDFs, e.g. `13-55` or `1-3,8,12-15` (by default the preset's)"
+          ],
+          [
+            "--password <password>",
+            "Password of encrypted archives (ZIP, 7Z, RAR) to unpack; `-` reads it from the input, which keeps it out of the command line"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "Removal requests",
     "removalText": "To take down a preset you shared, or to report one that breaks these rules or shows personal information, open an issue in the Filee-Presets repository. Once it is removed there, it leaves this site and the app within the hour.",
     "removalLink": "Open an issue"
+  },
+  "blog": {
+    "title": "Blogs & News: Filee releases and how-tos | Filee",
+    "description": "Release news, notes on new versions and how-to guides from the team that builds Filee, the free offline file converter for Windows, Linux and macOS.",
+    "h1": "Blogs & News",
+    "lead": "Release news and how-tos from the people who build Filee.",
+    "categoryTitle": "{category}: Blogs & News | Filee",
+    "categoryDescription": "Posts in {category} from the team that builds Filee, the free offline file converter.",
+    "pageTitle": "Blogs & News, page {n} | Filee",
+    "filterLabel": "Categories",
+    "all": "All posts",
+    "sheetButton": "Category: {category}",
+    "close": "Close",
+    "empty": "No posts yet",
+    "emptyText": "New posts show up here as soon as they are published. The RSS feed brings them to you.",
+    "emptyCategory": "No posts in this category yet",
+    "error": "The blog can't load right now",
+    "errorText": "Something went wrong on our side. Please try again in a minute.",
+    "newer": "Newer posts",
+    "older": "Older posts",
+    "pageOf": "Page {n} of {total}",
+    "readingTime": "{n} min read",
+    "updated": "Updated {date}",
+    "attachments": "Attachments",
+    "sources": "Sources",
+    "translations": "Also in:",
+    "fallbackNotice": "This post isn't available in English yet, so it's shown in {language}.",
+    "fallbackBadge": "In {language}",
+    "previous": "Previous post",
+    "next": "Next post",
+    "related": "More in {category}",
+    "rss": "RSS feed",
+    "feedTitle": "Filee Blogs & News",
+    "note": "Note",
+    "tip": "Tip",
+    "warning": "Warning"
   },
   "notFound": {
     "title": "Page not found",

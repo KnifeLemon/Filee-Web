@@ -21,7 +21,7 @@ export const DOWNLOAD = `${REPO}/releases/latest`;
 export const STORE = 'https://apps.microsoft.com/detail/XPDCN05L89WS0C?referrer=appbadge&cid=site&mode=full';
 const STORE_BADGE_WIDTH = { tr: 180, de: 183 }; // the others are 161 × 44
 // Languages without a badge of their own in public/media/badges/ms-store show the English one.
-const STORE_BADGE_LANG = { mn: 'en' };
+const STORE_BADGE_LANG = { mn: 'en', uk: 'en' };
 
 /** Filee's AlternativeTo page (footer badge; the badge SVGs are kept in public/media/badges, the CSP allows no other hosts). */
 /**
@@ -31,6 +31,14 @@ const STORE_BADGE_LANG = { mn: 'en' };
 const SPONSOR = { ko: 'https://fairy.hada.io/@filee', default: 'https://github.com/sponsors/KnifeLemon' };
 const sponsorUrl = t => SPONSOR[t.lang] ?? SPONSOR.default;
 const ALTERNATIVETO = 'https://alternativeto.net/software/filee-1/about/?utm_source=badge&utm_medium=referral';
+/** Filee's LinkedIn page (footer badge next to AlternativeTo). */
+const LINKEDIN = 'https://www.linkedin.com/company/filee-sh/';
+/** The LinkedIn logo (Simple Icons, CC0), drawn in the badge's text colour. */
+const LINKEDIN_LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>';
+/** Filee's Instagram account (footer badge next to LinkedIn). */
+const INSTAGRAM = 'https://www.instagram.com/filee.sh/';
+/** An Instagram glyph (rounded square, lens, flash), drawn in the badge's text colour. */
+const INSTAGRAM_LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>';
 
 export const escape = value => String(value)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -87,6 +95,9 @@ const ICONS = {
   thumb: 'M23,10C23,8.89 22.1,8 21,8H14.68L15.64,3.43C15.66,3.33 15.67,3.22 15.67,3.11C15.67,2.7 15.5,2.32 15.23,2.05L14.17,1L7.59,7.58C7.22,7.95 7,8.45 7,9V19A2,2 0 0,0 9,21H18C18.83,21 19.54,20.5 19.84,19.78L22.86,12.73C22.95,12.5 23,12.26 23,12V10M1,21H5V9H1V21Z',
   comment: 'M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22H9Z',
   upload: 'M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z',
+  rss: 'M6.18,15.64A2.18,2.18 0 0,1 8.36,17.82C8.36,19 7.38,20 6.18,20C5,20 4,19 4,17.82A2.18,2.18 0 0,1 6.18,15.64M4,4.44A15.56,15.56 0 0,1 19.56,20H16.73A12.73,12.73 0 0,0 4,7.27V4.44M4,10.1A9.9,9.9 0 0,1 13.9,20H11.07A7.07,7.07 0 0,0 4,12.93V10.1Z',
+  filter: 'M14,12V19.88C14.04,20.18 13.94,20.5 13.71,20.71C13.32,21.1 12.69,21.1 12.3,20.71L10.29,18.7C10.06,18.47 9.96,18.16 10,17.87V12H9.97L4.21,4.62C3.87,4.19 3.95,3.56 4.38,3.22C4.57,3.08 4.78,3 5,3H19C19.22,3 19.43,3.08 19.62,3.22C20.05,3.56 20.13,4.19 19.79,4.62L14.03,12H14Z',
+  close: 'M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z',
   search: 'M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z',
   // Category glyphs (even-odd): cut-outs are holes.
   image: { d: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 5v11l4-4.5 3 3.5 3.5-4.5L19 15.5V5zm4 1.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z' },
@@ -195,6 +206,8 @@ export const paths = {
   presets: t => `${t.path}presets/`,
   preset: (t, id) => `${t.path}presets/${id}/`,
   convert: (t, slug) => `${t.path}convert/${slug}/`,
+  // Rendered by the Worker from D1 (worker/blog.mjs, src/blog-paths.mjs), not by the build.
+  blog: t => `${t.path}blog/`,
 };
 
 /** { lang: path } of one logical page in every language. */
@@ -205,13 +218,16 @@ export const alternatesOf = (languages, pathOf) => Object.fromEntries(languages.
 /**
  * A complete HTML document. alternates: { lang: path } of this page in every language (hreflang, language menu,
  * language suggestion). jsonLd: array of schema.org objects. main: the <main> content. image: the link preview picture
- * ({ url, alt, width?, height? }); the language's Open Graph card by default.
+ * ({ url, alt, width?, height? }); the language's Open Graph card by default. The blog's shells (src/blog-shell.mjs) also
+ * pass ogType ('article' on posts), hreflang (their own links: a post lists only the languages it was translated to),
+ * canonical (a full URL: a post shown in another language than the page's points at that language's page),
+ * bodyClass and stylesheets (their own, after the site's).
  */
-export function renderDocument({ t, languages, assets, title, description, alternates, jsonLd = [], main, extraHead = '', nav = '', scripts = '', image }) {
+export function renderDocument({ t, languages, assets, title, description, alternates, jsonLd = [], main, extraHead = '', nav = '', scripts = '', image, ogType = 'website', hreflang: hreflangHtml, canonical, bodyClass = '', stylesheets = [] }) {
   const url = SITE + alternates[t.lang];
   const og = image ?? { url: `${SITE}/media/og-${t.media}.jpg`, width: 1200, height: 630, alt: t.meta.ogAlt };
   const others = languages.filter(l => l.lang !== t.lang);
-  const hreflang = languages.map(l => `<link rel="alternate" hreflang="${l.htmlLang}" href="${SITE}${alternates[l.lang]}">`).join('')
+  const hreflang = hreflangHtml ?? languages.map(l => `<link rel="alternate" hreflang="${l.htmlLang}" href="${SITE}${alternates[l.lang]}">`).join('')
     + `<link rel="alternate" hreflang="x-default" href="${SITE}${alternates.en}">`;
   const pageData = {
     lang: t.lang,
@@ -232,9 +248,9 @@ ${ANALYTICS}
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 ${verificationMeta}
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${canonical ?? url}">
 ${hreflang}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="Filee">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
@@ -257,10 +273,11 @@ ${extraHead}
 <link rel="manifest" href="/site.webmanifest">
 ${FONTS[t.font] ?? ''}
 <link rel="stylesheet" href="/assets/${assets.css}">
-${jsonLd.length ? `<script type="application/ld+json">${json(jsonLd.length === 1 ? jsonLd[0] : jsonLd)}</script>` : ''}
+${stylesheets.map(file => `<link rel="stylesheet" href="/assets/${file}">
+`).join('')}${jsonLd.length ? `<script type="application/ld+json">${json(jsonLd.length === 1 ? jsonLd[0] : jsonLd)}</script>` : ''}
 <script type="module" src="/assets/${assets.js}"></script>
 </head>
-<body class="lang-${t.lang}">
+<body class="lang-${t.lang}${bodyClass ? ` ${bodyClass}` : ''}">
 <a class="skip" href="#main">${escape(t.nav.skip)}</a>
 <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
 ${header(t, languages, alternates, nav)}
@@ -300,6 +317,7 @@ function header(t, languages, alternates, current) {
       ${link(paths.presets(t), t.nav.presets, 'presets')}
       ${link(`${home}#hwp`, t.nav.hwp, 'hwp')}
       ${link(`${home}#faq`, t.nav.faq, 'faq')}
+      ${link(paths.blog(t), t.nav.blog, 'blog')}
     </nav>
     <div class="nav-actions">
       ${languageMenu(t, languages, alternates)}
@@ -327,12 +345,17 @@ function footer(t, languages, alternates) {
     <div class="footer-brand">
       <a class="footer-logo" href="${paths.home(t)}" aria-label="Filee">${brandLogo('footer')}<strong>Filee</strong></a>
       <p>${escape(t.footer.tagline)}</p>
-      <a class="footer-badge" href="${ALTERNATIVETO}" rel="noopener" target="_blank"><picture><source srcset="/media/badges/alternativeto-dark.svg" media="(prefers-color-scheme: dark)"><img src="/media/badges/alternativeto-light.svg" alt="Filee on AlternativeTo" width="141" height="48" loading="lazy" decoding="async"></picture></a>
+      <div class="footer-badges">
+        <a class="footer-badge" href="${ALTERNATIVETO}" rel="noopener" target="_blank"><picture><source srcset="/media/badges/alternativeto-dark.svg" media="(prefers-color-scheme: dark)"><img src="/media/badges/alternativeto-light.svg" alt="Filee on AlternativeTo" width="141" height="48" loading="lazy" decoding="async"></picture></a>
+        <a class="footer-badge footer-linkedin" href="${LINKEDIN}" rel="noopener" target="_blank" aria-label="Filee on LinkedIn" title="LinkedIn">${LINKEDIN_LOGO}</a>
+        <a class="footer-badge footer-instagram" href="${INSTAGRAM}" rel="noopener" target="_blank" aria-label="Filee on Instagram" title="Instagram">${INSTAGRAM_LOGO}</a>
+      </div>
     </div>
     ${column(t.footer.product, [
       [paths.formats(t), t.footer.formats],
       [paths.cli(t), t.footer.cli],
       [paths.presets(t), t.footer.presets],
+      [paths.blog(t), t.footer.blog],
       [`${REPO}/releases`, t.download.all],
       [`${REPO}#code-signing-policy`, t.footer.signing],
     ])}

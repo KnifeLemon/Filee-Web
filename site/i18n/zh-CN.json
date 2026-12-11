@@ -14,6 +14,7 @@
     "presets": "预设",
     "hwp": "HWP",
     "faq": "常见问题",
+    "blog": "博客与新闻",
     "download": "下载",
     "github": "GitHub",
     "language": "语言",
@@ -21,7 +22,7 @@
     "skip": "跳到正文"
   },
   "hero": {
-    "badge": "{newIn} 新增预设广场、原文件移到回收站、新格式，以及 Windows on Arm 与蒙古语",
+    "badge": "{newIn} 新增带密码的压缩包、DVD 转视频、翻译字幕、新格式，以及乌克兰语",
     "kicker": "适用于 Windows、macOS、Linux 的免费文件转换器",
     "title": ["拖一下，", "放一下，", "转好了。"],
     "lead": "图片、PDF、Word/Excel/PowerPoint、视频、音乐、电子书、压缩包……都能直接在你的电脑上转换。按住一个键拖动文件，放到想要的格式上即可。无需上传、无需注册，免费开源。",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Filee {release} 新功能",
-    "lead": "本次更新的主要新功能，每段短片都取自应用本身。",
-    "items": [
-      { "title": "预设广场", "text": "浏览其他人分享的预设，先看清它会对文件做什么，再一键安装。在“预设”→“预设广场”中打开。" },
-      { "title": "分享您的预设", "text": "“导出到预设广场…”会按广场的标准检查您的预设，列出需要修改的地方，并保存用于提交的 preset.json。" },
-      { "title": "原文件移到回收站", "text": "预设可以在转换完成后把原文件移到回收站/废纸篓。文件不会被删除，随时可以从那里恢复。" },
-      { "title": "新格式", "text": "Valve 纹理（VTF）、Gerber 电路板文件、Obsidian Canvas、G-code、Wisenet NOV 录像、Arduino 草图等。" },
-      { "title": "Windows on Arm 与蒙古语", "text": "Filee 现在可以在 Windows on Arm 电脑上原生运行，还新增了蒙古语（Монгол）。" },
-      { "title": "还有更多", "text": "UDF 2.01 ISO 映像、合并 PDF 时统一纸张大小、图片圆环上的“合并 PDF”、保留链接的 PDF/A，以及 Linux 上的 Yazi 集成。" }
-    ]
+  "featureVideos": {
+    "title": "看看实际效果",
+    "lead": "每段短片都取自应用本身。标签表示该功能从哪个版本开始提供。",
+    "since": "自 {release} 起",
+    "items": {
+      "2.6": {
+        "password": { "title": "带密码的压缩包", "text": "带密码的 ZIP、7Z、RAR 等压缩包现在可以解压了。Filee 会询问密码，转换结束后即忘记。" },
+        "dvd": { "title": "DVD 转视频", "text": "把 DVD 光盘镜像（ISO）拖到视频格式上，选择标题以及要保留的音轨和字幕轨，章节也会一并保留。" },
+        "captions": { "title": "翻译字幕", "text": "在“生成字幕 (Whisper)”下勾选“翻译字幕”，即可得到另一种语言的字幕。翻译由 Ollama 或任何兼容 OpenAI 的本地服务器完成。" },
+        "frames": { "title": "剪切片段中已标记的帧", "text": "“剪切片段”会列出您标记的帧及其备注，并可导出为一个 PDF 或 PNG。音乐可以循环播放到片段结束。" },
+        "updates": { "title": "等您方便时再更新", "text": "更新卡片新增“稍后”和“跳过此版本”，也不会在全屏游戏或视频上方弹出。便携版和 macOS 上的 Filee 能自行更新。" },
+        "formats": { "title": "新格式，还有更多", "text": "蓝光字幕（SUP）、MSI 和 MSIX、jamovi、3DS 和 MDL 模型、BLP、JEF 刺绣、BIN/CUE、调色板和 .zst。另外还有灰度 PDF 和视频比特率。" }
+      },
+      "2.5": {
+        "gallery": { "title": "预设广场", "text": "浏览其他人分享的预设，先看清它会对文件做什么，再一键安装。在“预设”→“预设广场”中打开。" },
+        "share": { "title": "分享您的预设", "text": "“导出到预设广场…”会按广场的标准检查您的预设，列出需要修改的地方，并保存用于提交的 preset.json。" },
+        "trash": { "title": "原文件移到回收站", "text": "预设可以在转换完成后把原文件移到回收站/废纸篓。文件不会被删除，随时可以从那里恢复。" },
+        "formats": { "title": "新格式", "text": "Valve 纹理（VTF）、Gerber 电路板文件、Obsidian Canvas、G-code、Wisenet NOV 录像、Arduino 草图等。" },
+        "mongolian": { "title": "Windows on Arm 与蒙古语", "text": "Filee 现在可以在 Windows on Arm 电脑上原生运行，还新增了蒙古语（Монгол）。" }
+      },
+      "2.3": {
+        "annotate": { "title": "给图片加批注", "text": "直接在图片上画箭头、方框、高亮、文字和编号。可在“设置 → 环形工具栏”中把批注加到圆环上。" },
+        "crop_video": { "title": "裁剪视频画面", "text": "自动找出并去除黑边，或裁剪为 16:9、9:16、4:3、1:1 或 21:9。HDR 视频仍保持 HDR。" },
+        "sheets": { "title": "多页合一", "text": "每张纸放 2、4、6、8 或 9 页 PDF。页面保持矢量，文字依然清晰。" },
+        "fields": { "title": "只显示您用的格式", "text": "在“设置 → 领域”中关闭不用的领域，比如 CAD、3D 或字体，它们的格式就会从圆环和列表中消失。" },
+        "translate": { "title": "在本机生成字幕和翻译", "text": "从视频生成 SRT 字幕，并用本机 AI 翻译文档、电子书和字幕。文件不会离开您的电脑。" }
+      }
+    }
   },
   "features": {
     "title": "转换器该有的都有，不该有的一概没有",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "多种转换入口", "text": "拖动手势、右键菜单中的 Filee 转换（Windows 11 还可加入第一层菜单）、“发送到”、快捷键，或主窗口的拖放区。" },
       { "icon": "sliders", "title": "按文件类型设置预设", "text": "质量、缩放、旋转和翻转、DPI、灰度、元数据、去除背景、描摹为 SVG、TIFF 压缩、ICO 尺寸、PDF 合并/拆分/页码范围/压缩/长图、720p/HEVC/AV1 视频、硬件编码、提取视频帧、MP3 码率、保存位置、文件名以及保留原文件日期。" },
       { "icon": "download", "title": "引擎按需下载", "text": "大型引擎是可选的，可以在安装时勾选，也可以之后在应用内下载：{engineNames}。下载时能看到版本、速度和剩余时间。已经有 FFmpeg、calibre 或 Pandoc？Filee 会自动找到并使用，不再下载。" },
-      { "icon": "code", "title": "免费开源", "text": "MIT 许可，无广告、无需注册。支持 English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی 和 Монгол。有新版本时会提醒你，每个版本都会列出更新内容和贡献者。" }
+      { "icon": "code", "title": "免费开源", "text": "MIT 许可，无广告、无需注册。支持 English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی、Монгол 和 Українська。有新版本时会提醒你，每个版本都会列出更新内容和贡献者。" }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["内置", "{builtinTotal} 种格式无需额外安装"],
       ["可选引擎", "{engineNames}"],
       ["命令行", "filee convert、filee watch（安装时添加到 PATH）"],
-      ["语言", "English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی、Монгол"],
-      ["更新", "点一下即可在应用内安装，并标明必要、建议或可选"]
+      ["语言", "English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی、Монгол、Українська"],
+      ["更新", "点一下即可在应用内安装（便携版和 macOS 也一样），并标明必要、建议或可选，也可以“稍后”或“跳过此版本”"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "格式目录",
     "cli": "命令行",
     "presets": "预设广场",
+    "blog": "博客与新闻",
     "popular": "热门转换"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "PDF 的页码，例如 `13-55` 或 `1-3,8,12-15`（默认用预设中的页码）"
+          ],
+          [
+            "--password <password>",
+            "解压加密压缩文件（ZIP、7Z、RAR）所用的密码；用 `-` 则从输入读取，不会留在命令行中"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "删除请求",
     "removalText": "要撤下你分享的预设，或举报违反这些规则、含有个人信息的预设，请在 Filee-Presets 仓库中提交 issue。在那里删除后，一小时内就会从本网站和应用中消失。",
     "removalLink": "提交 issue"
+  },
+  "blog": {
+    "title": "博客与新闻：Filee 更新与教程 | Filee",
+    "description": "来自 Filee 团队的版本更新、发布说明和使用教程。Filee 是适用于 Windows、Linux 和 macOS 的免费离线文件转换器。",
+    "h1": "博客与新闻",
+    "lead": "Filee 开发团队带来的版本动态和使用教程。",
+    "categoryTitle": "{category}：博客与新闻 | Filee",
+    "categoryDescription": "Filee 团队发布的{category}相关文章。Filee 是免费的离线文件转换器。",
+    "pageTitle": "博客与新闻，第 {n} 页 | Filee",
+    "filterLabel": "分类",
+    "all": "全部文章",
+    "sheetButton": "分类：{category}",
+    "close": "关闭",
+    "empty": "暂时还没有文章",
+    "emptyText": "新文章发布后会第一时间显示在这里，也可以通过 RSS 订阅。",
+    "emptyCategory": "该分类下暂时还没有文章",
+    "error": "博客暂时无法加载",
+    "errorText": "我们这边出了点问题，请稍后再试。",
+    "newer": "较新的文章",
+    "older": "较早的文章",
+    "pageOf": "第 {n} 页，共 {total} 页",
+    "readingTime": "阅读约 {n} 分钟",
+    "updated": "更新于 {date}",
+    "attachments": "附件",
+    "sources": "参考来源",
+    "translations": "其他语言：",
+    "fallbackNotice": "这篇文章还没有简体中文版本，暂时以{language}显示。",
+    "fallbackBadge": "{language}文章",
+    "previous": "上一篇",
+    "next": "下一篇",
+    "related": "更多{category}文章",
+    "rss": "RSS 订阅",
+    "feedTitle": "Filee 博客与新闻",
+    "note": "说明",
+    "tip": "提示",
+    "warning": "警告"
   },
   "notFound": {
     "title": "找不到页面",

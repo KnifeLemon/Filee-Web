@@ -4,8 +4,9 @@
 # Usage: python marketing/export.py        (needs Pillow; run after rendering, see marketing/README.md)
 #        python marketing/export.py demos  only the feature demo clips (make-demo-videos.ps1), see export_demos();
 #                                         needs FFmpeg too (FFMPEG, the app repository's engines or the PATH)
-#        python marketing/export.py whats-new <version>  only the app's What's new slides of that release as the
-#                                         website's clips, see export_whats_new(); needs FFmpeg too
+#        python marketing/export.py whats-new latest  only the app's What's new slides (Assets/WhatsNew/latest, or an
+#                                         older <version> folder) as the website's feature videos, see export_whats_new();
+#                                         needs FFmpeg too
 import glob
 import os
 import shutil
@@ -93,17 +94,19 @@ def export_demos():
             copy(source, slide)
 
 
-def export_whats_new(version):
-    """The app's What's new slides of a release (src/Filee.App/Assets/WhatsNew/<version>/slides.json, animated WebP)
-    for the website's "What's new in Filee" section (src/page.mjs → WHATS_NEW): media/whats-new/<major.minor>/<id>.mp4 (H.264,
-    no audio, faststart) with every frame held exactly as long as in the WebP, and <id>.webp, the poster still (the
-    slide's poster frame, else the first)."""
+def export_whats_new(folder):
+    """The app's What's new slides of a release (src/Filee.App/Assets/WhatsNew/<folder>/slides.json, animated WebP;
+    the app keeps the current release's in latest/) for the website's feature videos (src/page.mjs → FEATURE_VIDEOS):
+    media/whats-new/<major.minor>/<id>.mp4 (H.264, no audio, faststart) with every frame held exactly as long as in the
+    WebP, and <id>.webp, the poster still (the slide's poster frame, else the first). The release is the slides.json
+    "version", else the folder's name."""
     import json
     import tempfile
-    source = os.path.join(APP, 'src', 'Filee.App', 'Assets', 'WhatsNew', version)
+    source = os.path.join(APP, 'src', 'Filee.App', 'Assets', 'WhatsNew', folder)
     with open(os.path.join(source, 'slides.json'), encoding='utf-8') as f:
-        slides = json.load(f)['slides']
-    target = os.path.join(SITE, 'whats-new', '.'.join(version.split('.')[:2]))
+        manifest = json.load(f)
+    slides = manifest['slides']
+    target = os.path.join(SITE, 'whats-new', '.'.join(manifest.get('version', folder).split('.')[:2]))
     os.makedirs(target, exist_ok=True)
     exe = ffmpeg()
     for slide in slides:
@@ -147,7 +150,7 @@ if sys.argv[1:2] == ['whats-new'] and len(sys.argv) == 3:
     export_whats_new(sys.argv[2])
     sys.exit()
 if sys.argv[1:]:
-    sys.exit('Usage: python marketing/export.py [demos | whats-new <version>]')
+    sys.exit('Usage: python marketing/export.py [demos | whats-new latest|<version>]')
 
 os.makedirs(os.path.join(SITE, 'screens'), exist_ok=True)
 for lang in LANGS:

@@ -9,3 +9,6 @@ marketing/out/
 # OS
 Thumbs.db
 .DS_Store
+
+# The blog's frame per language, written by build.mjs for the Worker (src/blog-shell.mjs)
+site/worker/generated/

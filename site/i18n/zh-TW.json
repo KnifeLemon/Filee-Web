@@ -14,6 +14,7 @@
     "presets": "預設",
     "hwp": "HWP",
     "faq": "常見問題",
+    "blog": "部落格與新聞",
     "download": "下載",
     "github": "GitHub",
     "language": "語言",
@@ -21,7 +22,7 @@
     "skip": "跳到主要內容"
   },
   "hero": {
-    "badge": "{newIn} 新功能：預設廣場、原始檔案移到資源回收筒、新格式，以及 Windows on Arm 與蒙古語",
+    "badge": "{newIn} 新功能：有密碼的壓縮檔、DVD 轉影片、翻譯字幕、新格式，以及烏克蘭語",
     "kicker": "適用於 Windows、macOS、Linux 的免費檔案轉換器",
     "title": ["拖一拖，", "放一放，", "轉換完成。"],
     "lead": "圖片、PDF、Word、Excel 和 PowerPoint 檔案、影片、音樂、電子書、壓縮檔等，都能直接在你的電腦上轉換。按住一個鍵拖曳檔案，放到想要的格式上即可。不必上傳、不用註冊，免費且開放原始碼。",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Filee {release} 新功能",
-    "lead": "本次更新的主要新功能，每段短片都取自應用程式本身。",
-    "items": [
-      { "title": "預設廣場", "text": "瀏覽其他人分享的預設，先看清楚它會對檔案做什麼，再一鍵安裝。在「預設」→「預設廣場」中開啟。" },
-      { "title": "分享您的預設", "text": "「匯出到預設廣場…」會依廣場的標準檢查您的預設，列出需要修改的地方，並儲存用來提交的 preset.json。" },
-      { "title": "原始檔案移到資源回收筒", "text": "預設可以在轉換完成後把原始檔案移到資源回收筒/垃圾桶。檔案不會被刪除，隨時可以從那裡還原。" },
-      { "title": "新格式", "text": "Valve 材質（VTF）、Gerber 電路板檔案、Obsidian Canvas、G-code、Wisenet NOV 錄影、Arduino 草稿碼等。" },
-      { "title": "Windows on Arm 與蒙古語", "text": "Filee 現在可以在 Windows on Arm 電腦上原生執行，也新增了蒙古語（Монгол）。" },
-      { "title": "還有更多", "text": "UDF 2.01 ISO 映像檔、合併 PDF 時統一紙張大小、圖片圓環上的「合併 PDF」、保留連結的 PDF/A，以及 Linux 上的 Yazi 整合。" }
-    ]
+  "featureVideos": {
+    "title": "看看實際效果",
+    "lead": "每段短片都取自應用程式本身。標籤表示該功能從哪個版本開始提供。",
+    "since": "自 {release} 起",
+    "items": {
+      "2.6": {
+        "password": { "title": "有密碼的壓縮檔", "text": "有密碼的 ZIP、7Z、RAR 等壓縮檔現在可以解壓縮了。Filee 會詢問密碼，轉換結束後即忘記。" },
+        "dvd": { "title": "DVD 轉影片", "text": "把 DVD 光碟映像檔（ISO）拖到影片格式上，選擇標題以及要保留的音軌和字幕軌，章節也會一併保留。" },
+        "captions": { "title": "翻譯字幕", "text": "在「產生字幕 (Whisper)」下勾選「翻譯字幕」，即可得到另一種語言的字幕。翻譯由 Ollama 或任何相容 OpenAI 的本機伺服器完成。" },
+        "frames": { "title": "剪輯片段中已標記的影格", "text": "「剪輯片段」會列出您標記的影格和備註，並可匯出成一個 PDF 或 PNG。音樂能循環播放到片段結束。" },
+        "updates": { "title": "等您方便再更新", "text": "更新卡片新增「稍後」和「略過此版本」，也不會在全螢幕遊戲或影片上方跳出。可攜版和 macOS 上的 Filee 能自行更新。" },
+        "formats": { "title": "新格式，還有更多", "text": "藍光字幕（SUP）、MSI 和 MSIX、jamovi、3DS 和 MDL 模型、BLP、JEF 刺繡、BIN/CUE、調色盤和 .zst。另外還有灰階 PDF 和影片位元率。" }
+      },
+      "2.5": {
+        "gallery": { "title": "預設廣場", "text": "瀏覽其他人分享的預設，先看清楚它會對檔案做什麼，再一鍵安裝。在「預設」→「預設廣場」中開啟。" },
+        "share": { "title": "分享您的預設", "text": "「匯出到預設廣場…」會依廣場的標準檢查您的預設，列出需要修改的地方，並儲存用來提交的 preset.json。" },
+        "trash": { "title": "原始檔案移到資源回收筒", "text": "預設可以在轉換完成後把原始檔案移到資源回收筒/垃圾桶。檔案不會被刪除，隨時可以從那裡還原。" },
+        "formats": { "title": "新格式", "text": "Valve 材質（VTF）、Gerber 電路板檔案、Obsidian Canvas、G-code、Wisenet NOV 錄影、Arduino 草稿碼等。" },
+        "mongolian": { "title": "Windows on Arm 與蒙古語", "text": "Filee 現在可以在 Windows on Arm 電腦上原生執行，也新增了蒙古語（Монгол）。" }
+      },
+      "2.3": {
+        "annotate": { "title": "為圖片加上註解", "text": "直接在圖片上畫箭頭、方框、螢光標示、文字和編號。可在「設定 → 環形工具列」中把註解加到圓環上。" },
+        "crop_video": { "title": "裁剪影片畫面", "text": "自動找出並移除黑邊，或裁剪為 16:9、9:16、4:3、1:1 或 21:9。HDR 影片仍維持 HDR。" },
+        "sheets": { "title": "多頁合一", "text": "每張紙放 2、4、6、8 或 9 頁 PDF。頁面保持向量，文字依然清晰。" },
+        "fields": { "title": "只顯示您用的格式", "text": "在「設定 → 領域」中關閉不用的領域，例如 CAD、3D 或字型，它們的格式就會從圓環和清單中消失。" },
+        "translate": { "title": "在本機產生字幕與翻譯", "text": "從影片產生 SRT 字幕，並用本機 AI 翻譯文件、電子書和字幕。檔案不會離開您的電腦。" }
+      }
+    }
   },
   "features": {
     "title": "轉換器該有的都有，不該有的一概沒有",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "就在你工作的地方", "text": "拖曳手勢、右鍵選單中的「用 Filee 轉換」（Windows 11 也能放進主選單）、「傳送到」、鍵盤快速鍵，或主視窗的拖放區域。" },
       { "icon": "sliders", "title": "依檔案類型設定預設", "text": "品質、調整大小、旋轉和翻轉、DPI、灰階、中繼資料、去除背景、描摹為 SVG、TIFF 壓縮、ICO 尺寸、PDF 合併、拆分、頁面範圍、壓縮和長圖、720p、HEVC 和 AV1 影片、硬體編碼、將每個影格存成圖片、MP3 位元率、儲存位置、檔名，以及保留原始檔案日期。" },
       { "icon": "download", "title": "引擎按需下載", "text": "大型引擎是可選的，可以在安裝時勾選，也可以之後在應用程式中下載：{engineNames}。Filee 會顯示版本、下載速度和剩餘時間。已經有 FFmpeg、calibre 或 Pandoc？Filee 會自動找到並跳過下載。" },
-      { "icon": "code", "title": "免費且開放原始碼", "text": "採用 MIT 授權條款，沒有廣告，不需要帳號。提供 English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی 和 Монгол 介面。有新版本時 Filee 會通知你，每個版本都會列出變更內容和貢獻者。" }
+      { "icon": "code", "title": "免費且開放原始碼", "text": "採用 MIT 授權條款，沒有廣告，不需要帳號。提供 English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی、Монгол 和 Українська 介面。有新版本時 Filee 會通知你，每個版本都會列出變更內容和貢獻者。" }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["內建", "{builtinTotal} 種格式，不需另外安裝"],
       ["可選引擎", "{engineNames}"],
       ["命令列", "filee convert 和 filee watch，由安裝程式加入 PATH"],
-      ["語言", "English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی、Монгол"],
-      ["更新", "在應用程式內按一下即可安裝，並標示為必要、建議或可選"]
+      ["語言", "English、Español、日本語、한국어、简体中文、繁體中文、Polski、हिन्दी、Русский、العربية、Português (Brasil)、Français、नेपाली、ไทย、Türkçe、Português (Portugal)、Deutsch、Italiano、Bahasa Indonesia、Tiếng Việt、বাংলা (বাংলাদেশ)、فارسی、Монгол、Українська"],
+      ["更新", "在應用程式內按一下即可安裝（可攜版和 macOS 也一樣），並標示為必要、建議或可選，也可以「稍後」或「略過此版本」"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "格式目錄",
     "cli": "命令列",
     "presets": "預設廣場",
+    "blog": "部落格與新聞",
     "popular": "熱門轉換"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "PDF 的頁碼，例如 `13-55` 或 `1-3,8,12-15`（未指定時使用預設中的頁碼）"
+          ],
+          [
+            "--password <password>",
+            "解壓加密壓縮檔（ZIP、7Z、RAR）所用的密碼；用 `-` 則從輸入讀取，不會留在命令列中"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "移除要求",
     "removalText": "若要撤下你分享的預設，或檢舉違反這些規則、含有個人資訊的預設，請在 Filee-Presets 儲存庫中建立 issue。在那裡移除後，一小時內就會從本網站和應用程式中消失。",
     "removalLink": "建立 issue"
+  },
+  "blog": {
+    "title": "部落格與新聞：Filee 更新與教學 | Filee",
+    "description": "來自 Filee 團隊的版本更新、發行說明與使用教學。Filee 是適用於 Windows、Linux 與 macOS 的免費離線檔案轉換器。",
+    "h1": "部落格與新聞",
+    "lead": "Filee 開發團隊帶來的版本動態與使用教學。",
+    "categoryTitle": "{category}：部落格與新聞 | Filee",
+    "categoryDescription": "Filee 團隊發布的{category}相關文章。Filee 是免費的離線檔案轉換器。",
+    "pageTitle": "部落格與新聞，第 {n} 頁 | Filee",
+    "filterLabel": "分類",
+    "all": "所有文章",
+    "sheetButton": "分類：{category}",
+    "close": "關閉",
+    "empty": "目前還沒有文章",
+    "emptyText": "新文章發布後會立即顯示在這裡，也可以透過 RSS 訂閱。",
+    "emptyCategory": "這個分類目前還沒有文章",
+    "error": "部落格暫時無法載入",
+    "errorText": "我們這邊出了點問題，請稍後再試。",
+    "newer": "較新的文章",
+    "older": "較舊的文章",
+    "pageOf": "第 {n} 頁，共 {total} 頁",
+    "readingTime": "閱讀約 {n} 分鐘",
+    "updated": "更新於 {date}",
+    "attachments": "附件",
+    "sources": "參考來源",
+    "translations": "其他語言：",
+    "fallbackNotice": "這篇文章還沒有繁體中文版本，暫時以{language}顯示。",
+    "fallbackBadge": "{language}文章",
+    "previous": "上一篇",
+    "next": "下一篇",
+    "related": "更多{category}文章",
+    "rss": "RSS 訂閱",
+    "feedTitle": "Filee 部落格與新聞",
+    "note": "說明",
+    "tip": "提示",
+    "warning": "警告"
   },
   "notFound": {
     "title": "找不到頁面",

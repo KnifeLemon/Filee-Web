@@ -14,6 +14,7 @@
     "presets": "프리셋",
     "hwp": "한글 파일",
     "faq": "자주 묻는 질문",
+    "blog": "블로그 & 뉴스",
     "download": "다운로드",
     "github": "GitHub",
     "language": "언어",
@@ -21,7 +22,7 @@
     "skip": "본문으로 건너뛰기"
   },
   "hero": {
-    "badge": "{newIn} 새 기능: 프리셋 갤러리, 원본은 휴지통으로, 새 형식, Windows on Arm과 몽골어",
+    "badge": "{newIn} 새 기능: 비밀번호가 걸린 압축 파일, DVD를 동영상으로, 번역된 자막, 새 형식과 우크라이나어",
     "kicker": "Windows·macOS·Linux용 무료 파일 변환기",
     "title": ["끌어서", "놓으면,", "변환 끝."],
     "lead": "이미지, PDF, 워드·엑셀·파워포인트, 동영상, 음악, 전자책, 압축 파일까지 내 PC에서 바로 변환하세요. 키를 누른 채 파일을 끌어다 원하는 형식에 놓으면 끝. 업로드도, 가입도 없는 무료 오픈소스입니다.",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Filee {release}의 새 기능",
-    "lead": "이번 버전의 새 기능을 앱 화면 그대로 짧은 영상에 담았어요.",
-    "items": [
-      { "title": "프리셋 갤러리", "text": "다른 사람이 공유한 프리셋을 둘러보고, 파일에 무엇을 하는지 확인한 뒤 클릭 한 번으로 설치해요. 프리셋 → 프리셋 갤러리에서 열어요." },
-      { "title": "내 프리셋 공유하기", "text": "‘갤러리용으로 내보내기…’가 갤러리와 같은 기준으로 프리셋을 검사하고, 고칠 점을 알려 주고, 제출할 preset.json을 저장해요." },
-      { "title": "원본은 휴지통으로", "text": "변환이 끝나면 원본을 휴지통으로 옮기도록 프리셋에서 정할 수 있어요. 지우는 게 아니라서 휴지통에서 되살릴 수 있어요." },
-      { "title": "새 형식", "text": "Valve 텍스처(VTF), Gerber 회로 기판, Obsidian Canvas, G-code, Wisenet NOV 녹화 파일, Arduino 스케치 등을 다뤄요." },
-      { "title": "Windows on Arm과 몽골어", "text": "이제 Windows on Arm PC에서 네이티브로 실행되고, 몽골어(Монгол)로도 쓸 수 있어요." },
-      { "title": "그리고 조금 더", "text": "UDF 2.01 ISO 이미지, 한 용지 크기로 맞추는 PDF 병합, 이미지 원형 툴바의 PDF 병합, 링크를 지키는 PDF/A, Linux의 Yazi 연동." }
-    ]
+  "featureVideos": {
+    "title": "직접 확인해 보세요",
+    "lead": "앱 화면 그대로 담은 짧은 영상이에요. 태그는 각 기능이 들어온 버전이에요.",
+    "since": "{release}부터",
+    "items": {
+      "2.6": {
+        "password": { "title": "비밀번호가 걸린 압축 파일", "text": "비밀번호가 걸린 ZIP, 7Z, RAR 같은 압축 파일도 풀 수 있어요. 비밀번호를 물어보고, 변환이 끝나면 잊어요." },
+        "dvd": { "title": "DVD를 동영상으로", "text": "DVD 디스크 이미지(ISO)를 동영상 형식에 놓으면 돼요. 타이틀과 남길 음성·자막 트랙을 고르고, 챕터도 함께 남아요." },
+        "captions": { "title": "번역된 자막", "text": "‘자막 생성 (Whisper)’ 아래 ‘자막 번역’을 체크하면 다른 언어 자막이 나와요. 번역은 Ollama나 OpenAI 호환 로컬 서버가 해요." },
+        "frames": { "title": "클립 자르기의 표시해 둔 프레임", "text": "클립 자르기에서 표시해 둔 프레임을 메모와 함께 목록으로 보고, PDF 한 개나 PNG로 내보낼 수 있어요. 음악은 클립이 끝날 때까지 반복할 수 있어요." },
+        "updates": { "title": "기다려 주는 업데이트", "text": "업데이트 카드에 ‘나중에’와 ‘이 버전 건너뛰기’가 생겼고, 전체 화면 게임·동영상 위에는 뜨지 않아요. 휴대용 버전과 macOS의 Filee는 스스로 업데이트해요." },
+        "formats": { "title": "새 형식, 그리고 조금 더", "text": "Blu-ray 자막(SUP), MSI와 MSIX, jamovi, 3DS·MDL 모델, BLP, JEF 자수, BIN/CUE, 색상 팔레트, .zst를 다뤄요. 흑백 PDF와 동영상 비트레이트도 생겼어요." }
+      },
+      "2.5": {
+        "gallery": { "title": "프리셋 갤러리", "text": "다른 사람이 공유한 프리셋을 둘러보고, 파일에 무엇을 하는지 확인한 뒤 클릭 한 번으로 설치해요. 프리셋 → 프리셋 갤러리에서 열어요." },
+        "share": { "title": "내 프리셋 공유하기", "text": "‘갤러리용으로 내보내기…’가 갤러리와 같은 기준으로 프리셋을 검사하고, 고칠 점을 알려 주고, 제출할 preset.json을 저장해요." },
+        "trash": { "title": "원본은 휴지통으로", "text": "변환이 끝나면 원본을 휴지통으로 옮기도록 프리셋에서 정할 수 있어요. 지우는 게 아니라서 휴지통에서 되살릴 수 있어요." },
+        "formats": { "title": "새 형식", "text": "Valve 텍스처(VTF), Gerber 회로 기판, Obsidian Canvas, G-code, Wisenet NOV 녹화 파일, Arduino 스케치 등을 다뤄요." },
+        "mongolian": { "title": "Windows on Arm과 몽골어", "text": "이제 Windows on Arm PC에서 네이티브로 실행되고, 몽골어(Монгол)로도 쓸 수 있어요." }
+      },
+      "2.3": {
+        "annotate": { "title": "사진에 주석 달기", "text": "사진 위에 화살표, 상자, 강조, 글자, 번호를 바로 그려요. 설정 → 원형 툴바에서 주석을 툴바에 넣어 보세요." },
+        "crop_video": { "title": "동영상 화면 자르기", "text": "검은 테두리를 알아서 찾아 없애거나 16:9, 9:16, 4:3, 1:1, 21:9로 잘라요. HDR 동영상은 HDR 그대로 남아요." },
+        "sheets": { "title": "모아찍기", "text": "PDF 2·4·6·8·9쪽을 한 장에 모아요. 페이지가 벡터 그대로라 글자가 선명해요." },
+        "fields": { "title": "쓰는 형식만 보기", "text": "설정 → 분야에서 CAD, 3D, 글꼴처럼 쓰지 않는 분야를 끄면 그 형식이 원형 툴바와 목록에서 빠져요." },
+        "translate": { "title": "내 PC에서 자막과 번역", "text": "동영상에서 SRT 자막을 만들고, 문서·전자책·자막을 내 PC의 AI로 번역해요. 파일은 PC 밖으로 나가지 않아요." }
+      }
+    }
   },
   "features": {
     "title": "변환기에 필요한 건 다, 필요 없는 건 없이",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "쓰던 자리에서 바로", "text": "드래그 동작, 우클릭 메뉴의 Filee 변환(Windows 11은 첫 메뉴에도), 보내기 메뉴, 단축키, 메인 창의 드롭 영역 어디서든 변환할 수 있어요." },
       { "icon": "sliders", "title": "파일 종류별 프리셋", "text": "품질, 크기 조정, 회전·뒤집기, DPI, 흑백, 메타데이터, 배경 제거, SVG 벡터화, TIFF 압축, ICO 크기, PDF 합치기·나누기·페이지 범위·압축·긴 이미지, 720p·HEVC·AV1 동영상, 하드웨어 인코딩, 동영상 프레임 추출, MP3 비트레이트, 저장 위치, 파일 이름, 원본 파일 날짜 유지까지 프리셋으로 정해 둘 수 있어요." },
       { "icon": "download", "title": "엔진은 필요할 때만", "text": "큰 엔진({engineNames})은 설치할 때 고르거나 나중에 앱에서 받는 추가 기능이에요. 버전과 다운로드 속도, 남은 시간도 보여 줘요. FFmpeg, calibre, Pandoc이 이미 있으면 알아서 찾아 쓰고 내려받지 않아요." },
-      { "icon": "code", "title": "무료 오픈소스", "text": "MIT 라이선스이고, 광고도 가입도 없어요. English·Español·日本語·한국어·简体中文·繁體中文·Polski·हिन्दी·Русский·العربية·Português (Brasil)·Français·नेपाली·ไทย·Türkçe·Português (Portugal)·Deutsch·Italiano·Bahasa Indonesia·Tiếng Việt·বাংলা (বাংলাদেশ)·فارسی·Монгол로 쓸 수 있고, 새 버전이 나오면 알려 드려요. 릴리스마다 변경 사항과 기여자를 정리해 둬요." }
+      { "icon": "code", "title": "무료 오픈소스", "text": "MIT 라이선스이고, 광고도 가입도 없어요. English·Español·日本語·한국어·简体中文·繁體中文·Polski·हिन्दी·Русский·العربية·Português (Brasil)·Français·नेपाली·ไทย·Türkçe·Português (Portugal)·Deutsch·Italiano·Bahasa Indonesia·Tiếng Việt·বাংলা (বাংলাদেশ)·فارسی·Монгол·Українська로 쓸 수 있고, 새 버전이 나오면 알려 드려요. 릴리스마다 변경 사항과 기여자를 정리해 둬요." }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["기본 내장", "{builtinTotal}가지 형식은 추가 설치 없이"],
       ["추가 엔진", "{engineNames}"],
       ["명령줄", "filee convert, filee watch (설치할 때 PATH에 추가)"],
-      ["언어", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол"],
-      ["업데이트", "버튼 한 번으로 앱 안에서 설치, 필수·권장·선택 여부 표시"]
+      ["언어", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
+      ["업데이트", "버튼 한 번으로 앱 안에서 설치(휴대용 버전과 macOS 포함), 필수·권장·선택 여부 표시, “나중에”·“이 버전 건너뛰기”로 미루기 가능"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "지원 형식 전체",
     "cli": "명령줄",
     "presets": "프리셋 갤러리",
+    "blog": "블로그 & 뉴스",
     "popular": "많이 찾는 변환"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "PDF에서 쓸 페이지, 예: `13-55`, `1-3,8,12-15`(기본은 프리셋에 정한 페이지)"
+          ],
+          [
+            "--password <password>",
+            "비밀번호가 걸린 압축 파일(ZIP, 7Z, RAR)을 풀 때 쓸 비밀번호. `-`를 주면 입력에서 읽어 명령줄에 남기지 않음"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "삭제 요청",
     "removalText": "내가 공유한 프리셋을 내리거나, 규칙을 어기거나 개인 정보가 보이는 프리셋을 신고하려면 Filee-Presets 저장소에 이슈를 열어 주세요. 그곳에서 삭제되면 한 시간 안에 이 사이트와 앱에서도 사라져요.",
     "removalLink": "이슈 열기"
+  },
+  "blog": {
+    "title": "블로그 & 뉴스: Filee 업데이트와 사용법 | Filee",
+    "description": "Filee를 만드는 팀이 전하는 업데이트 소식과 사용법이에요. Windows, Linux, macOS용 무료 오프라인 파일 변환기 Filee의 새 소식을 확인하세요.",
+    "h1": "블로그 & 뉴스",
+    "lead": "Filee를 만드는 사람들이 전하는 업데이트 소식과 사용법이에요.",
+    "categoryTitle": "{category}: 블로그 & 뉴스 | Filee",
+    "categoryDescription": "무료 오프라인 파일 변환기 Filee를 만드는 팀이 쓴 {category} 글이에요.",
+    "pageTitle": "블로그 & 뉴스 {n}쪽 | Filee",
+    "filterLabel": "카테고리",
+    "all": "전체 글",
+    "sheetButton": "카테고리: {category}",
+    "close": "닫기",
+    "empty": "아직 올라온 글이 없어요",
+    "emptyText": "새 글이 올라오면 바로 여기에 보여요. RSS 피드로 받아 볼 수도 있어요.",
+    "emptyCategory": "아직 이 카테고리에 글이 없어요",
+    "error": "지금은 블로그를 불러올 수 없어요",
+    "errorText": "저희 쪽에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.",
+    "newer": "더 최근 글",
+    "older": "더 오래된 글",
+    "pageOf": "{total}쪽 중 {n}쪽",
+    "readingTime": "읽는 데 {n}분",
+    "updated": "{date} 업데이트",
+    "attachments": "첨부 파일",
+    "sources": "출처",
+    "translations": "다른 언어:",
+    "fallbackNotice": "이 글은 아직 한국어로 번역되지 않아 {language}로 보여 드려요.",
+    "fallbackBadge": "{language} 글",
+    "previous": "이전 글",
+    "next": "다음 글",
+    "related": "{category}의 다른 글",
+    "rss": "RSS 피드",
+    "feedTitle": "Filee 블로그 & 뉴스",
+    "note": "참고",
+    "tip": "팁",
+    "warning": "주의"
   },
   "notFound": {
     "title": "페이지를 찾을 수 없어요",

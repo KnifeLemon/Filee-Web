@@ -14,6 +14,7 @@
     "presets": "Preset",
     "hwp": "HWP",
     "faq": "FAQ",
+    "blog": "Blog & Berita",
     "download": "Unduh",
     "github": "GitHub",
     "language": "Bahasa",
@@ -21,7 +22,7 @@
     "skip": "Lewati ke konten"
   },
   "hero": {
-    "badge": "Baru di {newIn}: galeri preset, file asli ke Tong Sampah, format baru, Windows on Arm dan bahasa Mongolia",
+    "badge": "Baru di {newIn}: arsip dengan kata sandi, DVD jadi video, subtitel terjemahan, format baru dan bahasa Ukraina",
     "kicker": "Konverter file gratis untuk Windows, macOS, dan Linux",
     "title": ["Seret.", "Lepas.", "Terkonversi."],
     "lead": "Konversi gambar, PDF, file Word, Excel, dan PowerPoint, video, musik, e-book, arsip, dan lainnya, langsung di PC Anda. Tahan sebuah tombol, seret file, lalu lepaskan di sebuah format. Tanpa unggahan, tanpa akun, gratis, dan open source.",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Apa yang baru di Filee {release}",
-    "lead": "Sorotan rilis ini, dalam klip pendek langsung dari aplikasinya.",
-    "items": [
-      { "title": "Galeri preset", "text": "Jelajahi preset yang dibagikan orang lain, lihat apa yang dilakukan masing-masing pada file Anda, lalu pasang dengan sekali klik. Buka dari Preset → Galeri preset." },
-      { "title": "Bagikan preset Anda", "text": "“Ekspor untuk galeri…” memeriksa preset Anda seperti galeri memeriksanya, menunjukkan apa yang perlu diperbaiki, dan menyimpan preset.json untuk dikirim." },
-      { "title": "File asli ke Tong Sampah", "text": "Preset dapat memindahkan file asli ke Tong Sampah setelah hasilnya selesai. Tidak ada yang dihapus: Anda bisa memulihkannya dari sana." },
-      { "title": "Format baru", "text": "Tekstur Valve (VTF), papan sirkuit Gerber, Obsidian Canvas, G-code, rekaman NOV Wisenet, sketsa Arduino, dan lainnya." },
-      { "title": "Windows on Arm dan bahasa Mongolia", "text": "Filee kini berjalan secara native di PC Windows on Arm, dan tersedia dalam bahasa Mongolia (Монгол)." },
-      { "title": "Dan masih banyak lagi", "text": "Image ISO UDF 2.01, PDF gabungan dalam satu ukuran kertas, Gabungkan PDF di donut Gambar, PDF/A yang mempertahankan tautan, dan Yazi di Linux." }
-    ]
+  "featureVideos": {
+    "title": "Lihat cara kerjanya",
+    "lead": "Klip pendek langsung dari aplikasinya. Label menunjukkan versi tempat setiap fitur hadir.",
+    "since": "Sejak {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Arsip dengan kata sandi", "text": "ZIP, 7Z, RAR, dan arsip lain yang memakai kata sandi kini bisa diekstrak. Filee menanyakan kata sandinya dan melupakannya setelah konversi selesai." },
+        "dvd": { "title": "DVD jadi video", "text": "Letakkan image disk DVD (ISO) di format video. Pilih judul serta trek audio dan subtitel yang ingin disimpan; babnya ikut terbawa." },
+        "captions": { "title": "Subtitel terjemahan", "text": "Centang “Terjemahkan subtitel” di bawah “Buat subtitle (Whisper)” untuk mendapatkannya dalam bahasa lain. Ollama atau server lokal apa pun yang kompatibel dengan OpenAI menerjemahkannya." },
+        "frames": { "title": "Bingkai bertanda di Potong klip", "text": "Potong klip menampilkan bingkai yang Anda tandai beserta catatannya, lalu mengekspornya sebagai satu PDF atau PNG. Musiknya bisa diulang sampai klip selesai." },
+        "updates": { "title": "Pembaruan yang menunggu Anda", "text": "Kartu pembaruan punya “Nanti” dan “Lewati versi ini”, dan tidak muncul di atas game dan video layar penuh. Versi portabel dan Filee di macOS memperbarui dirinya sendiri." },
+        "formats": { "title": "Format baru, dan sedikit lagi", "text": "Subtitel Blu-ray (SUP), MSI dan MSIX, jamovi, model 3DS dan MDL, BLP, bordir JEF, BIN/CUE, palet warna, dan .zst. Juga PDF skala abu-abu dan bitrate video." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galeri preset", "text": "Jelajahi preset yang dibagikan orang lain, lihat apa yang dilakukan masing-masing pada file Anda, lalu pasang dengan sekali klik. Buka dari Preset → Galeri preset." },
+        "share": { "title": "Bagikan preset Anda", "text": "“Ekspor untuk galeri…” memeriksa preset Anda seperti galeri memeriksanya, menunjukkan apa yang perlu diperbaiki, dan menyimpan preset.json untuk dikirim." },
+        "trash": { "title": "File asli ke Tong Sampah", "text": "Preset dapat memindahkan file asli ke Tong Sampah setelah hasilnya selesai. Tidak ada yang dihapus: Anda bisa memulihkannya dari sana." },
+        "formats": { "title": "Format baru", "text": "Tekstur Valve (VTF), papan sirkuit Gerber, Obsidian Canvas, G-code, rekaman NOV Wisenet, sketsa Arduino, dan lainnya." },
+        "mongolian": { "title": "Windows on Arm dan bahasa Mongolia", "text": "Filee kini berjalan secara native di PC Windows on Arm, dan tersedia dalam bahasa Mongolia (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Anotasi gambar", "text": "Gambar panah, bingkai, sorotan, teks, dan nomor langsung di atas gambar. Tambahkan Anotasi ke donut di Pengaturan → Toolbar donut." },
+        "crop_video": { "title": "Pangkas video", "text": "Hapus bilah hitam yang ditemukan otomatis, atau pangkas ke 16:9, 9:16, 4:3, 1:1, atau 21:9. Video HDR tetap HDR." },
+        "sheets": { "title": "Halaman per lembar", "text": "Taruh 2, 4, 6, 8, atau 9 halaman PDF di setiap lembar. Halaman tetap vektor, jadi teks tetap tajam." },
+        "fields": { "title": "Hanya format yang Anda pakai", "text": "Matikan bidang yang tidak Anda kerjakan, seperti CAD, 3D, atau font, di Pengaturan → Bidang. Formatnya hilang dari donut dan daftar." },
+        "translate": { "title": "Subtitle dan terjemahan di PC Anda", "text": "Buat subtitle SRT dari video, dan terjemahkan dokumen, e-book, serta subtitle dengan AI lokal. Tidak ada yang keluar dari PC Anda." }
+      }
+    }
   },
   "features": {
     "title": "Apa yang dilakukan Filee",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "Tepat di tempat Anda bekerja", "text": "Gestur seret, Konversi dengan Filee di menu klik kanan (di Windows 11 juga di menu tingkat atas), Kirim ke, pintasan keyboard, atau area drop zone di jendela utama." },
       { "icon": "sliders", "title": "Preset per tipe file", "text": "Kualitas, ubah ukuran, putar dan balik, DPI, skala abu-abu, metadata, hapus latar belakang, Vektorisasi ke SVG, kompresi TIFF, ukuran ICO, penggabungan, pemisahan, rentang halaman, kompresi PDF dan satu gambar panjang, 720p, video HEVC dan AV1, encoding perangkat keras, setiap bingkai sebagai gambar, bitrate MP3, folder output, nama file, dan tanggal file asli." },
       { "icon": "download", "title": "Engine sesuai kebutuhan", "text": "Engine berukuran besar bersifat opsional. Centang di installer atau unduh nanti di aplikasi: {engineNames}. Filee menampilkan versinya, kecepatan unduhan, dan sisa waktunya. Sudah punya FFmpeg, calibre, atau Pandoc? Filee menemukannya dan melewati unduhan." },
-      { "icon": "code", "title": "Gratis dan open source", "text": "Berlisensi MIT, tanpa iklan, tanpa akun. Tersedia dalam English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, dan Монгол. Filee memberi tahu Anda tentang versi baru; setiap rilis mencantumkan perubahan dan kontributornya." }
+      { "icon": "code", "title": "Gratis dan open source", "text": "Berlisensi MIT, tanpa iklan, tanpa akun. Tersedia dalam English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, dan Українська. Filee memberi tahu Anda tentang versi baru; setiap rilis mencantumkan perubahan dan kontributornya." }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["Bawaan", "{builtinTotal} format, tanpa perlu memasang apa pun"],
       ["Engine opsional", "{engineNames}"],
       ["Baris perintah", "filee convert dan filee watch, ditambahkan ke PATH oleh Setup"],
-      ["Bahasa", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол"],
-      ["Pembaruan", "Dipasang dari dalam aplikasi dengan satu klik; setiap pembaruan menyebutkan apakah wajib, disarankan, atau opsional"]
+      ["Bahasa", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
+      ["Pembaruan", "Dipasang dari dalam aplikasi dengan satu klik, termasuk versi portabel dan macOS; setiap pembaruan menyebutkan apakah wajib, disarankan, atau opsional, dan bisa ditunda dengan “Nanti” atau “Lewati versi ini”"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "Semua format",
     "cli": "Baris perintah",
     "presets": "Galeri preset",
+    "blog": "Blog & Berita",
     "popular": "Konversi populer"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "Halaman PDF, misalnya `13-55` atau `1-3,8,12-15` (bawaan: halaman dari preset)"
+          ],
+          [
+            "--password <password>",
+            "Kata sandi arsip terenkripsi (ZIP, 7Z, RAR) yang akan diekstrak; `-` membacanya dari input sehingga tidak muncul di baris perintah"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "Permintaan penghapusan",
     "removalText": "Untuk menurunkan preset yang Anda bagikan, atau melaporkan preset yang melanggar aturan ini atau menampilkan informasi pribadi, buka issue di repositori Filee-Presets. Setelah dihapus di sana, preset itu hilang dari situs ini dan dari aplikasi dalam satu jam.",
     "removalLink": "Buka issue"
+  },
+  "blog": {
+    "title": "Blog & Berita: kabar dan panduan Filee | Filee",
+    "description": "Kabar rilis, catatan versi baru, dan panduan dari tim yang membuat Filee, pengonversi file gratis dan offline untuk Windows, Linux, dan macOS.",
+    "h1": "Blog & Berita",
+    "lead": "Kabar rilis dan panduan dari orang-orang yang membuat Filee.",
+    "categoryTitle": "{category}: Blog & Berita | Filee",
+    "categoryDescription": "Tulisan {category} dari tim yang membuat Filee, pengonversi file gratis dan offline.",
+    "pageTitle": "Blog & Berita, halaman {n} | Filee",
+    "filterLabel": "Kategori",
+    "all": "Semua tulisan",
+    "sheetButton": "Kategori: {category}",
+    "close": "Tutup",
+    "empty": "Belum ada tulisan",
+    "emptyText": "Tulisan baru langsung muncul di sini begitu terbit. Anda juga bisa mengikutinya lewat feed RSS.",
+    "emptyCategory": "Belum ada tulisan di kategori ini",
+    "error": "Blog tidak bisa dimuat saat ini",
+    "errorText": "Ada masalah di pihak kami. Coba lagi dalam satu menit.",
+    "newer": "Tulisan lebih baru",
+    "older": "Tulisan lebih lama",
+    "pageOf": "Halaman {n} dari {total}",
+    "readingTime": "{n} menit baca",
+    "updated": "Diperbarui {date}",
+    "attachments": "Lampiran",
+    "sources": "Sumber",
+    "translations": "Juga dalam:",
+    "fallbackNotice": "Tulisan ini belum diterjemahkan ke bahasa Indonesia, jadi ditampilkan dalam bahasa {language}.",
+    "fallbackBadge": "Bahasa {language}",
+    "previous": "Tulisan sebelumnya",
+    "next": "Tulisan berikutnya",
+    "related": "Lainnya di {category}",
+    "rss": "Feed RSS",
+    "feedTitle": "Filee Blog & Berita",
+    "note": "Catatan",
+    "tip": "Tips",
+    "warning": "Peringatan"
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

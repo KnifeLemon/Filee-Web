@@ -1,6 +1,7 @@
 # filee.sh
 
-The Filee website: a static, dependency-free site in twenty-three languages (English, Korean, Simplified Chinese, Traditional Chinese, Polish, Spanish, Hindi, Japanese, Russian, Arabic, Brazilian Portuguese, French, Nepali, Thai, Turkish, European Portuguese, German, Italian, Indonesian, Vietnamese, Bengali, Persian, Mongolian), deployed to Cloudflare Workers (static assets, plus a small Worker for the preset gallery's download counter).
+The Filee website: a static, dependency-free site in twenty-four languages (English, Korean, Simplified Chinese, Traditional Chinese, Polish, Spanish, Hindi, Japanese, Russian, Arabic, Brazilian Portuguese, French, Nepali, Thai, Turkish, European Portuguese, German, Italian, Indonesian, Vietnamese, Bengali, Persian, Mongolian, Ukrainian), deployed to Cloudflare Workers (static assets, plus a small Worker for the preset gallery's download counter and the
+Blogs & News pages).
 
 ```
 site/
@@ -8,11 +9,11 @@ site/
                             guide pairs, FAQ. Every format/support claim and every count on the site comes from here
   src/languages.mjs         THE language list: code, URL prefix, names, html lang/hreflang, Open Graph locale, browser
                             languages that pick it, short URLs, font, media language, list/size wording
-  src/texts/<lang>.mjs      catalog texts of the languages after en, ko, zh-CN (zh-TW, pl, es, hi, ja, ru, ar, pt-BR, fr, ne, th, tr, pt-PT, de, it, id, vi, bn-BD, fa, mn): English text → translation
+  src/texts/<lang>.mjs      catalog texts of the languages after en, ko, zh-CN (zh-TW, pl, es, hi, ja, ru, ar, pt-BR, fr, ne, th, tr, pt-PT, de, it, id, vi, bn-BD, fa, mn, uk): English text → translation
   i18n/<lang>.json          page text (UI and marketing copy), one file per language; {placeholders} are filled
                             from the catalog
   src/layout.mjs            shared frame: <head> (meta, canonical, hreflang, Open Graph), nav, footer, icons
-  src/page.mjs              home page (hero, demo, feature showcase, what's new, features, format categories, HWP, FAQ, specs) and the
+  src/page.mjs              home page (hero, demo, feature showcase, feature videos, features, format categories, HWP, FAQ, specs) and the
                             404 page
   src/formats-page.mjs      format catalog: /formats/, /ko/formats/, /zh-cn/formats/, /pl/formats/…
   src/convert-page.mjs      conversion guides: /convert/<from>-to-<to>/ (and /ko/…, /zh-cn/…, /pl/…, /es/…, /hi/…, /ja/…, /ru/…, /ar/…, /pt-br/…)
@@ -20,6 +21,10 @@ site/
   src/presets.mjs           the gallery's data: Filee-Presets' index.json and files, likes and comments (GitHub), downloads (D1)
   src/preset-stats.mjs      Hot and Best rankings (shared by the build and gallery.js)
   src/gallery.js            the gallery's tabs, filters and search in the browser
+  src/blog-shell.mjs        Blogs & News: the page frame per language, written by the build to worker/generated/
+                            (gitignored) for the Worker to fill
+  src/blog-paths.mjs        Blogs & News URLs (shared by the build, the Worker, serve.mjs and check.mjs)
+  src/blog.css, blog.js     Blogs & News styles; the view/read/click beacon and the category sheet on phones
   src/llms.mjs              llms.txt and llms-full.txt
   src/sponsors.mjs          sponsors: the app's sponsors.json and logos, read from GitHub at build time, shown in a
                             home page section, under the hero's download button and in the after-download dialog;
@@ -34,7 +39,11 @@ site/
                             _headers, _redirects; stops on catalog or i18n inconsistencies
   check.mjs                 checks dist/: titles, descriptions, canonical, hreflang reciprocity, JSON-LD, links, sitemap
   serve.mjs                 local preview with rebuild on change
-  worker/index.mjs          the Worker: /presets/download/<id> only (serves the file, counts it per day in D1)
+  worker/index.mjs          the Worker: /presets/download/<id> (serves the file, counts it per day in D1) and
+                            Blogs & News (worker/blog.mjs)
+  worker/blog*.mjs          Blogs & News: routes and pages (blog.mjs), the HTML allowlist (blog-sanitize.mjs),
+                            HTML → Markdown (blog-markdown.mjs), bot and referrer classes (blog-agents.mjs)
+  blog.test.mjs             tests of the blog: sanitizer, Markdown, classifier, routes, counting (node --test)
   presets.test.mjs          tests of the rankings, the index entries and the Worker (node --test)
   wrangler.jsonc            Cloudflare config (custom domain filee.sh, the Worker's routes, the D1 binding)
 ```
@@ -76,14 +85,18 @@ No `npm install` is needed to build, check or preview; Wrangler is only needed t
   5. When the app has the language too, add it to the app's language lists: `features` and `specs` in every
      `i18n/*.json`, `src/llms.mjs` and `src/pad.mjs`.
 - **Media**: the promo video, posters and images come from `marketing/` (see `marketing/README.md`); the showcase clips
-  (`public/media/demos/<clip>.mp4` and their `.webp` posters) from `python marketing/export.py demos`, the What's new
-  clips (`public/media/whats-new/<release>/`, the app's What's new slides; `WHATS_NEW` in `src/page.mjs`) from
-  `python marketing/export.py whats-new <version>`.
+  (`public/media/demos/<clip>.mp4` and their `.webp` posters) from `python marketing/export.py demos`, the feature
+  videos (`public/media/whats-new/<release>/`, each release's What's new slides from the app; `FEATURE_VIDEOS` in
+  `src/page.mjs`, texts under `featureVideos` in `i18n/<lang>.json`) from `python marketing/export.py whats-new latest`.
+  They stay from release to release, newest first, each tagged with the release it arrived in. For a new release: run
+  the export against the app at its tag (`FILEE_REPO=<checkout of the tag>`), add `{ release, clips }` at the top of
+  `FEATURE_VIDEOS` (the slide ids in slide order, without a catch-all "And a little more" slide) and add the slides'
+  title and text from the app's `whats_new.latest.<id>.*` strings to every `i18n/<lang>.json`.
 - **GSAP**: to update, replace both files in `vendor/gsap/` with the same version's `dist/gsap.min.js` and
   `dist/ScrollTrigger.min.js` from the npm package `gsap`. The build gives them hashed names under `/assets/`, so the
   Content-Security-Policy stays `script-src 'self'` (plus the analytics hashes).
 - The Microsoft Store badge is Microsoft's own in each language (`public/media/badges/ms-store`); a language without
-  one shows the English badge (`STORE_BADGE_LANG` in `src/layout.mjs`, Mongolian for now). The language menu has no
+  one shows the English badge (`STORE_BADGE_LANG` in `src/layout.mjs`, Mongolian and Ukrainian for now). The language menu has no
   flags, only each language's own name: a language isn't a country (#1865).
 
 ## Pages
@@ -92,8 +105,9 @@ No `npm install` is needed to build, check or preview; Wrangler is only needed t
 |---|---|---|
 | Home | `/`, `/ko/`, `/zh-cn/`, `/pl/`, `/es/`, `/hi/`, `/ja/`, `/ru/`, `/ar/`, `/pt-br/` | `i18n/*.json` + catalog (categories, counts, FAQ, specs) |
 | Format catalog | `/formats/` … | catalog: every category, format, route and engine |
-| Conversion guides | `/convert/heic-to-jpg/` … | catalog `PAIRS`: one page per pair (84 pairs × 23 languages) |
+| Conversion guides | `/convert/heic-to-jpg/` … | catalog `PAIRS`: one page per pair (84 pairs × 24 languages) |
 | Preset gallery | `/presets/`, `/presets/<id>/` … | Filee-Presets' index.json, read at build time (see Preset gallery) |
+| Blogs & News | `/blog/`, `/blog/<slug>/`, `/blog/<slug>.md` … | D1 `filee-blog`, read by the Worker at request time (see Blogs & News) |
 | `llms.txt`, `llms-full.txt` | `/llms.txt`, `/llms-full.txt` | catalog, in English |
 
 `/convert/` itself redirects to the format catalog. Every page has canonical + hreflang (with `x-default` = English),
@@ -196,10 +210,47 @@ preset at `/presets/<id>/`. Nothing is stored here: every build reads the reposi
 - **Local preview**: `node serve.mjs` serves `/presets/download/<id>` like the Worker (without counting). To see the
   pages with presets before the repository has any, point `PRESETS` at a folder laid out like the repository.
 
+## Blogs & News
+
+`/blog/` (and `/ko/blog/`…) shows the posts written in the private admin, KnifeLemon/Filee-Admin, which owns the D1
+schema (`migrations/`) and the media. This repository only reads them: the pages are not built ahead but rendered by
+`worker/blog.mjs` on each request (cached for a minute, so a scheduled post shows up by itself), inside the same frame as every other page.
+
+- **Pages**: the list per language (12 per page, `?page=2`, `?category=<slug>`; category chips on wide screens, a
+  bottom sheet on phones), a page per post `/<lang>/blog/<slug>/`, and per language `feed.xml` (RSS),
+  `index.md` and, under `/blog/` only, `sitemap.xml` and `llms.txt`. `robots.txt` names the blog sitemap.
+  A post shows only when it is published, visible and its `publish_at` has passed. A post not translated into a
+  language redirects (302) to its English page, else its source language; an old slug (`slug_redirects`) redirects
+  (301) to the new one. Post HTML goes through `worker/blog-sanitize.mjs` again, the same allowlist the admin uses.
+- **Markdown for AI readers**: every post is also at `/<lang>/blog/<slug>.md` (front matter with title, description,
+  language, URL, dates, category and sources, then the post as Markdown), linked from the page with
+  `<link rel="alternate" type="text/markdown">`. A request for the page with `Accept: text/markdown` gets the
+  Markdown too (`Vary: Accept`). `/blog/llms.txt` lists the posts with their `.md` URLs.
+- **Counting** (table `blog_stats`, one row per day, post, language and kind; no IP, cookie or user agent stored):
+  page views, reads (the time the page was visible, capped at 30 minutes) and clicks on attachments and links come
+  from `src/blog.js` through `POST /api/blog/beacon` (same-origin only); crawlers and AI agents are counted by the
+  Worker from the user agent (`worker/blog-agents.mjs`) and are never sent the beacon. Each Worker instance counts at
+  most 60 events per post and kind per minute.
+- **Without the database** (no `BLOG_DB`, or before the admin's migrations ran) the blog is empty: the list says so,
+  posts are 404, and the feeds, sitemap and llms.txt are empty. A database error answers 503, not an empty page.
+- **Setup once**, before the first deploy that carries the blog:
+  1. Create the D1 database `filee-blog` and apply the admin's migrations: in Filee-Admin,
+     `npx wrangler d1 create filee-blog`, then `npx wrangler d1 migrations apply filee-blog --remote`.
+     `wrangler.jsonc` binds it by name as `BLOG_DB` (no `database_id`), so a deploy before this step would create an
+     empty database instead.
+  2. The R2 bucket `filee-blog-media` with the public custom domain `media.filee.sh` (pictures, videos and
+     attachments are linked from there; the Content-Security-Policy allows that host).
+  3. Workers Builds already runs `npm run build` before `npx wrangler deploy`; the Worker needs it, because the
+     build writes the page frames to `worker/generated/`.
+- **Local preview**: `node serve.mjs` serves the blog pages without a database (an empty blog). To see posts, build
+  and run the Worker with a local D1: `npm run build`, then `npx wrangler d1 execute filee-blog --local --file
+  <schema and posts>.sql` and `npx wrangler dev --local`.
+
 ## Deploy to Cloudflare
 
-The site is a Worker with static assets. Its only code, `worker/index.mjs`, runs for the preset gallery's download
-links (`/presets/download/*`); every other request is served as a static asset without it.
+The site is a Worker with static assets. Its code, `worker/index.mjs`, runs for the preset gallery's download
+links (`/presets/download/*`) and for Blogs & News (`/blog/*` in every language and `/api/blog/*`, listed in
+`run_worker_first`); every other request is served as a static asset without it.
 
 ### Automatic deploys from GitHub (recommended)
 
@@ -248,8 +299,10 @@ npm run deploy
   - Bing Webmaster Tools (Bing also feeds ChatGPT search and Copilot)
   - Naver Search Advisor (important for Korean search)
 - Verification files, such as a Naver or Google HTML file, go into `public/`.
-- **IndexNow**: `npm run deploy` ends with `node indexnow.mjs`, which sends every sitemap URL to Bing, Naver and the
-  other IndexNow engines; the key is the `public/<key>.txt` file named in that script.
+- **IndexNow**: after Workers Builds deploys `main`, `.github/workflows/indexnow.yml` runs `node indexnow.mjs --live`,
+  which sends every URL in the live sitemap to Bing, Naver and the other IndexNow engines (skipped when the commit
+  changed nothing under `site/`); `npm run deploy` does the same by hand. The key is the `public/<key>.txt` file
+  named in that script. Blog posts are sent by Filee-Admin as they change. Google does not take IndexNow.
 - **Cloudflare bot settings**: to be cited by AI answer engines (the GEO part), leave **AI crawl control / Block AI bots** off, and don't let a managed `robots.txt` disallow them. `robots.txt` here allows everything.
 - **Analytics**: Google Analytics 4 is on; its measurement ID is `GA_ID` in `src/page.mjs` (empty turns it off).
   `build.mjs` adds the hashes of the inline scripts and Google's hosts to the Content-Security-Policy, so after

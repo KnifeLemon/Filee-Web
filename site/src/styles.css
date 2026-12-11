@@ -391,7 +391,7 @@ kbd { display: inline-block; padding: 2px 8px; border-radius: 7px; font: 700 13p
   .clip:not(.is-started) .clip-toggle .icon { width: 30px; height: 30px; }
 }
 
-/* ───────── What's new: the release's clips from the app, as cards ───────── */
+/* ───────── Feature videos: clips from the app, as cards tagged with the release they arrived in ───────── */
 .news-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .news-card {
   min-width: 0; padding: 12px 12px 26px; border-radius: var(--radius);
@@ -399,7 +399,10 @@ kbd { display: inline-block; padding: 2px 8px; border-radius: 7px; font: 700 13p
 }
 /* The clips are light-themed app windows: on dark pages the card around them is their frame. */
 .clip-wide { max-width: none; aspect-ratio: 16 / 9; border-radius: 14px; background: #f4f2ee; box-shadow: none; }
-.news-card h3 { margin: 20px 12px 8px; font-size: 20px; }
+.news-card .news-since { margin: 16px 12px 0; }
+.tag-release { color: var(--accent-strong); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+@media (prefers-color-scheme: dark) { .tag-release { color: #c9c4ff; } }
+.news-card h3 { margin: 10px 12px 8px; font-size: 20px; }
 .news-card p { margin: 0 12px; color: var(--muted); font-size: 16px; }
 
 .marquee { direction: ltr; display: grid; gap: 14px; margin-bottom: 40px; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -507,8 +510,25 @@ kbd { display: inline-block; padding: 2px 8px; border-radius: 7px; font: 700 13p
 .footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 21px; letter-spacing: -0.03em; }
 .footer-logo .logo { width: 36px; height: 36px; }
 .footer-brand p { color: var(--muted); font-size: 14px; }
-.footer-badge { margin-top: 6px; line-height: 0; border-radius: 12px; }
+.footer-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+.footer-badge { line-height: 0; border-radius: 12px; }
 .footer-badge img { height: 44px; width: auto; }
+/* A square next to the AlternativeTo badge, drawn to match it: same height, rounded corners, a 1 px brand-blue border. */
+.footer-linkedin { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px;
+  border: 1px solid #0a66c2; border-radius: 7px; background: #fff; color: #0a66c2; transition: background-color 0.2s; }
+.footer-linkedin:hover { background: #eef5fc; }
+.footer-linkedin svg { width: 24px; height: 24px; fill: currentColor; }
+/* The same square for Instagram, in its brand pink. */
+.footer-instagram { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px;
+  border: 1px solid #d6295a; border-radius: 7px; background: #fff; color: #d6295a; transition: background-color 0.2s; }
+.footer-instagram:hover { background: #fdeef3; }
+.footer-instagram svg { width: 24px; height: 24px; }
+@media (prefers-color-scheme: dark) {
+  .footer-linkedin { background: #0b2238; color: #fff; }
+  .footer-linkedin:hover { background: #10304f; }
+  .footer-instagram { background: #3a0f1e; color: #fff; }
+  .footer-instagram:hover { background: #4d1428; }
+}
 .footer-col h2 { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
 .lang-hi .footer-col h2, .lang-ne .footer-col h2, .lang-bn-BD .footer-col h2, .lang-ja .footer-col h2, .lang-ko .footer-col h2, .lang-zh-CN .footer-col h2, .lang-zh-TW .footer-col h2 { letter-spacing: 0; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
@@ -849,7 +869,7 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
   .hwp { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 18px; }
-  .footer-badge { margin: 0; margin-inline-start: auto; }
+  .footer-badges { margin: 0; margin-inline-start: auto; }
   .showcase-rail { display: none; }
   .feature, .feature:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px 0; max-width: 600px; margin: 0 auto; width: 100%; }
   .feature .feature-index, .feature:nth-child(even) .feature-index { grid-column: 1; grid-row: 1; justify-self: start; }
@@ -868,7 +888,9 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
   .nav .github { padding: 7px 11px; gap: 6px; font-size: 13px; }
   .hero, .section { padding-left: 16px; padding-right: 16px; }
   .steps, .bento, .gallery, .specs { grid-template-columns: 1fr; }
-  .news-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Phones: one row of cards to swipe through instead of a column of every clip. */
+  .news-grid { grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .news-card { scroll-snap-align: center; }
   .gallery { grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
   .gallery figure { scroll-snap-align: center; }
   .specs { padding: 6px 20px; }
@@ -880,7 +902,7 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
   .format-table th, .format-table td { border: 0; padding: 2px 0; }
   .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 20px; padding: 44px 16px 32px; }
   .footer-brand, .footer-popular { grid-column: 1 / -1; }
-  .footer-badge { margin: 0; }
+  .footer-badges { margin: 0; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   /* The footer's menu keeps its name, and its list opens upwards in one column instead of spanning the screen. */
   .footer .lang-menu summary span { display: inline; }

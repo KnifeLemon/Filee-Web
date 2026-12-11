@@ -14,6 +14,7 @@
     "presets": "Ajustes preestablecidos",
     "hwp": "HWP",
     "faq": "Preguntas",
+    "blog": "Blog y noticias",
     "download": "Descargar",
     "github": "GitHub",
     "language": "Idioma",
@@ -21,7 +22,7 @@
     "skip": "Saltar al contenido"
   },
   "hero": {
-    "badge": "Novedades de la {newIn}: galería de ajustes preestablecidos, originales a la Papelera, nuevos formatos, Windows on Arm y mongol",
+    "badge": "Novedades de la {newIn}: archivos comprimidos con contraseña, de DVD a vídeo, subtítulos traducidos, nuevos formatos y ucraniano",
     "kicker": "Conversor de archivos gratis para Windows, macOS y Linux",
     "title": ["Arrastra.", "Suelta.", "Convertido."],
     "lead": "Convierte imágenes, PDF, archivos de Word, Excel y PowerPoint, vídeos, música, libros electrónicos, archivos comprimidos y mucho más, directamente en tu PC. Mantén pulsada una tecla, arrastra los archivos y suéltalos sobre un formato. Sin subidas, sin cuenta, gratis y de código abierto.",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Novedades de Filee {release}",
-    "lead": "Lo más destacado de esta versión, en clips cortos tomados de la propia app.",
-    "items": [
-      { "title": "Galería de ajustes preestablecidos", "text": "Explora los ajustes que otras personas han compartido, mira qué hace cada uno con tus archivos e instálalo con un clic. Ábrela en Ajustes preestablecidos → Galería." },
-      { "title": "Comparte tus ajustes", "text": "«Exportar para la galería…» revisa tus ajustes como lo hace la galería, te dice qué corregir y guarda un preset.json para enviarlo." },
-      { "title": "Los originales, a la Papelera", "text": "Un ajuste puede mover el original a la Papelera de reciclaje cuando el resultado está listo. No se borra nada: puedes restaurarlo desde allí." },
-      { "title": "Nuevos formatos", "text": "Texturas de Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, grabaciones NOV de Wisenet, sketches de Arduino y más." },
-      { "title": "Windows on Arm y mongol", "text": "Filee ya funciona de forma nativa en equipos Windows on Arm y habla mongol (Монгол)." },
-      { "title": "Y un poco más", "text": "Imágenes ISO UDF 2.01, PDF combinados en un solo tamaño de papel, Combinar PDF en el menú de Imágenes, PDF/A que conserva los enlaces y Yazi en Linux." }
-    ]
+  "featureVideos": {
+    "title": "Míralo en acción",
+    "lead": "Clips cortos de la propia aplicación. La etiqueta indica en qué versión llegó cada función.",
+    "since": "Desde la {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Archivos comprimidos con contraseña", "text": "Los ZIP, 7Z, RAR y otros archivos comprimidos con contraseña ya se descomprimen. Filee pide la contraseña y la olvida al terminar la conversión." },
+        "dvd": { "title": "De DVD a vídeo", "text": "Suelta una imagen de disco de DVD (ISO) sobre un formato de vídeo. Elige el título y las pistas de audio y subtítulos que quieres conservar; los capítulos se mantienen." },
+        "captions": { "title": "Subtítulos traducidos", "text": "Marca «Traducir los subtítulos» en «Generar subtítulos (Whisper)» para tenerlos en otro idioma. Los traduce Ollama o cualquier servidor local compatible con OpenAI." },
+        "frames": { "title": "Fotogramas marcados en Cortar un clip", "text": "Cortar un clip muestra los fotogramas que marcaste, con sus notas, y los exporta como un solo PDF o en PNG. Su música puede repetirse hasta el final del clip." },
+        "updates": { "title": "Actualizaciones que esperan", "text": "La tarjeta de actualización tiene «Más tarde» y «Omitir esta versión» y no aparece sobre juegos ni vídeos a pantalla completa. Las copias portátiles y Filee en macOS se actualizan solas." },
+        "formats": { "title": "Nuevos formatos y un poco más", "text": "Subtítulos de Blu-ray (SUP), MSI y MSIX, jamovi, modelos 3DS y MDL, BLP, bordados JEF, BIN/CUE, paletas y .zst. Además, PDF en grises y tasa de bits del vídeo." }
+      },
+      "2.5": {
+        "gallery": { "title": "Galería de ajustes preestablecidos", "text": "Explora los ajustes que otras personas han compartido, mira qué hace cada uno con tus archivos e instálalo con un clic. Ábrela en Ajustes preestablecidos → Galería." },
+        "share": { "title": "Comparte tus ajustes", "text": "«Exportar para la galería…» revisa tus ajustes como lo hace la galería, te dice qué corregir y guarda un preset.json para enviarlo." },
+        "trash": { "title": "Los originales, a la Papelera", "text": "Un ajuste puede mover el original a la Papelera de reciclaje cuando el resultado está listo. No se borra nada: puedes restaurarlo desde allí." },
+        "formats": { "title": "Nuevos formatos", "text": "Texturas de Valve (VTF), placas de circuito Gerber, Obsidian Canvas, G-code, grabaciones NOV de Wisenet, sketches de Arduino y más." },
+        "mongolian": { "title": "Windows on Arm y mongol", "text": "Filee ya funciona de forma nativa en equipos Windows on Arm y habla mongol (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Anota tus imágenes", "text": "Dibuja flechas, recuadros, resaltados, texto y números directamente sobre la imagen. Añade Anotar a un menú en Ajustes → Menú circular." },
+        "crop_video": { "title": "Recorta vídeos", "text": "Quita las bandas negras detectadas automáticamente o recorta a 16:9, 9:16, 4:3, 1:1 o 21:9. El vídeo HDR sigue en HDR." },
+        "sheets": { "title": "Páginas por hoja", "text": "Pon 2, 4, 6, 8 o 9 páginas de un PDF en cada hoja. Las páginas siguen siendo vectoriales y el texto se ve nítido." },
+        "fields": { "title": "Solo los formatos que usas", "text": "En Ajustes → Áreas, desactiva las que no usas, como CAD, 3D o fuentes. Sus formatos desaparecen del menú circular y de las listas." },
+        "translate": { "title": "Subtítulos y traducciones en tu equipo", "text": "Crea subtítulos SRT a partir de un vídeo y traduce documentos, libros electrónicos y subtítulos con una IA local. Nada sale de tu equipo." }
+      }
+    }
   },
   "features": {
     "title": "Lo que hace Filee",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "Justo donde trabajas", "text": "El gesto de arrastre, «Convertir con Filee» en el menú contextual (en Windows 11 también en el menú principal), Enviar a, un atajo de teclado o la zona de suelta de la ventana principal." },
       { "icon": "sliders", "title": "Ajustes preestablecidos por tipo de archivo", "text": "Calidad, cambio de tamaño, girar y voltear, DPI, escala de grises, metadatos, quitar el fondo, trazar a SVG, compresión TIFF, tamaños de ICO, combinar y dividir PDF, rangos de páginas, compresión e imagen larga, 720p, vídeo HEVC y AV1, codificación por hardware, cada fotograma como imagen, tasa de bits de MP3, carpeta de salida, nombres de archivo y fechas originales de los archivos." },
       { "icon": "download", "title": "Motores a demanda", "text": "Los motores grandes son opcionales. Márcalos en el instalador o descárgalos después en la aplicación: {engineNames}. Filee muestra sus versiones, la velocidad de descarga y el tiempo restante. ¿Ya tienes FFmpeg, calibre o Pandoc? Filee los encuentra y se salta la descarga." },
-      { "icon": "code", "title": "Gratis y de código abierto", "text": "Licencia MIT, sin anuncios ni cuenta. En English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی y Монгол. Filee te avisa de las versiones nuevas; cada versión enumera sus cambios y colaboradores." }
+      { "icon": "code", "title": "Gratis y de código abierto", "text": "Licencia MIT, sin anuncios ni cuenta. En English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол y Українська. Filee te avisa de las versiones nuevas; cada versión enumera sus cambios y colaboradores." }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["Integrados", "{builtinTotal|one:# formato|other:# formatos}, sin nada más que instalar"],
       ["Motores opcionales", "{engineNames}"],
       ["Línea de comandos", "filee convert y filee watch, añadidos al PATH por el instalador"],
-      ["Idiomas", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол"],
-      ["Actualizaciones", "Se instalan desde la propia aplicación con un clic; cada una indica si es obligatoria, recomendada u opcional"]
+      ["Idiomas", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
+      ["Actualizaciones", "Se instalan desde la propia aplicación con un clic, también en las copias portátiles y en macOS; cada una indica si es obligatoria, recomendada u opcional, y «Más tarde» u «Omitir esta versión» la aplazan"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "Todos los formatos",
     "cli": "Línea de comandos",
     "presets": "Galería de ajustes preestablecidos",
+    "blog": "Blog y noticias",
     "popular": "Conversiones populares"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "Páginas de los PDF, p. ej. `13-55` o `1-3,8,12-15` (por defecto, las del ajuste preestablecido)"
+          ],
+          [
+            "--password <password>",
+            "Contraseña de los archivos comprimidos cifrados (ZIP, 7Z, RAR) que se descomprimen; `-` la lee de la entrada, así no queda en la línea de comandos"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "Solicitudes de retirada",
     "removalText": "Para retirar un ajuste preestablecido que compartiste, o para denunciar uno que incumple estas normas o muestra información personal, abre una incidencia en el repositorio Filee-Presets. En cuanto se retira allí, desaparece de este sitio y de la aplicación en menos de una hora.",
     "removalLink": "Abrir una incidencia"
+  },
+  "blog": {
+    "title": "Blog y noticias: novedades y guías de Filee | Filee",
+    "description": "Novedades, notas de versión y guías del equipo que crea Filee, el conversor de archivos gratuito y sin conexión para Windows, Linux y macOS.",
+    "h1": "Blog y noticias",
+    "lead": "Novedades y guías prácticas de las personas que crean Filee.",
+    "categoryTitle": "{category}: blog y noticias | Filee",
+    "categoryDescription": "Artículos de {category} del equipo que crea Filee, el conversor de archivos gratuito y sin conexión.",
+    "pageTitle": "Blog y noticias, página {n} | Filee",
+    "filterLabel": "Categorías",
+    "all": "Todos los artículos",
+    "sheetButton": "Categoría: {category}",
+    "close": "Cerrar",
+    "empty": "Todavía no hay artículos",
+    "emptyText": "Los artículos nuevos aparecerán aquí en cuanto se publiquen. El canal RSS te los lleva.",
+    "emptyCategory": "Todavía no hay artículos en esta categoría",
+    "error": "El blog no se puede cargar ahora",
+    "errorText": "Algo ha fallado por nuestra parte. Vuelve a intentarlo en un minuto.",
+    "newer": "Artículos más recientes",
+    "older": "Artículos anteriores",
+    "pageOf": "Página {n} de {total}",
+    "readingTime": "{n} min de lectura",
+    "updated": "Actualizado el {date}",
+    "attachments": "Archivos adjuntos",
+    "sources": "Fuentes",
+    "translations": "También en:",
+    "fallbackNotice": "Este artículo todavía no está traducido al español, así que se muestra en {language}.",
+    "fallbackBadge": "En {language}",
+    "previous": "Artículo anterior",
+    "next": "Artículo siguiente",
+    "related": "Más en {category}",
+    "rss": "Canal RSS",
+    "feedTitle": "Filee: blog y noticias",
+    "note": "Nota",
+    "tip": "Consejo",
+    "warning": "Advertencia"
   },
   "notFound": {
     "title": "Página no encontrada",

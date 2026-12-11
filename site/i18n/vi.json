@@ -14,6 +14,7 @@
     "presets": "Cấu hình sẵn",
     "hwp": "HWP",
     "faq": "Hỏi đáp",
+    "blog": "Blog & Tin tức",
     "download": "Tải xuống",
     "github": "GitHub",
     "language": "Ngôn ngữ",
@@ -21,7 +22,7 @@
     "skip": "Chuyển đến nội dung"
   },
   "hero": {
-    "badge": "Mới trong {newIn}: thư viện cấu hình sẵn, bản gốc vào Thùng rác, định dạng mới, Windows on Arm và tiếng Mông Cổ",
+    "badge": "Mới trong {newIn}: tệp nén có mật khẩu, DVD thành video, phụ đề đã dịch, định dạng mới và tiếng Ukraina",
     "kicker": "Trình chuyển đổi tệp miễn phí cho Windows, macOS và Linux",
     "title": ["Kéo.", "Thả.", "Xong."],
     "lead": "Chuyển đổi ảnh, PDF, tệp Word, Excel và PowerPoint, video, nhạc, sách điện tử, tệp nén và nhiều loại khác ngay trên máy tính của bạn. Giữ một phím, kéo tệp rồi thả vào một định dạng. Không tải lên, không cần tài khoản, miễn phí và mã nguồn mở.",
@@ -92,17 +93,34 @@
       }
     ]
   },
-  "whatsNew": {
-    "title": "Có gì mới trong Filee {release}",
-    "lead": "Những điểm nổi bật của bản phát hành này, qua các đoạn clip ngắn quay từ chính ứng dụng.",
-    "items": [
-      { "title": "Thư viện cấu hình sẵn", "text": "Xem các cấu hình sẵn người khác đã chia sẻ, biết mỗi cấu hình làm gì với tệp của bạn rồi cài đặt chỉ với một lần nhấp. Mở từ Cấu hình sẵn → Thư viện cấu hình sẵn." },
-      { "title": "Chia sẻ cấu hình của bạn", "text": "“Xuất cho thư viện…” kiểm tra cấu hình của bạn giống như thư viện kiểm tra, liệt kê những gì cần sửa và lưu tệp preset.json để gửi." },
-      { "title": "Bản gốc vào Thùng rác", "text": "Một cấu hình sẵn có thể chuyển bản gốc vào Thùng rác khi đã có kết quả. Không có gì bị xóa hẳn: bạn có thể khôi phục từ đó." },
-      { "title": "Định dạng mới", "text": "Texture Valve (VTF), mạch in Gerber, Obsidian Canvas, G-code, bản ghi Wisenet NOV, sketch Arduino và nhiều hơn nữa." },
-      { "title": "Windows on Arm và tiếng Mông Cổ", "text": "Filee giờ chạy gốc trên PC Windows on Arm và có thêm tiếng Mông Cổ (Монгол)." },
-      { "title": "Và thêm một chút nữa", "text": "Ảnh ISO UDF 2.01, ghép PDF về một khổ giấy, Ghép PDF trên vòng tròn Ảnh, PDF/A giữ liên kết và Yazi trên Linux." }
-    ]
+  "featureVideos": {
+    "title": "Xem tận mắt",
+    "lead": "Những đoạn clip ngắn lấy từ chính ứng dụng. Nhãn cho biết mỗi tính năng có từ phiên bản nào.",
+    "since": "Từ {release}",
+    "items": {
+      "2.6": {
+        "password": { "title": "Tệp nén có mật khẩu", "text": "Giờ có thể giải nén ZIP, 7Z, RAR và các tệp nén khác có mật khẩu. Filee hỏi mật khẩu và quên nó khi chuyển đổi xong." },
+        "dvd": { "title": "DVD thành video", "text": "Thả ảnh đĩa DVD (ISO) vào một định dạng video. Chọn tiêu đề và các rãnh âm thanh, phụ đề muốn giữ; các chương cũng được giữ lại." },
+        "captions": { "title": "Phụ đề đã dịch", "text": "Đánh dấu “Dịch phụ đề” dưới “Tạo phụ đề (Whisper)” để có phụ đề bằng ngôn ngữ khác. Ollama hoặc bất kỳ máy chủ cục bộ nào tương thích OpenAI sẽ dịch." },
+        "frames": { "title": "Khung hình đã đánh dấu trong Cắt một đoạn", "text": "Cắt một đoạn liệt kê các khung hình bạn đã đánh dấu kèm ghi chú, và xuất chúng thành một tệp PDF hoặc các tệp PNG. Nhạc có thể lặp lại đến hết đoạn." },
+        "updates": { "title": "Cập nhật chờ bạn", "text": "Thẻ cập nhật có “Để sau” và “Bỏ qua phiên bản này”, và không hiện lên trên trò chơi hay video toàn màn hình. Bản di động và Filee trên macOS tự cập nhật." },
+        "formats": { "title": "Định dạng mới, và thêm một chút nữa", "text": "Phụ đề Blu-ray (SUP), MSI và MSIX, jamovi, mô hình 3DS và MDL, BLP, mẫu thêu JEF, BIN/CUE, bảng màu và .zst. Ngoài ra còn PDF thang độ xám và bitrate video." }
+      },
+      "2.5": {
+        "gallery": { "title": "Thư viện cấu hình sẵn", "text": "Xem các cấu hình sẵn người khác đã chia sẻ, biết mỗi cấu hình làm gì với tệp của bạn rồi cài đặt chỉ với một lần nhấp. Mở từ Cấu hình sẵn → Thư viện cấu hình sẵn." },
+        "share": { "title": "Chia sẻ cấu hình của bạn", "text": "“Xuất cho thư viện…” kiểm tra cấu hình của bạn giống như thư viện kiểm tra, liệt kê những gì cần sửa và lưu tệp preset.json để gửi." },
+        "trash": { "title": "Bản gốc vào Thùng rác", "text": "Một cấu hình sẵn có thể chuyển bản gốc vào Thùng rác khi đã có kết quả. Không có gì bị xóa hẳn: bạn có thể khôi phục từ đó." },
+        "formats": { "title": "Định dạng mới", "text": "Texture Valve (VTF), mạch in Gerber, Obsidian Canvas, G-code, bản ghi Wisenet NOV, sketch Arduino và nhiều hơn nữa." },
+        "mongolian": { "title": "Windows on Arm và tiếng Mông Cổ", "text": "Filee giờ chạy gốc trên PC Windows on Arm và có thêm tiếng Mông Cổ (Монгол)." }
+      },
+      "2.3": {
+        "annotate": { "title": "Chú thích trên ảnh", "text": "Vẽ mũi tên, khung, tô sáng, chữ và số thứ tự ngay trên ảnh. Thêm Chú thích vào một vòng tròn trong Cài đặt → Thanh công cụ vòng tròn." },
+        "crop_video": { "title": "Cắt khung video", "text": "Gỡ viền đen được tự động tìm thấy, hoặc cắt theo tỉ lệ 16:9, 9:16, 4:3, 1:1 hay 21:9. Video HDR vẫn giữ HDR." },
+        "sheets": { "title": "Số trang mỗi tờ", "text": "Đặt 2, 4, 6, 8 hoặc 9 trang PDF lên mỗi tờ. Các trang vẫn là vector nên chữ vẫn sắc nét." },
+        "fields": { "title": "Chỉ những định dạng bạn dùng", "text": "Tắt các lĩnh vực bạn không làm, như CAD, 3D hay phông chữ, trong Cài đặt → Lĩnh vực. Định dạng của chúng sẽ biến mất khỏi vòng tròn và các danh sách." },
+        "translate": { "title": "Phụ đề và bản dịch ngay trên máy tính", "text": "Tạo phụ đề SRT từ video, và dịch tài liệu, sách điện tử và phụ đề bằng AI cục bộ. Không có gì rời khỏi máy tính của bạn." }
+      }
+    }
   },
   "features": {
     "title": "Filee làm được gì",
@@ -115,7 +133,7 @@
       { "icon": "windows", "title": "Ngay nơi bạn làm việc", "text": "Thao tác kéo, Chuyển đổi bằng Filee trong menu chuột phải (trên Windows 11 có cả ở menu chính), Gửi tới, phím tắt bàn phím hoặc vùng thả trong cửa sổ chính." },
       { "icon": "sliders", "title": "Cấu hình sẵn cho từng loại tệp", "text": "Chất lượng, đổi kích thước, xoay và lật, DPI, thang độ xám, siêu dữ liệu, xóa nền, Dò nét sang SVG, nén TIFF, kích thước ICO, ghép, tách, khoảng trang, nén PDF và ảnh dài, video 720p, HEVC và AV1, mã hóa phần cứng, lưu mọi khung hình thành ảnh, bitrate MP3, thư mục lưu, tên tệp và ngày của tệp gốc." },
       { "icon": "download", "title": "Bộ xử lý khi cần", "text": "Các bộ xử lý lớn là tùy chọn. Đánh dấu chọn trong trình cài đặt hoặc tải xuống sau trong ứng dụng: {engineNames}. Filee hiện phiên bản, tốc độ tải xuống và thời gian còn lại. Đã có FFmpeg, calibre hoặc Pandoc? Filee sẽ tìm thấy và bỏ qua bước tải xuống." },
-      { "icon": "code", "title": "Miễn phí và mã nguồn mở", "text": "Giấy phép MIT, không quảng cáo, không cần tài khoản. Có bằng English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی và Монгол. Filee báo cho bạn khi có phiên bản mới; mỗi bản phát hành đều liệt kê các thay đổi và những người đóng góp." }
+      { "icon": "code", "title": "Miễn phí và mã nguồn mở", "text": "Giấy phép MIT, không quảng cáo, không cần tài khoản. Có bằng English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол và Українська. Filee báo cho bạn khi có phiên bản mới; mỗi bản phát hành đều liệt kê các thay đổi và những người đóng góp." }
     ]
   },
   "formats": {
@@ -158,8 +176,8 @@
       ["Tích hợp sẵn", "{builtinTotal} định dạng, không cần cài thêm gì"],
       ["Bộ xử lý tùy chọn", "{engineNames}"],
       ["Dòng lệnh", "filee convert và filee watch, được trình cài đặt thêm vào PATH"],
-      ["Ngôn ngữ", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол"],
-      ["Cập nhật", "Cài ngay trong ứng dụng chỉ với một cú nhấp; mỗi bản cập nhật cho biết là bắt buộc, khuyến nghị hay tùy chọn"]
+      ["Ngôn ngữ", "English, Español, 日本語, 한국어, 简体中文, 繁體中文, Polski, हिन्दी, Русский, العربية, Português (Brasil), Français, नेपाली, ไทย, Türkçe, Português (Portugal), Deutsch, Italiano, Bahasa Indonesia, Tiếng Việt, বাংলা (বাংলাদেশ), فارسی, Монгол, Українська"],
+      ["Cập nhật", "Cài ngay trong ứng dụng chỉ với một cú nhấp, kể cả bản di động và macOS; mỗi bản cập nhật cho biết là bắt buộc, khuyến nghị hay tùy chọn, và có thể hoãn bằng “Để sau” hoặc “Bỏ qua phiên bản này”"]
     ]
   },
   "download": {
@@ -226,6 +244,7 @@
     "formats": "Tất cả định dạng",
     "cli": "Dòng lệnh",
     "presets": "Thư viện cấu hình sẵn",
+    "blog": "Blog & Tin tức",
     "popular": "Chuyển đổi phổ biến"
   },
   "common": {
@@ -393,6 +412,10 @@
           [
             "--pages <range>",
             "Các trang của PDF, ví dụ `13-55` hoặc `1-3,8,12-15` (mặc định theo cấu hình sẵn)"
+          ],
+          [
+            "--password <password>",
+            "Mật khẩu của tệp nén được mã hóa (ZIP, 7Z, RAR) cần giải nén; `-` đọc mật khẩu từ đầu vào để nó không nằm trên dòng lệnh"
           ],
           [
             "--overwrite",
@@ -675,6 +698,42 @@
     "removalTitle": "Yêu cầu gỡ bỏ",
     "removalText": "Để gỡ một cấu hình sẵn bạn đã chia sẻ, hoặc báo cáo một cấu hình sẵn vi phạm các quy định này hay để lộ thông tin cá nhân, hãy mở một issue trong kho Filee-Presets. Sau khi được gỡ ở đó, nó sẽ biến mất khỏi trang này và ứng dụng trong vòng một giờ.",
     "removalLink": "Mở issue"
+  },
+  "blog": {
+    "title": "Blog & Tin tức: cập nhật và hướng dẫn Filee | Filee",
+    "description": "Tin phát hành, ghi chú phiên bản mới và hướng dẫn sử dụng từ đội ngũ phát triển Filee, trình chuyển đổi tệp miễn phí, ngoại tuyến cho Windows, Linux và macOS.",
+    "h1": "Blog & Tin tức",
+    "lead": "Tin phát hành và hướng dẫn từ những người làm ra Filee.",
+    "categoryTitle": "{category}: Blog & Tin tức | Filee",
+    "categoryDescription": "Bài viết về {category} từ đội ngũ phát triển Filee, trình chuyển đổi tệp miễn phí và ngoại tuyến.",
+    "pageTitle": "Blog & Tin tức, trang {n} | Filee",
+    "filterLabel": "Chuyên mục",
+    "all": "Tất cả bài viết",
+    "sheetButton": "Chuyên mục: {category}",
+    "close": "Đóng",
+    "empty": "Chưa có bài viết nào",
+    "emptyText": "Bài viết mới sẽ hiện ở đây ngay khi được đăng. Bạn cũng có thể theo dõi qua nguồn RSS.",
+    "emptyCategory": "Chưa có bài viết nào trong chuyên mục này",
+    "error": "Hiện không tải được blog",
+    "errorText": "Đã có lỗi từ phía chúng tôi. Vui lòng thử lại sau một phút.",
+    "newer": "Bài mới hơn",
+    "older": "Bài cũ hơn",
+    "pageOf": "Trang {n} / {total}",
+    "readingTime": "{n} phút đọc",
+    "updated": "Cập nhật {date}",
+    "attachments": "Tệp đính kèm",
+    "sources": "Nguồn",
+    "translations": "Cũng có bằng:",
+    "fallbackNotice": "Bài viết này chưa được dịch sang tiếng Việt nên đang hiển thị bằng {language}.",
+    "fallbackBadge": "Bằng {language}",
+    "previous": "Bài trước",
+    "next": "Bài tiếp theo",
+    "related": "Thêm trong {category}",
+    "rss": "Nguồn RSS",
+    "feedTitle": "Filee Blog & Tin tức",
+    "note": "Lưu ý",
+    "tip": "Mẹo",
+    "warning": "Cảnh báo"
   },
   "notFound": {
     "title": "Không tìm thấy trang",

@@ -1,7 +1,8 @@
 // Builds the static site into dist/: per language the home page, the format catalog, the command line guide, the preset
 // gallery with a page per shared preset, and one conversion guide per catalog pair; hashed CSS/JS, sitemap (hreflang for every page, the promo video on home pages), robots.txt,
 // llms.txt, llms-full.txt, pad.xml (for download sites), 404 page, web manifest, Cloudflare _headers/_redirects, and the
-// gallery's /presets/index.json with its files mirrored under /presets/files/.
+// gallery's /presets/index.json with its files mirrored under /presets/files/. Also the blog's frame per language for the
+// Worker, which renders the blog from D1: worker/generated/blog-shells.mjs (see src/blog-shell.mjs).
 // Usage: node build.mjs          (no dependencies; Node 20+)
 
 import { createHash } from 'node:crypto';
@@ -10,6 +11,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAIRS, pairSlug, useVersion, validateCatalog } from './src/catalog.mjs';
 import { renderCliPage } from './src/cli-page.mjs';
+import { blogShellModule } from './src/blog-shell.mjs';
+import { SITEMAP_PATH } from './src/blog-paths.mjs';
 import { renderConvertPage } from './src/convert-page.mjs';
 import { renderFormatsPage } from './src/formats-page.mjs';
 import { renderGalleryPage, renderPresetPage } from './src/presets-page.mjs';
@@ -114,10 +117,12 @@ ${urls.join('\n')}
 `;
 }
 
+// The blog's posts are in their own sitemap, which the Worker writes from D1.
 const robots = `User-agent: *
 Allow: /
 
 Sitemap: ${SITE}/sitemap.xml
+Sitemap: ${SITE}${SITEMAP_PATH}
 `;
 
 const manifest = JSON.stringify({
@@ -134,8 +139,12 @@ const manifest = JSON.stringify({
   ],
 }, null, 2);
 
-/** Security and caching headers (Cloudflare Workers static assets read _headers from the assets directory). */
-function headers() {
+/**
+ * Security headers of every page. Static assets get them from _headers; the Worker's pages (the blog) can't, so the
+ * build hands it the same ones (worker/generated/blog-shells.mjs). Pictures and videos of blog posts come from the
+ * blog's media bucket, media.filee.sh.
+ */
+function securityHeaders() {
   const hashes = INLINE_SCRIPTS.map(s => `'sha256-${createHash('sha256').update(s).digest('base64')}'`).join(' ');
   // Google Analytics 4 hosts, per Google's CSP guide for gtag.js (it also reports to www.google.com/g/collect).
   const ga = 'https://*.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net https://*.google.com';
@@ -144,19 +153,26 @@ function headers() {
     `script-src 'self' ${hashes} https://www.googletagmanager.com https://static.cloudflareinsights.com`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
     "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net",
-    `img-src 'self' data: ${ga}`,
-    "media-src 'self'",
+    `img-src 'self' data: https://media.filee.sh ${ga}`,
+    "media-src 'self' https://media.filee.sh",
     `connect-src 'self' https://api.github.com https://cloudflareinsights.com ${ga} https://*.analytics.google.com`,
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'none'",
   ].join('; ');
+  return {
+    'Content-Security-Policy': csp,
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'X-Frame-Options': 'DENY',
+  };
+}
+
+/** Security and caching headers (Cloudflare Workers static assets read _headers from the assets directory). */
+function headers() {
   return `/*
-  Content-Security-Policy: ${csp}
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  X-Frame-Options: DENY
+${Object.entries(securityHeaders()).map(([name, value]) => `  ${name}: ${value}`).join('\n')}
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -211,6 +227,9 @@ export async function build() {
   const presetStats = await readFile(join(ROOT, 'src', 'preset-stats.mjs'), 'utf8');
   const presetStatsName = `preset-stats.${hash(presetStats)}.js`;
   const galleryJs = (await readFile(join(ROOT, 'src', 'gallery.js'), 'utf8')).replace("'./preset-stats.mjs'", `'./${presetStatsName}'`);
+  // The blog's own stylesheet and script, on blog pages only (the Worker's shells link them).
+  const blogCss = minifyCss(await readFile(join(ROOT, 'src', 'blog.css'), 'utf8'));
+  const blogJs = await readFile(join(ROOT, 'src', 'blog.js'), 'utf8');
   const gallery = await loadGallery();
   // Pages get the hashed asset names, and the supporters for the home page's sponsor section.
   const supporters = await loadSupporters();
@@ -218,7 +237,8 @@ export async function build() {
     const text = await readFile(join(ROOT, path), 'utf8');
     return { file: `${name}.${hash(text)}.js`, text };
   }));
-  const assets = { css: `styles.${hash(css)}.css`, js: `main.${hash(js)}.js`, gallery: `gallery.${hash(galleryJs)}.js`, gsap: vendor.map(v => v.file), supporters };
+  const assets = { css: `styles.${hash(css)}.css`, js: `main.${hash(js)}.js`, gallery: `gallery.${hash(galleryJs)}.js`, gsap: vendor.map(v => v.file), supporters,
+    blogCss: `blog.${hash(blogCss)}.css`, blogJs: `blog.${hash(blogJs)}.js` };
   const today = new Date().toISOString().slice(0, 10);
   const pages = pageList(gallery);
 
@@ -231,6 +251,8 @@ export async function build() {
   await writeFile(join(DIST, 'assets', downloadTargetName), downloadTarget);
   await writeFile(join(DIST, 'assets', presetStatsName), presetStats);
   await writeFile(join(DIST, 'assets', assets.gallery), galleryJs);
+  await writeFile(join(DIST, 'assets', assets.blogCss), blogCss);
+  await writeFile(join(DIST, 'assets', assets.blogJs), blogJs);
   await Promise.all(vendor.map(v => writeFile(join(DIST, 'assets', v.file), v.text)));
   if (logoFiles(supporters).length) await mkdir(join(DIST, 'media', 'sponsors'), { recursive: true });
   await Promise.all(logoFiles(supporters).map(l => writeFile(join(DIST, 'media', 'sponsors', l.file), l.bytes)));
@@ -260,6 +282,8 @@ export async function build() {
   await writeFile(join(DIST, 'pad.xml'), padXml(release));
   await writeFile(join(DIST, '_headers'), headers());
   await writeFile(join(DIST, '_redirects'), redirects(languages));
+  await mkdir(join(ROOT, 'worker', 'generated'), { recursive: true });
+  await writeFile(join(ROOT, 'worker', 'generated', 'blog-shells.mjs'), blogShellModule(languages, assets, securityHeaders()));
   console.log(`Built ${count} pages (${pages.length} × ${languages.length} languages, ${gallery.presets.length} shared presets) into dist/ in ${Date.now() - started} ms`);
 }
 
