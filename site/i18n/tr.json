@@ -310,7 +310,15 @@
     "sameTarget": "Diğer biçimleri {to} biçimine dönüştürün",
     "sameCategory": "Diğer {category} rehberleri",
     "ctaTitle": "{from} dosyalarını ücretsiz olarak {to} biçimine dönüştürün",
-    "ctaText": "Filee, Windows 10 ve 11 için ücretsiz ve açık kaynaklı bir dosya dönüştürücüdür. Çevrimdışı çalışır ve tek bir sürükle-bırakla {formatCount} biçimi dönüştürür."
+    "ctaText": "Filee, Windows 10 ve 11 için ücretsiz ve açık kaynaklı bir dosya dönüştürücüdür. Çevrimdışı çalışır ve tek bir sürükle-bırakla {formatCount} biçimi dönüştürür.",
+    "faqTitle": "{from} → {to}: sık sorulan sorular",
+    "faq": [
+      { "q": "Dosyalarımı yüklemeden {from} → {to} dönüştürebilir miyim?", "a": "Evet. Filee dönüştürmeyi kendi bilgisayarınızda yapar ve dosyalar hiçbir yere yüklenmez. Çevrimiçi dönüştürücüler ise her dosyayı önce kendi sunucularına gönderir." },
+      { "q": "Filee ile {from} → {to} dönüştürmek ücretsiz mi?", "a": "Evet. Filee, MIT lisanslı ücretsiz ve açık kaynaklı bir programdır: reklam, filigran ve hesap yoktur; kendine ait dosya sayısı veya boyutu sınırı da yoktur." },
+      { "q": "Başka bir şey yüklemem gerekiyor mu?", "builtIn": "Hayır. Filee {from} → {to} dönüştürmeyi uygulamaya gömülü bir motorla yapar; kurulumdan hemen sonra çalışır.", "optional": "Yalnızca ücretsiz bir motor olan {engine}. İlk {from} → {to} dönüştürmede Filee onu kendi klasörüne indirmeyi önerir; sonrasında dönüştürme çevrimdışı çalışır." },
+      { "q": "Birçok {from} dosyasını tek seferde {to} biçimine dönüştürebilir miyim?", "a": "Evet. İstediğiniz kadar {from} dosyası seçip {to} üzerine bir kez bırakın. Filee bunları paralel dönüştürür ve başarısız olan bir dosya diğerlerini asla durdurmaz." },
+      { "q": "{to} dosyaları nereye kaydedilir?", "a": "Özgün {from} dosyalarının hemen yanına, böylece onları hemen bulursunuz. Dilerseniz seçtiğiniz bir klasöre ve seçtiğiniz bir dosya adı düzeniyle de kaydedebilirsiniz." }
+    ]
   },
   "auto": {
     "eyebrow": "Otomasyon için",

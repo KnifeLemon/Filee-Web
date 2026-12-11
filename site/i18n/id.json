@@ -310,7 +310,15 @@
     "sameTarget": "Konversi format lain ke {to}",
     "sameCategory": "Panduan {category} lainnya",
     "ctaTitle": "Konversi {from} ke {to} secara gratis",
-    "ctaText": "Filee adalah konverter file gratis dan open source untuk Windows 10 dan 11. Bekerja offline dan mengonversi {formatCount} format dengan sekali drag & drop."
+    "ctaText": "Filee adalah konverter file gratis dan open source untuk Windows 10 dan 11. Bekerja offline dan mengonversi {formatCount} format dengan sekali drag & drop.",
+    "faqTitle": "{from} ke {to}: tanya jawab",
+    "faq": [
+      { "q": "Bisakah saya mengonversi {from} ke {to} tanpa mengunggah file?", "a": "Bisa. Filee mengonversi {from} ke {to} di PC Anda sendiri, dan file tidak pernah diunggah. Konverter online mengirim setiap file ke server mereka terlebih dulu." },
+      { "q": "Apakah mengonversi {from} ke {to} dengan Filee gratis?", "a": "Ya. Filee gratis dan open source dengan lisensi MIT: tanpa iklan, tanpa watermark, tanpa akun, dan tanpa batas jumlah atau ukuran file dari Filee sendiri." },
+      { "q": "Apakah saya perlu memasang aplikasi lain?", "builtIn": "Tidak. Filee mengonversi {from} ke {to} dengan mesin bawaan aplikasi, jadi langsung bisa dipakai setelah dipasang.", "optional": "Hanya {engine}, mesin gratis. Saat pertama kali mengonversi {from} ke {to}, Filee menawarkan untuk mengunduhnya ke foldernya sendiri; setelah itu konversi berjalan offline." },
+      { "q": "Bisakah saya mengonversi banyak file {from} ke {to} sekaligus?", "a": "Bisa. Pilih file {from} sebanyak yang Anda mau, lalu lepas sekali di {to}. Filee mengonversinya secara paralel, dan file yang gagal tidak pernah menghentikan yang lain." },
+      { "q": "Di mana file {to} disimpan?", "a": "Di samping file {from} aslinya, jadi langsung ketemu. Anda juga bisa menyimpannya di folder dan dengan pola nama file pilihan Anda." }
+    ]
   },
   "auto": {
     "eyebrow": "Untuk otomatisasi",

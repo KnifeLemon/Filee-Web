@@ -310,7 +310,15 @@
     "sameTarget": "Chuyển định dạng khác sang {to}",
     "sameCategory": "Thêm hướng dẫn về {category}",
     "ctaTitle": "Chuyển đổi {from} sang {to} miễn phí",
-    "ctaText": "Filee là trình chuyển đổi tệp miễn phí, mã nguồn mở cho Windows 10 và 11. Ứng dụng hoạt động ngoại tuyến và chuyển đổi {formatCount} định dạng chỉ bằng một lần kéo thả."
+    "ctaText": "Filee là trình chuyển đổi tệp miễn phí, mã nguồn mở cho Windows 10 và 11. Ứng dụng hoạt động ngoại tuyến và chuyển đổi {formatCount} định dạng chỉ bằng một lần kéo thả.",
+    "faqTitle": "Chuyển {from} sang {to}: hỏi đáp",
+    "faq": [
+      { "q": "Có thể chuyển {from} sang {to} mà không tải tệp lên không?", "a": "Có. Filee chuyển {from} sang {to} ngay trên máy tính của bạn, tệp không bao giờ bị tải lên. Các trang chuyển đổi trực tuyến thì gửi mọi tệp lên máy chủ của họ trước." },
+      { "q": "Chuyển {from} sang {to} bằng Filee có miễn phí không?", "a": "Có. Filee miễn phí và mã nguồn mở theo giấy phép MIT: không quảng cáo, không hình mờ, không cần tài khoản và không tự giới hạn số lượng hay dung lượng tệp." },
+      { "q": "Có cần cài thêm gì không?", "builtIn": "Không. Filee chuyển {from} sang {to} bằng bộ máy có sẵn trong ứng dụng, nên dùng được ngay sau khi cài.", "optional": "Chỉ cần {engine}, một bộ máy miễn phí. Lần đầu chuyển {from} sang {to}, Filee sẽ đề nghị tải nó vào thư mục riêng; sau đó việc chuyển đổi chạy ngoại tuyến." },
+      { "q": "Có thể chuyển nhiều tệp {from} sang {to} cùng lúc không?", "a": "Có. Chọn bao nhiêu tệp {from} tùy ý rồi thả một lần vào {to}. Filee chuyển song song, và một tệp bị lỗi không bao giờ làm dừng các tệp khác." },
+      { "q": "Tệp {to} được lưu ở đâu?", "a": "Ngay cạnh tệp {from} gốc, nên bạn tìm thấy ngay. Bạn cũng có thể lưu vào thư mục và theo mẫu tên tệp do mình chọn." }
+    ]
   },
   "auto": {
     "eyebrow": "Cho tự động hóa",

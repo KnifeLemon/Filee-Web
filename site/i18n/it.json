@@ -310,7 +310,15 @@
     "sameTarget": "Converti altri formati in {to}",
     "sameCategory": "Altre guide della categoria {category}",
     "ctaTitle": "Converti {from} in {to} gratis",
-    "ctaText": "Filee è un convertitore di file gratuito e open source per Windows 10 e 11. Funziona offline e converte {formatCount} formati con un solo trascinamento."
+    "ctaText": "Filee è un convertitore di file gratuito e open source per Windows 10 e 11. Funziona offline e converte {formatCount} formati con un solo trascinamento.",
+    "faqTitle": "Da {from} a {to}: domande frequenti",
+    "faq": [
+      { "q": "Posso convertire {from} in {to} senza caricare i miei file?", "a": "Sì. Filee converte {from} in {to} sul tuo PC e i file non vengono mai caricati. I convertitori online inviano prima ogni file al loro server." },
+      { "q": "Convertire {from} in {to} con Filee è gratis?", "a": "Sì. Filee è gratuito e open source con licenza MIT: niente pubblicità, filigrane o account, e nessun limite proprio al numero o alla dimensione dei file." },
+      { "q": "Devo installare qualcos'altro?", "builtIn": "No. Filee converte {from} in {to} con un motore integrato nell'app, quindi funziona subito dopo l'installazione.", "optional": "Solo {engine}, un motore gratuito. La prima volta che converti {from} in {to}, Filee propone di scaricarlo nella sua cartella; dopo, la conversione funziona offline." },
+      { "q": "Posso convertire molti file {from} in {to} in una volta?", "a": "Sì. Seleziona tutti i file {from} che vuoi e rilasciali una volta su {to}. Filee li converte in parallelo e un file che non riesce non ferma mai gli altri." },
+      { "q": "Dove vengono salvati i file {to}?", "a": "Accanto ai file {from} originali, così li trovi subito. Puoi anche salvarli nella cartella e con lo schema di nome file che scegli." }
+    ]
   },
   "auto": {
     "eyebrow": "Per l'automazione",
