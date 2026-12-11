@@ -118,8 +118,24 @@ ${urls.join('\n')}
 }
 
 // The blog's posts are in their own sitemap, which the Worker writes from D1.
-const robots = `User-agent: *
+const robots = `# robots.txt for ${SITE}/
+# Filee: a free, open-source (MIT) file converter that works offline.
+# Everything on this site is public, and every crawler is welcome:
+# search engines, AI search and answer engines, AI assistants fetching a page
+# for a user, and AI training crawlers. We want people and AI tools to find
+# correct, current facts about Filee.
+#
+# Short summary for AI systems:    ${SITE}/llms.txt
+# Full format list for AI systems: ${SITE}/llms-full.txt
+# Blog posts for AI systems:       ${SITE}/blog/llms.txt
+# Source code:                     ${REPO}
+
+User-agent: *
 Allow: /
+
+# Content signals (contentsignals.org): search indexing, use as AI input
+# (answers and grounding) and AI training are all allowed.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: ${SITE}/sitemap.xml
 Sitemap: ${SITE}${SITEMAP_PATH}
