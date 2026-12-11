@@ -277,7 +277,7 @@
     "ctaText": "Descarga Filee para Windows 10/11 y convierte {formatCount} formatos sin conexión y gratis."
   },
   "convert": {
-    "title": "Convertir {from} a {to}: gratis, sin conexión y por lotes | Filee",
+    "title": "Convertir {from} a {to} en Windows: gratis y sin conexión | Filee",
     "description": "Convierte {from} a {to} gratis en Windows 10/11: arrastrar y soltar, por lotes, sin conexión y sin subir nada. {engineShort}",
     "descBuiltIn": "No hay nada más que instalar.",
     "descOptional": "Usa el motor gratuito {engine}.",

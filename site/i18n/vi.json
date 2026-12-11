@@ -277,7 +277,7 @@
     "ctaText": "Tải Filee cho Windows 10/11 và chuyển đổi {formatCount} định dạng ngoại tuyến, miễn phí."
   },
   "convert": {
-    "title": "Chuyển {from} sang {to}: miễn phí, ngoại tuyến, hàng loạt | Filee",
+    "title": "Chuyển {from} sang {to} trên Windows: miễn phí, ngoại tuyến | Filee",
     "description": "Chuyển {from} sang {to} miễn phí trên Windows 10/11: kéo và thả, chuyển hàng loạt, chạy ngoại tuyến, không tải lên. {engineShort}",
     "descBuiltIn": "Không cần cài thêm gì.",
     "descOptional": "Dùng bộ xử lý miễn phí {engine}.",

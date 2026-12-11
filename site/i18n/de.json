@@ -277,7 +277,7 @@
     "ctaText": "Lade Filee für Windows 10/11 herunter und konvertiere {formatCount} Formate offline und kostenlos."
   },
   "convert": {
-    "title": "{from} in {to} umwandeln: kostenlos, offline, im Stapel | Filee",
+    "title": "{from} in {to} umwandeln unter Windows: kostenlos, offline | Filee",
     "description": "{from} kostenlos in {to} umwandeln unter Windows 10/11: per Drag & Drop, im Stapel, offline, ohne Upload. {engineShort}",
     "descBuiltIn": "Nichts weiter zu installieren.",
     "descOptional": "Nutzt das kostenlose Modul {engine}.",

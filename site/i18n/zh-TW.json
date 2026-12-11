@@ -277,7 +277,7 @@
     "ctaText": "下載適用於 Windows 10/11 的 Filee，免費離線轉換 {formatTotal} 種格式。"
   },
   "convert": {
-    "title": "{from} 轉 {to}：免費離線批次轉換 | Filee",
+    "title": "Windows 上 {from} 轉 {to}：免費離線轉換 | Filee",
     "description": "用 Filee 在 Windows 10/11 上免費把 {from} 轉成 {to}：拖放即可，支援批次轉換，離線執行，檔案不上傳。{engineShort}",
     "descBuiltIn": "內建功能，不需另外安裝。",
     "descOptional": "使用免費的 {engine} 引擎。",

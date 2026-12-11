@@ -277,7 +277,7 @@
     "ctaText": "ดาวน์โหลด Filee สำหรับ Windows 10/11 แล้วแปลง {formatCount} ฟอร์แมตแบบออฟไลน์ได้ฟรี"
   },
   "convert": {
-    "title": "แปลง {from} เป็น {to} ฟรี ออฟไลน์ ทีละหลายไฟล์ | Filee",
+    "title": "แปลง {from} เป็น {to} บน Windows ฟรี ออฟไลน์ | Filee",
     "description": "แปลง {from} เป็น {to} ฟรีบน Windows 10/11 ด้วยการลากและวาง แปลงทีละหลายไฟล์ ทำงานออฟไลน์ ไม่ต้องอัปโหลด {engineShort}",
     "descBuiltIn": "ไม่ต้องติดตั้งอะไรเพิ่ม",
     "descOptional": "ใช้เครื่องมือแปลงไฟล์ {engine} แบบฟรี",

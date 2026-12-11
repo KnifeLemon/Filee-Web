@@ -277,7 +277,7 @@
     "ctaText": "Filee'yi Windows 10/11 için indirin ve {formatCount} biçimi ücretsiz, çevrimdışı dönüştürün."
   },
   "convert": {
-    "title": "{from} → {to} Dönüştürücü: Ücretsiz, Çevrimdışı, Toplu | Filee",
+    "title": "Windows için {from} → {to} Dönüştürücü: Ücretsiz, Çevrimdışı | Filee",
     "description": "{from} dosyalarını Windows 10/11'de ücretsiz olarak {to} biçimine dönüştürün: sürükle-bırak, toplu, çevrimdışı, yükleme yok. {engineShort}",
     "descBuiltIn": "Ek kurulum gerekmez.",
     "descOptional": "Ücretsiz {engine} motorunu kullanır.",

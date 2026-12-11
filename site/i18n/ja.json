@@ -277,7 +277,7 @@
     "ctaText": "Windows 10/11用のFileeをダウンロードして、{formatCount}種類の形式を無料・オフラインで変換しましょう。"
   },
   "convert": {
-    "title": "{from}を{to}に変換：無料・オフライン・一括変換 | Filee",
+    "title": "{from}を{to}に変換：Windows用・無料 | Filee",
     "description": "Windows 10/11で{from}を{to}に無料で変換。ドラッグ＆ドロップで一括変換でき、オフラインで動作するのでアップロードも不要です。{engineShort}",
     "descBuiltIn": "追加のインストールは不要です。",
     "descOptional": "無料の{engine}エンジンを使用します。",

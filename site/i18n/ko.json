@@ -277,7 +277,7 @@
     "ctaText": "Windows 10·11용 Filee를 받아 {formatTotal}가지 형식을 인터넷 없이 무료로 변환하세요."
   },
   "convert": {
-    "title": "{from} {to} 변환: 무료·오프라인 일괄 변환 | Filee",
+    "title": "{from} {to} 변환: 윈도우용 무료·오프라인 | Filee",
     "description": "{from} 파일을 {toRo} 바꾸는 무료 변환기. Windows에서 끌어다 놓기만 하면 여러 개를 한 번에, 업로드 없이 오프라인으로 변환합니다. {engineShort}",
     "descBuiltIn": "추가 설치가 필요 없습니다.",
     "descOptional": "무료 {engine} 엔진 사용.",
