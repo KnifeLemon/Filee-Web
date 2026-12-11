@@ -379,7 +379,7 @@ const IMG_READ = ['jpg', 'png', 'webp', 'avif', 'heic', 'tiff', 'bmp', 'gif', 'i
   'icns', 'apng', 'mng', 'qoi', 'dds', 'pcx', 'cur', 'xpm', 'xbm', 'wbmp', 'pam', 'pfm', 'sgi', 'ras', 'miff', 'dcm', 'exr', 'hdr', 'pcd'];
 /** Video formats FFmpeg reads. */
 const VIDEO_READ = ['mp4', 'm4v', 'mov', 'mkv', 'webm', 'avi', 'wmv', 'flv', 'mpg', 'ts', 'm2ts', '3gp', '3g2', 'ogv', 'vob', 'mod', 'dv', 'mxf',
-  'rm', 'swf', 'wtv', 'cavs', 'nov'];
+  'rm', 'swf', 'wtv', 'cavs', 'nov', 'dav', 'usm', 'bik', 'flc', 'm4s', 'h264', 'h265'];
 
 export const CATEGORIES = [
   {
@@ -478,6 +478,8 @@ export const CATEGORIES = [
       fmt('blp', 'BLP', ['blp'], { brand: 'Blizzard texture (Warcraft III, World of Warcraft)' }),
       fmt('hgt', 'HGT', ['hgt'], { brand: 'SRTM elevation tile' }),
       fmt('exe', 'EXE', ['exe', 'dll'], { display: 'EXE/DLL', brand: 'Windows program icon (read, never run)' }),
+      fmt('fits', 'FITS', ['fits', 'fts'], { brand: 'astronomy pictures from telescope cameras' }),
+      fmt('kra', 'KRA', ['kra', 'kra~'], { brand: 'Krita (its merged picture)' }),
       ...RAW.map(([id, label, brand]) => fmt(id, label, [id], { brand, raw: true, ...RAW_ABOUT[id] })),
     ],
     routes: [
@@ -495,7 +497,7 @@ export const CATEGORIES = [
         note: T('the photo of the Live Photo', '라이브 포토의 사진', '实况照片中的照片') },
       { from: ['livp'], to: ['mp4', 'mov'], engine: 'ffmpeg', extras: ['livePhoto'],
         note: T('the video of the Live Photo', '라이브 포토의 동영상', '实况照片中的视频') },
-      { from: ['pdn', 'vtf', 'blp', 'exe'], to: IMG_WRITE, engine: 'builtin' },
+      { from: ['pdn', 'vtf', 'blp', 'exe', 'fits', 'kra'], to: IMG_WRITE, engine: 'builtin' },
       { from: [...IMG_READ, 'pdn'], to: ['xcf', 'pdn', 'vtf'], engine: 'builtin' },
       { from: ['ani'], to: ['gif', 'apng', 'webp', 'png'], engine: 'builtin' },
       { from: ['hgt'], to: ['tiff', 'png', 'jpg'], engine: 'builtin' },
@@ -532,6 +534,8 @@ export const CATEGORIES = [
       fmt('fodg', 'FODG', ['fodg'], { brand: 'flat OpenDocument drawing' }),
       fmt('jef', 'JEF', ['jef'], { brand: 'Janome embroidery designs' }),
       fmt('canvas', 'JSON Canvas', ['canvas'], { brand: 'Obsidian boards' }),
+      fmt('plt', 'PLT', ['plt', 'hpgl', 'hpg', 'hgl'], { display: 'PLT/HP-GL', brand: 'HP-GL plotter files' }),
+      fmt('dst', 'DST', ['dst'], { brand: 'Tajima embroidery designs' }),
     ],
     routes: [
       { from: ['svg', 'svgz'], to: ['pdf', 'png', 'jpg', 'svg', 'svgz'], engine: 'builtin', extras: ['vectorPdf'] },
@@ -542,7 +546,8 @@ export const CATEGORIES = [
         note: T('AI files saved with PDF content (Illustrator\'s default)', 'PDF 내용을 함께 저장한 AI 파일(일러스트레이터 기본값)', '包含 PDF 内容的 AI 文件（Illustrator 默认设置）') },
       { from: ['eps', 'ps'], to: ['pdf', 'png'], engine: 'ghostscript', extras: ['vectorPdf'] },
       { from: ['cdr', 'cgm', 'vsd', 'odg', 'fodg'], to: ['pdf', 'svg', 'png'], engine: 'libreoffice' },
-      { from: ['jef'], to: ['png', 'jpg', 'pdf', 'svg'], engine: 'builtin' },
+      { from: ['jef', 'dst'], to: ['png', 'jpg', 'pdf', 'svg'], engine: 'builtin' },
+      { from: ['plt'], to: ['svg', 'pdf', 'png', 'jpg'], engine: 'builtin' },
       { from: ['canvas'], to: ['svg', 'pdf', 'png', 'jpg', 'md'], engine: 'builtin' },
     ],
   },
@@ -612,6 +617,7 @@ export const CATEGORIES = [
       fmt('602', 'T602', ['602']),
       fmt('psw', 'Pocket Word', ['psw'], { koJong: 0 }),
       fmt('pub', 'PUB', ['pub'], { brand: 'Microsoft Publisher', koJong: 1 }),
+      fmt('p7m', 'P7M', ['p7m'], { brand: 'digitally signed file (e-invoices, certified mail): the file inside is opened' }),
       fmt('eml', 'EML', ['eml'], {
         koJong: 2,
         name: T('E-mail message', '이메일 메시지', '电子邮件'),
@@ -638,6 +644,7 @@ export const CATEGORIES = [
       { from: ['docx', 'doc', 'odt', 'rtf'], to: ['fodt', 'ott'], engine: 'libreoffice' },
       { from: ['pub'], to: ['pdf', 'svg', 'png'], engine: 'libreoffice' },
       { from: ['eml', 'msg'], to: ['pdf', 'html', 'txt', 'zip'], engine: 'builtin', extras: ['attachments'] },
+      { from: ['p7m'], to: [], engine: 'builtin', extras: ['extract'] },
       { from: ['msg'], to: ['eml'], engine: 'builtin' },
     ],
   },
@@ -844,12 +851,18 @@ export const CATEGORIES = [
       fmt('nex', 'NEXUS', ['nex', 'nxs', 'nexus'], { brand: 'sequence alignments' }),
       fmt('fasta', 'FASTA', ['fasta', 'fa', 'fas', 'fna', 'faa'], { brand: 'sequence alignments' }),
       fmt('phy', 'PHYLIP', ['phy', 'phylip'], { brand: 'sequence alignments', koJong: 1 }),
+      fmt('ics', 'iCalendar', ['ics', 'ical'], { brand: 'calendar events', koJong: 0 }),
+      fmt('har', 'HAR', ['har'], { brand: 'browser network log (HTTP Archive)' }),
+      fmt('plist', 'PLIST', ['plist'], { brand: 'Apple property list' }),
     ],
     routes: [
       { from: ['json', 'jsonl', 'yaml', 'toml', 'xml'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml', 'csv', 'xlsx'], engine: 'builtin', extras: ['tables'] },
       { from: ['csv', 'xlsx'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml'], engine: 'builtin', extras: ['tables'] },
       { from: ['vcf'], to: ['csv', 'xlsx'], engine: 'builtin', extras: ['utf8'] },
-      { from: ['csv'], to: ['vcf'], engine: 'builtin' },
+      { from: ['csv'], to: ['vcf', 'ics'], engine: 'builtin' },
+      { from: ['ics'], to: ['csv'], engine: 'builtin', extras: ['utf8'] },
+      { from: ['har'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml', 'csv'], engine: 'builtin' },
+      { from: ['plist'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml', 'csv', 'txt'], engine: 'builtin' },
       { from: ['pal', 'gpl', 'act'], to: ['gpl', 'act', 'txt', 'json', 'png', 'svg', 'pdf'], engine: 'builtin' },
       { from: ['nex', 'fasta', 'phy'], to: ['nex', 'fasta', 'phy'], engine: 'builtin' },
     ],
@@ -964,6 +977,13 @@ export const CATEGORIES = [
       fmt('wtv', 'WTV', ['wtv', 'dvr-ms', 'dvr'], { brand: 'Windows Media Center' }),
       fmt('cavs', 'CAVS', ['cavs']),
       fmt('nov', 'NOV', ['nov'], { brand: 'Wisenet WAVE / Nx Witness exports' }),
+      fmt('dav', 'DAV', ['dav'], { brand: 'Dahua CCTV recordings' }),
+      fmt('usm', 'USM', ['usm'], { brand: 'CRI Sofdec game video' }),
+      fmt('bik', 'BIK', ['bik'], { brand: 'Bink game video' }),
+      fmt('flc', 'FLIC', ['flc', 'fli'], { brand: 'Autodesk Animator' }),
+      fmt('m4s', 'M4S', ['m4s'], { brand: 'DASH video segment' }),
+      fmt('h264', 'H.264', ['h264', '264'], { brand: 'raw H.264 stream' }),
+      fmt('h265', 'H.265', ['h265', '265', 'hevc'], { brand: 'raw HEVC stream' }),
     ],
     routes: [
       { from: VIDEO_READ,
@@ -1037,10 +1057,11 @@ export const CATEGORIES = [
       fmt('it', 'IT', ['it'], { brand: 'Impulse Tracker module' }),
       fmt('s3m', 'S3M', ['s3m'], { brand: 'Scream Tracker 3 module', koJong: 1 }),
       fmt('m4r', 'M4R', ['m4r'], { brand: 'iPhone ringtone (at most 40 seconds)', koJong: 2 }),
+      fmt('qta', 'QTA', ['qta'], { brand: 'QuickTime audio' }),
     ],
     routes: [
       { from: ['mp3', 'm4a', 'm4b', 'aac', 'wav', 'flac', 'ogg', 'opus', 'wma', 'aiff', 'ac3', 'amr', 'au', 'caf', 'weba', 'mka', 'mp2', 'dss', 'voc',
-        'wv', 'tta', 'w64', 'eac3', 'ape', 'mpc', 'tak', 'dsf', 'dff', 'dts', 'spx', 'xm', 'it', 's3m'],
+        'wv', 'tta', 'w64', 'eac3', 'ape', 'mpc', 'tak', 'dsf', 'dff', 'dts', 'spx', 'xm', 'it', 's3m', 'qta'],
         to: ['mp3', 'm4a', 'm4r', 'wav', 'flac', 'ogg', 'opus', 'aac', 'wv', 'tta', 'w64', 'ac3', 'eac3'], engine: 'ffmpeg', extras: ['mp3128', 'alac'] },
     ],
   },
@@ -1157,10 +1178,17 @@ export const CATEGORIES = [
       fmt('vpk', 'VPK', ['vpk'], { brand: 'Valve pak (Source engine games)' }),
       fmt('bsp', 'BSP', ['bsp'], { brand: 'Source engine map' }),
       fmt('cue', 'BIN/CUE', ['cue'], { brand: 'disc image: the .cue sheet with its .bin beside it' }),
+      fmt('split', '001', ['001', '7z.001', 'zip.001', 'tar.001'], { display: '.001', brand: 'split archive (first part)' }),
+      fmt('mcpack', 'MCPACK', ['mcpack'], { brand: 'Minecraft pack' }),
+      fmt('mcaddon', 'MCADDON', ['mcaddon'], { brand: 'Minecraft add-on' }),
+      fmt('mcworld', 'MCWORLD', ['mcworld'], { brand: 'Minecraft world' }),
+      fmt('mctemplate', 'MCTEMPLATE', ['mctemplate'], { brand: 'Minecraft world template' }),
+      fmt('mrpack', 'MRPACK', ['mrpack'], { brand: 'Modrinth modpack' }),
     ],
     routes: [
       { from: ['zip', '7z', 'rar', 'tar', 'tgz', 'tbz2', 'txz', 'tar7z', 'tlz', 'tz', 'tzst', 'gz', 'bz2', 'xz', 'lz', 'lzma', 'z', 'jar', 'cab', 'cpio', 'deb', 'rpm',
-        'dmg', 'iso', 'img', 'lha', 'arj', 'alz', 'egg', 'msi', 'msix', 'nupkg', 'apks', 'aab', 'zxp'],
+        'dmg', 'iso', 'img', 'lha', 'arj', 'alz', 'egg', 'msi', 'msix', 'nupkg', 'apks', 'aab', 'zxp', 'split',
+        'mcpack', 'mcaddon', 'mcworld', 'mctemplate', 'mrpack'],
         to: ['zip', '7z', 'tar', 'tgz'], engine: 'builtin', via: '7-Zip', extras: ['extract'] },
       { from: ['zst'], to: ['gz', 'bz2', 'xz'], engine: 'builtin', via: '7-Zip', extras: ['extract'] },
       { from: ['gma'], to: ['zip', '7z', 'tar', 'tgz'], engine: 'builtin', extras: ['extract'] },
@@ -1266,9 +1294,10 @@ export const CATEGORIES = [
           'WOFF2 是所有现代浏览器都支持的压缩网页字体格式，通常比 WOFF 小约 30%，网页加载更快。'),
       }),
       fmt('eot', 'EOT', ['eot'], { brand: 'Internet Explorer' }),
+      fmt('fon', 'FON', ['fon'], { brand: 'Windows bitmap font (one font per size)' }),
     ],
     routes: [
-      { from: ['ttf', 'otf', 'woff', 'woff2', 'eot'], to: ['ttf', 'otf', 'woff', 'woff2', 'eot'], engine: 'builtin' },
+      { from: ['ttf', 'otf', 'woff', 'woff2', 'eot', 'fon'], to: ['ttf', 'otf', 'woff', 'woff2', 'eot'], engine: 'builtin' },
     ],
   },
   {
@@ -1284,9 +1313,10 @@ export const CATEGORIES = [
       fmt('gpx', 'GPX', ['gpx'], { brand: 'GPS tracks and waypoints' }),
       fmt('shp', 'Shapefile', ['shp'], { brand: 'Esri Shapefile (.shp with .dbf, .prj, .cpg)' }),
       fmt('osm', 'OSM', ['osm'], { brand: 'OpenStreetMap XML', koJong: 1 }),
+      fmt('fit', 'FIT', ['fit'], { brand: 'Garmin activity file' }),
     ],
     routes: [
-      { from: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'osm'], to: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'csv'], engine: 'builtin', extras: ['wgs84', 'geoZip'] },
+      { from: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'osm', 'fit'], to: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'csv'], engine: 'builtin', extras: ['wgs84', 'geoZip'] },
       { from: ['geojson', 'kml', 'kmz', 'gpx', 'shp'], to: ['xlsx', 'json'], engine: 'builtin', via: 'CSV',
         note: T('one row per feature, with its coordinates', '지형지물마다 좌표와 함께 한 행씩', '每个要素一行，附带坐标') },
       { from: ['csv'], to: ['geojson', 'kml', 'kmz', 'gpx', 'shp'], engine: 'builtin', extras: ['wgs84'],
@@ -1683,9 +1713,9 @@ export const FAQ = [
       '변환은 모두 내 PC에서 하고 파일은 업로드하지 않습니다. 인터넷은 추가 엔진을 받거나 업데이트를 확인할 때만 쓰므로, 기밀 문서·사진·녹음 파일이 컴퓨터 밖으로 나가지 않아요.',
       '所有转换都在你自己的电脑上完成，文件从不上传。只有下载可选引擎或检查更新时才会联网，机密文档、照片和录音都留在你的电脑里。') },
   { q: T('Which file formats does Filee support?', '어떤 파일 형식을 지원하나요?', 'Filee 支持哪些文件格式？'),
-    a: T('Filee reads {formatTotal} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.',
-      '{categoryCount}개 분야, {formatTotal}가지 형식을 읽을 수 있습니다: {categoryList}. 이 중 {builtinTotal}가지는 설치 직후 바로 쓸 수 있고, 나머지는 무료 추가 엔진을 씁니다. 전체 형식과 변환 가능한 형식은 지원 형식 목록에 정리되어 있어요.',
-      'Filee 可读取 {categoryCount} 大类共 {formatTotal} 种格式：{categoryList}。其中 {builtinTotal} 种安装后即可使用，其余使用免费的可选引擎。完整格式及可转换的目标格式见格式目录。'),
+    a: T('Filee reads {formatCount} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.',
+      '{categoryCount}개 분야, {formatCount}가지 형식을 읽을 수 있습니다: {categoryList}. 이 중 {builtinTotal}가지는 설치 직후 바로 쓸 수 있고, 나머지는 무료 추가 엔진을 씁니다. 전체 형식과 변환 가능한 형식은 지원 형식 목록에 정리되어 있어요.',
+      'Filee 可读取 {categoryCount} 大类共 {formatCount} 种格式：{categoryList}。其中 {builtinTotal} 种安装后即可使用，其余使用免费的可选引擎。完整格式及可转换的目标格式见格式目录。'),
     links: ['formats'] },
   { q: T('Do I need Microsoft Office, Hancom Office or LibreOffice?', 'MS 오피스나 한컴오피스, LibreOffice가 있어야 하나요?', '需要安装 Microsoft Office、Hancom Office 或 LibreOffice 吗？'),
     a: T('No. Word, Excel and PowerPoint files (DOCX, XLSX, XLS, CSV, PPTX) and Korean HWP/HWPX documents are converted by engines built into Filee. Filee doesn\'t use Office or Hancom Office even when they are installed; LibreOffice is only an optional in-app download for older formats such as DOC, PPT, ODT and RTF. Text that needs shaping (Arabic, Hebrew, Indic scripts, Thai and others) is the exception: DOCX, TXT, Markdown, HTML, XLSX, PPTX and HWPX files with it go to PDF and images through the optional LibreOffice engine. Without LibreOffice, that file fails with a message naming the script instead of becoming a broken PDF.',
@@ -1799,7 +1829,8 @@ export function stats() {
   const formatTotal = countFormats(all);
   return {
     formatTotal,
-    formatCount: `${Math.floor(formatTotal / 10) * 10}+`,
+    // Rounded down to the hundred, as the app's README and GitHub say it ("300+ formats").
+    formatCount: `${Math.floor(formatTotal / 100) * 100}+`,
     categoryCount: CATEGORIES.length,
     builtinTotal: countFormats(all.filter(f => builtinSources.has(f.id))),
     pairCount: PAIRS.length,

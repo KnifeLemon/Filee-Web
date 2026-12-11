@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal} Formate in {categoryCount} Kategorien",
+    "title": "{formatCount} Formate in {categoryCount} Kategorien",
     "lead": "Filee findet automatisch den besten Weg zwischen Formaten, etwa HWPX → PDF → PNG, und nutzt für jeden Schritt das Modul, das ihn am besten erledigt.",
     "count": "{n|one:# Format|other:# Formate}",
     "popular": "Beliebte Konvertierungen",
-    "catalog": "Alle {formatTotal} Formate im Katalog ansehen"
+    "catalog": "Alle {formatCount} Formate im Katalog ansehen"
   },
   "hwp": {
     "eyebrow": "Für HWP-Nutzer",
@@ -172,7 +172,7 @@
       ["Version", "{version}"],
       ["Plattform", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (Vorschau)"],
       ["Offline", "Ja, Dateien verlassen deinen PC nie"],
-      ["Formate", "{formatTotal} in {categoryCount} Kategorien"],
+      ["Formate", "{formatCount} in {categoryCount} Kategorien"],
       ["Integriert", "{builtinTotal} Formate, ohne weitere Installation"],
       ["Optionale Module", "{engineNames}"],
       ["Befehlszeile", "filee convert und filee watch, vom Installationsprogramm zu PATH hinzugefügt"],
@@ -259,11 +259,11 @@
     "batch": "Stapel"
   },
   "catalog": {
-    "title": "Unterstützte Dateiformate: {formatTotal} Formate in {categoryCount} Kategorien | Filee",
-    "description": "Alle {formatTotal} Formate, die Filee konvertiert: Bilder, PDF, Dokumente, HWP, Video, Audio, Untertitel, Daten, 3D, Karten, E-Books, Archive, CAD und Schriften.",
+    "title": "Unterstützte Dateiformate: {formatCount} Formate in {categoryCount} Kategorien | Filee",
+    "description": "Alle {formatCount} Formate, die Filee konvertiert: Bilder, PDF, Dokumente, HWP, Video, Audio, Untertitel, Daten, 3D, Karten, E-Books, Archive, CAD und Schriften.",
     "crumb": "Formate",
     "h1": "Formatkatalog",
-    "lead": "{formatTotal} Formate in {categoryCount} Kategorien. {builtinTotal} davon funktionieren direkt nach der Installation; die übrigen nutzen ein kostenloses optionales Modul, das Filee erst herunterlädt, wenn du es brauchst.",
+    "lead": "{formatCount} Formate in {categoryCount} Kategorien. {builtinTotal} davon funktionieren direkt nach der Installation; die übrigen nutzen ein kostenloses optionales Modul, das Filee erst herunterlädt, wenn du es brauchst.",
     "stats": { "formats": "Formate", "categories": "Kategorien", "builtin": "integriert", "guides": "Schritt-für-Schritt-Anleitungen" },
     "jump": "Kategorien",
     "legendBuiltIn": "Integriert: funktioniert direkt nach der Installation. Zu den integrierten Modulen gehören",

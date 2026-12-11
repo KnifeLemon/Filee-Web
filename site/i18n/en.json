@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal} formats in {categoryCount} categories",
+    "title": "{formatCount} formats in {categoryCount} categories",
     "lead": "Filee finds the best route between formats automatically, for example HWPX → PDF → PNG, and uses the engine that does each step best.",
     "count": "{n|one:# format|other:# formats}",
     "popular": "Popular conversions",
-    "catalog": "See all {formatTotal} formats in the catalog"
+    "catalog": "See all {formatCount} formats in the catalog"
   },
   "hwp": {
     "eyebrow": "For HWP users",
@@ -172,7 +172,7 @@
       ["Version", "{version}"],
       ["Platform", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (preview)"],
       ["Works offline", "Yes, files never leave your PC"],
-      ["Formats", "{formatTotal} in {categoryCount} categories"],
+      ["Formats", "{formatCount} in {categoryCount} categories"],
       ["Built in", "{builtinTotal} formats, nothing else to install"],
       ["Optional engines", "{engineNames}"],
       ["Command line", "filee convert and filee watch, added to PATH by Setup"],
@@ -259,11 +259,11 @@
     "batch": "Batch"
   },
   "catalog": {
-    "title": "Supported File Formats: {formatTotal} Formats in {categoryCount} Categories | Filee",
-    "description": "All {formatTotal} formats Filee converts: images, PDF, documents, HWP, video, audio, subtitles, data, 3D, maps, e-books, archives, CAD and fonts, and their targets.",
+    "title": "Supported File Formats: {formatCount} Formats in {categoryCount} Categories | Filee",
+    "description": "All {formatCount} formats Filee converts: images, PDF, documents, HWP, video, audio, subtitles, data, 3D, maps, e-books, archives, CAD and fonts, and their targets.",
     "crumb": "Formats",
     "h1": "Format catalog",
-    "lead": "{formatTotal} formats in {categoryCount} categories. {builtinTotal} of them work right after install; the rest use a free optional engine that Filee downloads only when you need it.",
+    "lead": "{formatCount} formats in {categoryCount} categories. {builtinTotal} of them work right after install; the rest use a free optional engine that Filee downloads only when you need it.",
     "stats": { "formats": "formats", "categories": "categories", "builtin": "built in", "guides": "step-by-step guides" },
     "jump": "Categories",
     "legendBuiltIn": "Built in: works right after install. The built-in engines include",

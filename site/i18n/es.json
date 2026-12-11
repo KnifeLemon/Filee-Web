@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal|one:# formato|other:# formatos} en {categoryCount|one:# categoría|other:# categorías}",
+    "title": "{formatCount} formatos en {categoryCount|one:# categoría|other:# categorías}",
     "lead": "Filee encuentra automáticamente el mejor camino entre formatos, por ejemplo HWPX → PDF → PNG, y usa en cada paso el motor que mejor lo hace.",
     "count": "{n|one:# formato|other:# formatos}",
     "popular": "Conversiones populares",
-    "catalog": "Ver los {formatTotal} formatos en el catálogo"
+    "catalog": "Ver los {formatCount} formatos en el catálogo"
   },
   "hwp": {
     "eyebrow": "Para usuarios de HWP",
@@ -172,7 +172,7 @@
       ["Versión", "{version}"],
       ["Plataforma", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (versión preliminar)"],
       ["Funciona sin conexión", "Sí, los archivos nunca salen de tu PC"],
-      ["Formatos", "{formatTotal} en {categoryCount|one:# categoría|other:# categorías}"],
+      ["Formatos", "{formatCount} en {categoryCount|one:# categoría|other:# categorías}"],
       ["Integrados", "{builtinTotal|one:# formato|other:# formatos}, sin nada más que instalar"],
       ["Motores opcionales", "{engineNames}"],
       ["Línea de comandos", "filee convert y filee watch, añadidos al PATH por el instalador"],
@@ -259,11 +259,11 @@
     "batch": "Por lotes"
   },
   "catalog": {
-    "title": "Formatos de archivo compatibles: {formatTotal} en {categoryCount|one:# categoría|other:# categorías} | Filee",
-    "description": "Los {formatTotal} formatos que Filee convierte: imágenes, PDF, documentos, HWP, vídeo, audio, subtítulos, datos, 3D, datos geoespaciales, libros electrónicos, CAD y más.",
+    "title": "Formatos de archivo compatibles: {formatCount} en {categoryCount|one:# categoría|other:# categorías} | Filee",
+    "description": "Los {formatCount} formatos que Filee convierte: imágenes, PDF, documentos, HWP, vídeo, audio, subtítulos, datos, 3D, datos geoespaciales, libros electrónicos, CAD y más.",
     "crumb": "Formatos",
     "h1": "Catálogo de formatos",
-    "lead": "{formatTotal|one:# formato|other:# formatos} en {categoryCount|one:# categoría|other:# categorías}. De ellos, {builtinTotal|one:# funciona|other:# funcionan} nada más instalar; el resto usa un motor opcional gratuito que Filee descarga solo cuando lo necesitas.",
+    "lead": "{formatCount} formatos en {categoryCount|one:# categoría|other:# categorías}. De ellos, {builtinTotal|one:# funciona|other:# funcionan} nada más instalar; el resto usa un motor opcional gratuito que Filee descarga solo cuando lo necesitas.",
     "stats": { "formats": "{n|one:formato|other:formatos}", "categories": "{n|one:categoría|other:categorías}", "builtin": "{n|one:integrado|other:integrados}", "guides": "{n|one:guía paso a paso|other:guías paso a paso}" },
     "jump": "Categorías",
     "legendBuiltIn": "Integrado: funciona nada más instalar. Entre los motores integrados están",

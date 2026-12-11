@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal} format dalam {categoryCount} kategori",
+    "title": "{formatCount} format dalam {categoryCount} kategori",
     "lead": "Filee menemukan jalur terbaik antarformat secara otomatis, misalnya HWPX → PDF → PNG, dan menggunakan engine yang paling baik untuk setiap langkahnya.",
     "count": "{n|other:# format}",
     "popular": "Konversi populer",
-    "catalog": "Lihat semua {formatTotal} format di katalog"
+    "catalog": "Lihat semua {formatCount} format di katalog"
   },
   "hwp": {
     "eyebrow": "Untuk pengguna HWP",
@@ -172,7 +172,7 @@
       ["Versi", "{version}"],
       ["Platform", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (preview)"],
       ["Bekerja offline", "Ya, file tidak pernah meninggalkan PC Anda"],
-      ["Format", "{formatTotal} dalam {categoryCount} kategori"],
+      ["Format", "{formatCount} dalam {categoryCount} kategori"],
       ["Bawaan", "{builtinTotal} format, tanpa perlu memasang apa pun"],
       ["Engine opsional", "{engineNames}"],
       ["Baris perintah", "filee convert dan filee watch, ditambahkan ke PATH oleh Setup"],
@@ -259,11 +259,11 @@
     "batch": "Massal"
   },
   "catalog": {
-    "title": "Format File yang Didukung: {formatTotal} Format dalam {categoryCount} Kategori | Filee",
-    "description": "Semua {formatTotal} format yang dikonversi Filee: gambar, PDF, dokumen, HWP, video, audio, subtitle, data, 3D, peta, e-book, arsip, CAD, dan font, beserta tujuannya.",
+    "title": "Format File yang Didukung: {formatCount} Format dalam {categoryCount} Kategori | Filee",
+    "description": "Semua {formatCount} format yang dikonversi Filee: gambar, PDF, dokumen, HWP, video, audio, subtitle, data, 3D, peta, e-book, arsip, CAD, dan font, beserta tujuannya.",
     "crumb": "Format",
     "h1": "Katalog format",
-    "lead": "{formatTotal} format dalam {categoryCount} kategori. {builtinTotal} di antaranya langsung berfungsi setelah instalasi; sisanya menggunakan engine opsional gratis yang hanya diunduh Filee saat Anda membutuhkannya.",
+    "lead": "{formatCount} format dalam {categoryCount} kategori. {builtinTotal} di antaranya langsung berfungsi setelah instalasi; sisanya menggunakan engine opsional gratis yang hanya diunduh Filee saat Anda membutuhkannya.",
     "stats": { "formats": "format", "categories": "kategori", "builtin": "bawaan", "guides": "panduan langkah demi langkah" },
     "jump": "Kategori",
     "legendBuiltIn": "Bawaan: langsung berfungsi setelah instalasi. Engine bawaan meliputi",
