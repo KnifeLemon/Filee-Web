@@ -214,6 +214,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDFは、どこでも同じ見た目で文書を共有するための標準形式です。フォント、レイアウト、画像が固定され、どの機器でも開けます。そのぶん、PDFの編集は困難です。`],
   [`one page`, `1ページ`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `表が 1 つずつシートになり、表の外のテキストは含めません`],
 
   // Documents
   [`Documents`, `文書`],
@@ -338,6 +339,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVIは1990年代に登場したMicrosoftの動画コンテナーです。ビデオカメラ、古いカメラ、アーカイブには今もAVIファイルがあり、サイズが大きく、スマートフォンでの対応も不十分なことが多い形式です。`],
   [`one still frame or every frame`, `静止画1枚、または全フレーム`],
+  [`DVD-Video disc images without copy protection`, `コピーガードのない DVD-Video ディスクイメージ`],
 
   // Audio
   [`Audio`, `音声`],
@@ -374,6 +376,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `SAMI字幕（SMI）`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI（.smi）はMicrosoftのHTMLに似た字幕形式です。韓国では今も定番の字幕ファイルで、古いCP949エンコードで保存されていることが多く、新しいプレーヤーでは文字化けして表示されます。`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `画像の文字を Tesseract（Mac では Apple Vision）で認識します`],
 
   // Archives
   [`Archives`, `アーカイブ`],
@@ -660,8 +663,8 @@ export default dictionary([
   [`Every conversion runs on your own PC and files are never uploaded. The internet is only used to download an optional engine or check for updates, so confidential documents, photos and recordings stay on your computer.`,
     `すべての変換はお使いのPC上で行われ、ファイルがアップロードされることはありません。インターネットは追加エンジンのダウンロードと更新の確認にしか使わないので、機密文書、写真、録音がPCの外に出ることはありません。`],
   [`Which file formats does Filee support?`, `Fileeはどのファイル形式に対応していますか？`],
-  [`Filee reads {formatTotal} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
-    `Fileeは{categoryCount}カテゴリー、{formatTotal}種類のファイル形式を読み込めます：{categoryList}。そのうち{builtinTotal}種類はインストール後すぐに使え、それ以外は無料の追加エンジンを使います。すべての形式とその変換先は、形式カタログで確認できます。`],
+  [`Filee reads {formatCount} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
+    `Fileeは{categoryCount}カテゴリー、{formatCount}種類のファイル形式を読み込めます：{categoryList}。そのうち{builtinTotal}種類はインストール後すぐに使え、それ以外は無料の追加エンジンを使います。すべての形式とその変換先は、形式カタログで確認できます。`],
   [`Do I need Microsoft Office, Hancom Office or LibreOffice?`,
     `Microsoft Office、Hancom Office、LibreOfficeは必要ですか？`],
   [`No. Word, Excel and PowerPoint files (DOCX, XLSX, XLS, CSV, PPTX) and Korean HWP/HWPX documents are converted by engines built into Filee. Filee doesn't use Office or Hancom Office even when they are installed; LibreOffice is only an optional in-app download for older formats such as DOC, PPT, ODT and RTF. Text that needs shaping (Arabic, Hebrew, Indic scripts, Thai and others) is the exception: DOCX, TXT, Markdown, HTML, XLSX, PPTX and HWPX files with it go to PDF and images through the optional LibreOffice engine. Without LibreOffice, that file fails with a message naming the script instead of becoming a broken PDF.`,

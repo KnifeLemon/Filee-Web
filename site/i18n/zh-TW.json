@@ -29,7 +29,7 @@
     "download": "選擇下載版本",
     "downloadNote": "Windows 10/11 · Linux · macOS 預覽版 · 免費",
     "sponsored": "贊助商",
-    "formats": "瀏覽全部 {formatTotal} 種格式"
+    "formats": "瀏覽全部 {formatCount} 種格式"
   },
   "demo": {
     "label": "在這裡試試看",
@@ -126,7 +126,7 @@
     "title": "轉換器該有的都有，不該有的一概沒有",
     "items": [
       { "icon": "donut", "title": "游標旁的格式圓環", "text": "格式就出現在你所在的位置，不必開啟應用程式視窗。可以用修飾鍵、滑鼠按鍵、長按手勢或鍵盤快速鍵開啟。一格還能放一組預設。" },
-      { "icon": "stack", "title": "{formatTotal} 種格式，一個手勢", "text": "圖片、PDF、Word、Excel、PowerPoint、HWP、電子書、影片、音訊、字幕、資料檔、3D 模型、地圖、壓縮檔、CAD 圖紙和字型。Filee 會自動規劃格式之間的轉換路線。" },
+      { "icon": "stack", "title": "{formatCount} 種格式，一個手勢", "text": "圖片、PDF、Word、Excel、PowerPoint、HWP、電子書、影片、音訊、字幕、資料檔、3D 模型、地圖、壓縮檔、CAD 圖紙和字型。Filee 會自動規劃格式之間的轉換路線。" },
       { "icon": "document", "title": "不需要 Office", "text": "Word、Excel 和 PowerPoint 檔案不需要 Microsoft Office 或 LibreOffice，HWP 也不需要 Hancom Office 就能轉換。即使電腦裝了 Office 或 Hancom Office，Filee 也不會使用。" },
       { "icon": "doors", "title": "批次轉換", "text": "1 個檔案或 100 個都行。平行轉換，某個檔案失敗也不會中斷其他檔案，還能用預設把全部合併成一個 PDF 或一個 ZIP。" },
       { "icon": "lock", "title": "100% 在你的電腦上", "text": "不上傳任何檔案。Filee 離線運作，私人文件、照片和錄音都不會離開你的電腦。" },
@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{categoryCount} 大類，{formatTotal} 種格式",
+    "title": "{categoryCount} 大類，{formatCount} 種格式",
     "lead": "Filee 會自動找出格式之間的最佳路線，例如 HWPX → PDF → PNG，每一步都使用最擅長的引擎。",
     "count": "{n} 種格式",
     "popular": "熱門轉換",
-    "catalog": "在格式目錄中查看全部 {formatTotal} 種格式"
+    "catalog": "在格式目錄中查看全部 {formatCount} 種格式"
   },
   "hwp": {
     "eyebrow": "給 HWP 使用者",
@@ -172,7 +172,7 @@
       ["版本", "{version}"],
       ["平台", "Windows 10/11 x64/ARM64 · Linux x64/ARM64（Ubuntu 22.04 以上） · macOS 13 以上（預覽版）"],
       ["離線使用", "可以，檔案不會離開你的電腦"],
-      ["支援格式", "{categoryCount} 大類共 {formatTotal} 種"],
+      ["支援格式", "{categoryCount} 大類共 {formatCount} 種"],
       ["內建", "{builtinTotal} 種格式，不需另外安裝"],
       ["可選引擎", "{engineNames}"],
       ["命令列", "filee convert 和 filee watch，由安裝程式加入 PATH"],
@@ -259,11 +259,11 @@
     "batch": "批次"
   },
   "catalog": {
-    "title": "支援的檔案格式一覽：{formatTotal} 種格式 | Filee 檔案轉換器",
-    "description": "Filee 支援的全部 {formatTotal} 種格式：圖片、PDF、文件、HWP、影片、音訊、字幕、資料、3D、地圖、電子書、壓縮檔、CAD 和字型，以及各自能轉成什麼。",
+    "title": "支援的檔案格式一覽：{formatCount} 種格式 | Filee 檔案轉換器",
+    "description": "Filee 支援的全部 {formatCount} 種格式：圖片、PDF、文件、HWP、影片、音訊、字幕、資料、3D、地圖、電子書、壓縮檔、CAD 和字型，以及各自能轉成什麼。",
     "crumb": "格式目錄",
     "h1": "格式目錄",
-    "lead": "{categoryCount} 大類，共 {formatTotal} 種格式。其中 {builtinTotal} 種安裝後即可使用，其餘使用免費的可選引擎，只在需要時由 Filee 下載。",
+    "lead": "{categoryCount} 大類，共 {formatCount} 種格式。其中 {builtinTotal} 種安裝後即可使用，其餘使用免費的可選引擎，只在需要時由 Filee 下載。",
     "stats": { "formats": "格式", "categories": "大類", "builtin": "內建", "guides": "轉換指南" },
     "jump": "分類",
     "legendBuiltIn": "內建：安裝後即可使用。內建引擎包括",
@@ -274,7 +274,7 @@
     "engine": "引擎",
     "guides": "逐步轉換指南",
     "ctaTitle": "所有格式，一個手勢",
-    "ctaText": "下載適用於 Windows 10/11 的 Filee，免費離線轉換 {formatTotal} 種格式。"
+    "ctaText": "下載適用於 Windows 10/11 的 Filee，免費離線轉換 {formatCount} 種格式。"
   },
   "convert": {
     "title": "{from} 轉 {to}：免費離線批次轉換 | Filee",
@@ -310,7 +310,7 @@
     "sameTarget": "其他格式轉 {to}",
     "sameCategory": "更多{category}轉換指南",
     "ctaTitle": "免費把 {from} 轉換為 {to}",
-    "ctaText": "Filee 是適用於 Windows 10 和 11 的免費開放原始碼檔案轉換器，離線運作，拖放一次即可轉換 {formatTotal} 種格式。"
+    "ctaText": "Filee 是適用於 Windows 10 和 11 的免費開放原始碼檔案轉換器，離線運作，拖放一次即可轉換 {formatCount} 種格式。"
   },
   "auto": {
     "eyebrow": "自動化",

@@ -229,6 +229,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF هو المعيار المعتمد لمشاركة المستندات التي يجب أن تبدو متطابقة في كل مكان. خطوطه وتخطيطه وصوره ثابتة، ويُفتح على أي جهاز. وهذا أيضًا ما يجعل تحرير ملفات PDF صعبًا.`],
   [`one page`, `صفحة واحدة`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `يصبح كل جدول ورقة مستقلة، ويُترك النص خارج الجداول`],
 
   // Documents
   [`Documents`, `المستندات`],
@@ -353,6 +354,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI حاوية فيديو من Microsoft تعود إلى تسعينيات القرن الماضي. ولا تزال كاميرات الفيديو والكاميرات القديمة والأرشيفات تحتوي على ملفات AVI، وهي غالبًا كبيرة الحجم وضعيفة الدعم على الهواتف.`],
   [`one still frame or every frame`, `إطار ثابت واحد أو كل الإطارات`],
+  [`DVD-Video disc images without copy protection`, `صور أقراص DVD-Video غير المحمية من النسخ`],
 
   // Audio
   [`Audio`, `الصوت`],
@@ -389,6 +391,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `ترجمة SAMI \u200F(SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI \u200F(\u200E.smi) صيغة ترجمة من Microsoft شبيهة بـ HTML. ولا تزال صيغة الترجمة الكلاسيكية في كوريا، وغالبًا ما تُحفظ بترميز CP949 القديم الذي تعرضه المشغلات الحديثة نصًا مشوّهًا.`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `يُتعرّف على النص في الصور باستخدام Tesseract، أو Apple Vision على Mac`],
 
   // Archives
   [`Archives`, `الأرشيفات`],
@@ -646,8 +649,8 @@ export default dictionary([
     `تجري كل عملية تحويل على حاسوبك، ولا تُرفع الملفات أبدًا. لا يُستخدم الإنترنت إلا لتنزيل محرك اختياري أو للتحقق من التحديثات، فتبقى المستندات السرية والصور والتسجيلات على جهازك.`],
   [`Which file formats does Filee support?`,
     `ما صيغ الملفات التي يدعمها Filee؟`],
-  [`Filee reads {formatTotal} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
-    `يقرأ Filee {formatTotal} صيغة ملفات موزعة على {categoryCount} فئة: {categoryList}. يعمل {builtinTotal} منها فور التثبيت، وتستخدم البقية محركًا اختياريًا مجانيًا. ويسرد دليل الصيغ كل صيغة وما يمكن تحويلها إليه.`],
+  [`Filee reads {formatCount} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
+    `يقرأ Filee {formatCount} صيغة ملفات موزعة على {categoryCount} فئة: {categoryList}. يعمل {builtinTotal} منها فور التثبيت، وتستخدم البقية محركًا اختياريًا مجانيًا. ويسرد دليل الصيغ كل صيغة وما يمكن تحويلها إليه.`],
   [`Do I need Microsoft Office, Hancom Office or LibreOffice?`,
     `هل أحتاج إلى Microsoft Office أو Hancom Office أو LibreOffice؟`],
   [`No. Word, Excel and PowerPoint files (DOCX, XLSX, XLS, CSV, PPTX) and Korean HWP/HWPX documents are converted by engines built into Filee. Filee doesn't use Office or Hancom Office even when they are installed; LibreOffice is only an optional in-app download for older formats such as DOC, PPT, ODT and RTF. Text that needs shaping (Arabic, Hebrew, Indic scripts, Thai and others) is the exception: DOCX, TXT, Markdown, HTML, XLSX, PPTX and HWPX files with it go to PDF and images through the optional LibreOffice engine. Without LibreOffice, that file fails with a message naming the script instead of becoming a broken PDF.`,

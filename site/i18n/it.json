@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal} formati in {categoryCount} categorie",
+    "title": "{formatCount} formati in {categoryCount} categorie",
     "lead": "Filee trova da solo il percorso migliore tra i formati, per esempio HWPX → PDF → PNG, e usa il motore che fa meglio ogni passaggio.",
     "count": "{n|one:# formato|other:# formati}",
     "popular": "Conversioni più usate",
-    "catalog": "Vedi tutti i {formatTotal} formati nel catalogo"
+    "catalog": "Vedi tutti i {formatCount} formati nel catalogo"
   },
   "hwp": {
     "eyebrow": "Per chi usa HWP",
@@ -172,7 +172,7 @@
       ["Versione", "{version}"],
       ["Piattaforma", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (anteprima)"],
       ["Funziona offline", "Sì, i file non lasciano mai il tuo PC"],
-      ["Formati", "{formatTotal} in {categoryCount} categorie"],
+      ["Formati", "{formatCount} in {categoryCount} categorie"],
       ["Integrati", "{builtinTotal} formati, senza installare altro"],
       ["Motori facoltativi", "{engineNames}"],
       ["Riga di comando", "filee convert e filee watch, aggiunti al PATH dall'installazione"],
@@ -259,11 +259,11 @@
     "batch": "In blocco"
   },
   "catalog": {
-    "title": "Formati supportati: {formatTotal} formati in {categoryCount} categorie | Filee",
-    "description": "Tutti i {formatTotal} formati che Filee converte: immagini, PDF, documenti, HWP, video, audio, sottotitoli, dati, 3D, mappe, e-book, archivi, CAD e font.",
+    "title": "Formati supportati: {formatCount} formati in {categoryCount} categorie | Filee",
+    "description": "Tutti i {formatCount} formati che Filee converte: immagini, PDF, documenti, HWP, video, audio, sottotitoli, dati, 3D, mappe, e-book, archivi, CAD e font.",
     "crumb": "Formati",
     "h1": "Catalogo dei formati",
-    "lead": "{formatTotal} formati in {categoryCount} categorie. {builtinTotal} funzionano subito dopo l'installazione; gli altri usano un motore facoltativo gratuito che Filee scarica solo quando ti serve.",
+    "lead": "{formatCount} formati in {categoryCount} categorie. {builtinTotal} funzionano subito dopo l'installazione; gli altri usano un motore facoltativo gratuito che Filee scarica solo quando ti serve.",
     "stats": { "formats": "formati", "categories": "categorie", "builtin": "integrati", "guides": "guide passo passo" },
     "jump": "Categorie",
     "legendBuiltIn": "Integrato: funziona subito dopo l'installazione. Tra i motori integrati ci sono",
