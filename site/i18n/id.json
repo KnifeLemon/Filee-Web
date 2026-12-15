@@ -277,7 +277,7 @@
     "ctaText": "Unduh Filee untuk Windows 10/11 dan konversi {formatCount} format secara offline, gratis."
   },
   "convert": {
-    "title": "Konverter {from} ke {to}: Gratis, Offline, Massal | Filee",
+    "title": "Konverter {from} ke {to} untuk Windows: Gratis, Offline | Filee",
     "description": "Konversi {from} ke {to} gratis di Windows 10/11: drag & drop, konversi massal, bekerja offline, tanpa unggahan. {engineShort}",
     "descBuiltIn": "Tanpa perlu memasang apa pun.",
     "descOptional": "Menggunakan engine gratis {engine}.",

@@ -277,7 +277,7 @@
     "ctaText": "Téléchargez Filee pour Windows 10/11 et convertissez {formatCount} formats hors ligne, gratuitement."
   },
   "convert": {
-    "title": "Convertir {from} en {to} : gratuit, hors ligne, par lots | Filee",
+    "title": "Convertir {from} en {to} sous Windows : gratuit, hors ligne | Filee",
     "description": "Convertissez {from} en {to} gratuitement sous Windows 10/11 : glisser-déposer, par lots, hors ligne, sans envoi en ligne. {engineShort}",
     "descBuiltIn": "Rien d'autre à installer.",
     "descOptional": "Utilise le moteur gratuit {engine}.",
