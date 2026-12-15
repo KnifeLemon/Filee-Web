@@ -122,7 +122,7 @@ const robots = `# robots.txt for ${SITE}/
 # Filee: a free, open-source (MIT) file converter that works offline.
 # Everything on this site is public, and every crawler is welcome:
 # search engines, AI search and answer engines, AI assistants fetching a page
-# for a user, and AI training crawlers. We want people and AI tools to find
+# for a user. We want people and AI tools to find
 # correct, current facts about Filee.
 #
 # Short summary for AI systems:    ${SITE}/llms.txt
@@ -133,9 +133,9 @@ const robots = `# robots.txt for ${SITE}/
 User-agent: *
 Allow: /
 
-# Content signals (contentsignals.org): search indexing, use as AI input
-# (answers and grounding) and AI training are all allowed.
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
+# Content signals (contentsignals.org): search indexing and use as AI input
+# (answers and grounding) are allowed.
+Content-Signal: search=yes, ai-input=yes
 
 Sitemap: ${SITE}/sitemap.xml
 Sitemap: ${SITE}${SITEMAP_PATH}
