@@ -523,11 +523,18 @@ kbd { display: inline-block; padding: 2px 8px; border-radius: 7px; font: 700 13p
   border: 1px solid #d6295a; border-radius: 7px; background: #fff; color: #d6295a; transition: background-color 0.2s; }
 .footer-instagram:hover { background: #fdeef3; }
 .footer-instagram svg { width: 24px; height: 24px; }
+/* The same square for YouTube, in its brand red. */
+.footer-youtube { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px;
+  border: 1px solid #e00000; border-radius: 7px; background: #fff; color: #e00000; transition: background-color 0.2s; }
+.footer-youtube:hover { background: #fdecec; }
+.footer-youtube svg { width: 24px; height: 24px; fill: currentColor; }
 @media (prefers-color-scheme: dark) {
   .footer-linkedin { background: #0b2238; color: #fff; }
   .footer-linkedin:hover { background: #10304f; }
   .footer-instagram { background: #3a0f1e; color: #fff; }
   .footer-instagram:hover { background: #4d1428; }
+  .footer-youtube { background: #3a0c0c; color: #fff; }
+  .footer-youtube:hover { background: #4d1212; }
 }
 .footer-col h2 { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
 .lang-hi .footer-col h2, .lang-ne .footer-col h2, .lang-bn-BD .footer-col h2, .lang-ja .footer-col h2, .lang-ko .footer-col h2, .lang-zh-CN .footer-col h2, .lang-zh-TW .footer-col h2 { letter-spacing: 0; }

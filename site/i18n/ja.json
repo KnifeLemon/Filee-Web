@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{categoryCount}カテゴリー、{formatTotal}種類の形式",
+    "title": "{categoryCount}カテゴリー、{formatCount}種類の形式",
     "lead": "Fileeは、たとえばHWPX → PDF → PNGのように形式間の最適な経路を自動で見つけ、各ステップを最も得意なエンジンで処理します。",
     "count": "{n}形式",
     "popular": "よく使われる変換",
-    "catalog": "{formatTotal}種類の形式をすべてカタログで見る"
+    "catalog": "{formatCount}種類の形式をすべてカタログで見る"
   },
   "hwp": {
     "eyebrow": "HWPをお使いの方へ",
@@ -172,7 +172,7 @@
       ["バージョン", "{version}"],
       ["プラットフォーム", "Windows 10/11 x64/ARM64 · Linux x64/ARM64（Ubuntu 22.04以降） · macOS 13以降（プレビュー版）"],
       ["オフライン動作", "対応。ファイルがPCの外に出ることはありません"],
-      ["対応形式", "{categoryCount}カテゴリー、{formatTotal}種類"],
+      ["対応形式", "{categoryCount}カテゴリー、{formatCount}種類"],
       ["内蔵", "{builtinTotal}種類の形式は追加インストール不要"],
       ["追加エンジン", "{engineNames}"],
       ["コマンドライン", "filee convert、filee watch（セットアップ時にPATHへ追加）"],
@@ -259,11 +259,11 @@
     "batch": "一括変換"
   },
   "catalog": {
-    "title": "対応ファイル形式一覧：{formatTotal}種類・{categoryCount}カテゴリー | Filee",
-    "description": "Fileeが変換できる全{formatTotal}種類の形式：画像、PDF、文書、HWP、動画、音声、字幕、データ、3D、地理空間データ、電子書籍、アーカイブ、CAD、フォントと、それぞれの変換先。",
+    "title": "対応ファイル形式一覧：{formatCount}種類・{categoryCount}カテゴリー | Filee",
+    "description": "Fileeが変換できる全{formatCount}種類の形式：画像、PDF、文書、HWP、動画、音声、字幕、データ、3D、地理空間データ、電子書籍、アーカイブ、CAD、フォントと、それぞれの変換先。",
     "crumb": "対応形式",
     "h1": "対応形式カタログ",
-    "lead": "{categoryCount}カテゴリー、{formatTotal}種類の形式に対応しています。そのうち{builtinTotal}種類はインストール後すぐに使え、残りは必要なときだけFileeがダウンロードする無料の追加エンジンを使います。",
+    "lead": "{categoryCount}カテゴリー、{formatCount}種類の形式に対応しています。そのうち{builtinTotal}種類はインストール後すぐに使え、残りは必要なときだけFileeがダウンロードする無料の追加エンジンを使います。",
     "stats": { "formats": "形式", "categories": "カテゴリー", "builtin": "内蔵", "guides": "変換ガイド" },
     "jump": "カテゴリー",
     "legendBuiltIn": "内蔵：インストール後すぐに使えます。主な内蔵エンジン：",
@@ -277,7 +277,7 @@
     "ctaText": "Windows 10/11用のFileeをダウンロードして、{formatCount}種類の形式を無料・オフラインで変換しましょう。"
   },
   "convert": {
-    "title": "{from}を{to}に変換：無料・オフライン・一括変換 | Filee",
+    "title": "{from}を{to}に変換：Windows用・無料 | Filee",
     "description": "Windows 10/11で{from}を{to}に無料で変換。ドラッグ＆ドロップで一括変換でき、オフラインで動作するのでアップロードも不要です。{engineShort}",
     "descBuiltIn": "追加のインストールは不要です。",
     "descOptional": "無料の{engine}エンジンを使用します。",
@@ -313,7 +313,7 @@
     "ctaText": "Fileeは、Windows 10/11向けの無料・オープンソースのファイル変換ソフトです。オフラインで動作し、{formatCount}種類の形式を1回のドラッグ＆ドロップで変換します。",
     "faqTitle": "{from}から{to}への変換：よくある質問",
     "faq": [
-      { "q": "ファイルをアップロードせずに{from}を{to}に変換できますか？", "a": "はい。Filee は自分の PC 上で{from}を{to}に変換するので、ファイルはアップロードされません。オンライン変換サイトは、まずすべてのファイルを自社のサーバーに送ります。" },
+      { "q": "ファイルをアップロードせずに{from}を{to}に変換できますか？", "a": "はい。Filee は自分の PC 上で{from}を{to}に変換するので、ファイルはアップロードされません。オンライン変換サイトの多くは、まずファイルを自社のサーバーに送ります。" },
       { "q": "Filee で{from}を{to}に変換するのは無料ですか？", "a": "はい。Filee は MIT ライセンスの無料オープンソースソフトです。広告・透かし・アカウントはなく、ファイル数やサイズの独自の制限もありません。" },
       { "q": "ほかに何かインストールする必要はありますか？", "builtIn": "いいえ。{from}から{to}への変換は Filee に内蔵されたエンジンで行うので、インストール直後から使えます。", "optional": "無料のエンジン {engine} だけです。初めて{from}を{to}に変換するときに Filee が専用フォルダーへのダウンロードを提案し、その後はオフラインで変換できます。" },
       { "q": "たくさんの{from}ファイルを一度に{to}に変換できますか？", "a": "はい。{from}ファイルを好きなだけ選び、{to}に一度ドロップするだけです。Filee は並列で変換し、失敗したファイルがあってもほかの変換は止まりません。" },

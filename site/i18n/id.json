@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal} format dalam {categoryCount} kategori",
+    "title": "{formatCount} format dalam {categoryCount} kategori",
     "lead": "Filee menemukan jalur terbaik antarformat secara otomatis, misalnya HWPX → PDF → PNG, dan menggunakan engine yang paling baik untuk setiap langkahnya.",
     "count": "{n|other:# format}",
     "popular": "Konversi populer",
-    "catalog": "Lihat semua {formatTotal} format di katalog"
+    "catalog": "Lihat semua {formatCount} format di katalog"
   },
   "hwp": {
     "eyebrow": "Untuk pengguna HWP",
@@ -172,7 +172,7 @@
       ["Versi", "{version}"],
       ["Platform", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (preview)"],
       ["Bekerja offline", "Ya, file tidak pernah meninggalkan PC Anda"],
-      ["Format", "{formatTotal} dalam {categoryCount} kategori"],
+      ["Format", "{formatCount} dalam {categoryCount} kategori"],
       ["Bawaan", "{builtinTotal} format, tanpa perlu memasang apa pun"],
       ["Engine opsional", "{engineNames}"],
       ["Baris perintah", "filee convert dan filee watch, ditambahkan ke PATH oleh Setup"],
@@ -259,11 +259,11 @@
     "batch": "Massal"
   },
   "catalog": {
-    "title": "Format File yang Didukung: {formatTotal} Format dalam {categoryCount} Kategori | Filee",
-    "description": "Semua {formatTotal} format yang dikonversi Filee: gambar, PDF, dokumen, HWP, video, audio, subtitle, data, 3D, peta, e-book, arsip, CAD, dan font, beserta tujuannya.",
+    "title": "Format File yang Didukung: {formatCount} Format dalam {categoryCount} Kategori | Filee",
+    "description": "Semua {formatCount} format yang dikonversi Filee: gambar, PDF, dokumen, HWP, video, audio, subtitle, data, 3D, peta, e-book, arsip, CAD, dan font, beserta tujuannya.",
     "crumb": "Format",
     "h1": "Katalog format",
-    "lead": "{formatTotal} format dalam {categoryCount} kategori. {builtinTotal} di antaranya langsung berfungsi setelah instalasi; sisanya menggunakan engine opsional gratis yang hanya diunduh Filee saat Anda membutuhkannya.",
+    "lead": "{formatCount} format dalam {categoryCount} kategori. {builtinTotal} di antaranya langsung berfungsi setelah instalasi; sisanya menggunakan engine opsional gratis yang hanya diunduh Filee saat Anda membutuhkannya.",
     "stats": { "formats": "format", "categories": "kategori", "builtin": "bawaan", "guides": "panduan langkah demi langkah" },
     "jump": "Kategori",
     "legendBuiltIn": "Bawaan: langsung berfungsi setelah instalasi. Engine bawaan meliputi",
@@ -277,7 +277,7 @@
     "ctaText": "Unduh Filee untuk Windows 10/11 dan konversi {formatCount} format secara offline, gratis."
   },
   "convert": {
-    "title": "Konverter {from} ke {to}: Gratis, Offline, Massal | Filee",
+    "title": "Konverter {from} ke {to} untuk Windows: Gratis, Offline | Filee",
     "description": "Konversi {from} ke {to} gratis di Windows 10/11: drag & drop, konversi massal, bekerja offline, tanpa unggahan. {engineShort}",
     "descBuiltIn": "Tanpa perlu memasang apa pun.",
     "descOptional": "Menggunakan engine gratis {engine}.",
@@ -313,7 +313,7 @@
     "ctaText": "Filee adalah konverter file gratis dan open source untuk Windows 10 dan 11. Bekerja offline dan mengonversi {formatCount} format dengan sekali drag & drop.",
     "faqTitle": "{from} ke {to}: tanya jawab",
     "faq": [
-      { "q": "Bisakah saya mengonversi {from} ke {to} tanpa mengunggah file?", "a": "Bisa. Filee mengonversi {from} ke {to} di PC Anda sendiri, dan file tidak pernah diunggah. Konverter online mengirim setiap file ke server mereka terlebih dulu." },
+      { "q": "Bisakah saya mengonversi {from} ke {to} tanpa mengunggah file?", "a": "Bisa. Filee mengonversi {from} ke {to} di PC Anda sendiri, dan file tidak pernah diunggah. Kebanyakan konverter online mengirim file Anda ke server mereka terlebih dulu." },
       { "q": "Apakah mengonversi {from} ke {to} dengan Filee gratis?", "a": "Ya. Filee gratis dan open source dengan lisensi MIT: tanpa iklan, tanpa watermark, tanpa akun, dan tanpa batas jumlah atau ukuran file dari Filee sendiri." },
       { "q": "Apakah saya perlu memasang aplikasi lain?", "builtIn": "Tidak. Filee mengonversi {from} ke {to} dengan mesin bawaan aplikasi, jadi langsung bisa dipakai setelah dipasang.", "optional": "Hanya {engine}, mesin gratis. Saat pertama kali mengonversi {from} ke {to}, Filee menawarkan untuk mengunduhnya ke foldernya sendiri; setelah itu konversi berjalan offline." },
       { "q": "Bisakah saya mengonversi banyak file {from} ke {to} sekaligus?", "a": "Bisa. Pilih file {from} sebanyak yang Anda mau, lalu lepas sekali di {to}. Filee mengonversinya secara paralel, dan file yang gagal tidak pernah menghentikan yang lain." },

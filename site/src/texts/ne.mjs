@@ -233,6 +233,7 @@ export default dictionary([
   [`PDF is the standard for sharing documents that must look the same everywhere. Fonts, layout and images are fixed, and it opens on any device. That also makes PDFs hard to edit.`,
     `PDF जताततै एकै किसिमले देखिनुपर्ने कागजातहरू साझा गर्ने मानक हो। फन्ट, लेआउट र छविहरू स्थिर रहन्छन्, र यो जुनसुकै उपकरणमा खुल्छ। यही कारणले PDF सम्पादन गर्न पनि गाह्रो हुन्छ।`],
   [`one page`, `एउटा पृष्ठ`],
+  [`each table becomes its own sheet; text outside the tables is left out`, `हरेक तालिका आफ्नै शिट बन्छ; तालिकाबाहिरको पाठ छोडिन्छ`],
 
   // Documents
   [`Documents`, `कागजातहरू`],
@@ -357,6 +358,7 @@ export default dictionary([
   [`AVI is Microsoft's video container from the 1990s. Camcorders, older cameras and archives still hold AVI files, which are often large and poorly supported on phones.`,
     `AVI 1990 को दशकको Microsoft को भिडियो कन्टेनर हो। क्यामकर्डर, पुराना क्यामेरा र अभिलेखहरूमा अझै AVI फाइलहरू भेटिन्छन्, जुन प्रायः ठूला हुन्छन् र फोनमा राम्रोसँग चल्दैनन्।`],
   [`one still frame or every frame`, `एउटा स्थिर फ्रेम वा हरेक फ्रेम`],
+  [`DVD-Video disc images without copy protection`, `प्रतिलिपि सुरक्षा नभएका DVD-Video डिस्क इमेज`],
 
   // Audio
   [`Audio`, `अडियो`],
@@ -393,6 +395,7 @@ export default dictionary([
   [`SAMI subtitles (SMI)`, `SAMI उपशीर्षक (SMI)`],
   [`SAMI (.smi) is Microsoft's HTML-like subtitle format. It is still the classic subtitle file in Korea, often saved in the old CP949 encoding that newer players show as broken text.`,
     `SAMI (.smi) Microsoft को HTML जस्तो उपशीर्षक ढाँचा हो। कोरियामा यो अझै क्लासिक उपशीर्षक फाइल हो, जुन प्रायः पुरानो CP949 इन्कोडिङमा सुरक्षित हुन्छ र नयाँ प्लेयरहरूमा बिग्रेका अक्षरका रूपमा देखिन्छ।`],
+  [`text recognized from the pictures with Tesseract, or Apple Vision on a Mac`, `तस्बिरको पाठ Tesseract ले पहिचान गरिन्छ, Mac मा Apple Vision ले`],
 
   // Archives
   [`Archives`, `अभिलेखहरू`],
@@ -484,8 +487,14 @@ export default dictionary([
     `आधुनिक वेबसाइट र फोनका AVIF छविहरू धेरै पुराना प्रोग्राम, छवि दर्शक र अपलोड फारममा खुल्दैनन्। JPG जताततै खुल्छ, बस फाइलहरू अलि ठूला हुन्छन्।`],
   [`WebP is ideal for websites: photos get much smaller than JPG and graphics keep their transparency. The WEBP preset saves at quality 85, a good balance for the web.`,
     `WebP वेबसाइटका लागि उपयुक्त छ: फोटोहरू JPG भन्दा धेरै साना हुन्छन् र ग्राफिक्सले आफ्नो पारदर्शिता कायम राख्छन्। WEBP प्रिसेटले गुणस्तर 85 मा सुरक्षित गर्छ, जुन वेबका लागि राम्रो सन्तुलन हो।`],
+  [`WebP is the picture format of fast websites: a photo saved as WebP is usually noticeably smaller than the same JPG at similar quality. The WEBP preset saves at quality 85, a good balance for the web.`,
+    `WebP छिटो वेबसाइटहरूको तस्बिर ढाँचा हो: उस्तै गुणस्तरमा WebP मा सेभ गरिएको फोटो प्रायः उही JPG भन्दा निकै सानो हुन्छ। WEBP प्रिसेटले ८५ गुणस्तरमा सेभ गर्छ, जुन वेबका लागि राम्रो सन्तुलन हो।`],
   [`Scanned pages, receipts and photos of documents often have to be sent as one PDF. Drop the images on the merge preset to get a single PDF, or on PDF to get one PDF per image. By default each page takes the size of its image.`,
     `स्क्यान गरिएका पृष्ठ, रसिद र कागजातका फोटोहरू प्रायः एउटै PDF का रूपमा पठाउनुपर्छ। एउटै PDF पाउन छविहरूलाई “PDF मर्ज गर्नुहोस्” प्रिसेटमा छाड्नुहोस्, वा हरेक छविको छुट्टै PDF पाउन PDF मा। पूर्वनिर्धारित रूपमा हरेक पृष्ठले आफ्नो छविकै आकार लिन्छ।`],
+  [`Send iPhone photos of documents, receipts or forms as a PDF anyone can open. Drop the HEIC photos on the merge preset to get one PDF, or on PDF to get one PDF per photo.`,
+    `iPhone ले खिचेका कागजात, रसिद वा फारमका फोटो जसले पनि खोल्न सक्ने PDF का रूपमा पठाउनुहोस्। एउटै PDF का लागि HEIC फोटोहरू मर्ज प्रिसेटमा छोड्नुहोस्, वा हरेक फोटोको छुट्टै PDF का लागि PDF मा।`],
+  [`Screenshots, scans and diagrams saved as PNG become PDF pages that print and attach cleanly. The merge preset puts many PNG files into one PDF, in the order you choose.`,
+    `PNG मा सेभ गरिएका स्क्रिनसट, स्क्यान र रेखाचित्रहरू सजिलै प्रिन्ट र संलग्न गर्न मिल्ने PDF पृष्ठ बन्छन्। मर्ज प्रिसेटले धेरै PNG फाइलहरूलाई तपाईंले रोजेको क्रममा एउटै PDF मा राख्छ।`],
   [`One ICO covers everything Windows needs for desktop, Explorer and taskbar icons, and it works as a website favicon too. Start from a square PNG of at least 256×256 px for the sharpest result.`,
     `एउटा ICO मा Windows लाई डेस्कटप, Explorer र टास्कबार आइकनका लागि चाहिने सबै कुरा हुन्छ, र यसले वेबसाइटको फेभिकनका रूपमा पनि काम गर्छ। सबैभन्दा स्पष्ट परिणामका लागि कम्तीमा 256×256 px को वर्गाकार PNG बाट सुरु गर्नुहोस्।`],
   [`Making a Mac app icon on Windows usually needs extra tools; Filee turns a PNG into an ICNS file directly. Use a square 1024×1024 px PNG so the Retina sizes stay sharp.`,
@@ -502,6 +511,8 @@ export default dictionary([
   // Conversion guides: vector
   [`Many apps, slide decks and upload forms don't accept SVG. Filee renders the vector drawing to a PNG with transparency; compressed SVGZ files work too.`,
     `धेरै एप, स्लाइड डेक र अपलोड फारमले SVG स्वीकार गर्दैनन्। Filee ले भेक्टर रेखाचित्रलाई पारदर्शितासहितको PNG मा रेन्डर गर्छ; सङ्कुचित SVGZ फाइलहरू पनि चल्छन्।`],
+  [`Some upload forms, shops and older programs take only JPG. Filee renders the SVG drawing to a JPG at the quality you choose; JPG has no transparency, so transparent areas turn white.`,
+    `केही अपलोड फारम, पसल र पुराना प्रोग्रामले JPG मात्र लिन्छन्। Filee ले SVG चित्रलाई तपाईंले रोजेको गुणस्तरमा JPG बनाउँछ; JPG मा पारदर्शिता हुँदैन, त्यसैले पारदर्शी भाग सेतो हुन्छ।`],
   [`SVG to PDF stays vector: lines and text remain sharp at any zoom and in print, and the file stays small. Handy for sending logos and diagrams to a print shop or putting them into documents.`,
     `SVG बाट बनेको PDF भेक्टर नै रहन्छ: रेखा र पाठ जुनसुकै जुममा र छापामा स्पष्ट रहन्छन्, र फाइल सानो रहन्छ। लोगो र डायग्राम छापाखानामा पठाउन वा कागजातमा राख्न उपयोगी।`],
   [`EPS can only be displayed by a PostScript interpreter; Filee uses Ghostscript for that. The PDF keeps the vector artwork, so it opens anywhere and still prints sharply. PostScript (.ps) files work the same way.`,
@@ -514,6 +525,8 @@ export default dictionary([
     `PNG ले JPG का विकृति बिना पाठ र रेखाहरू स्पष्ट राख्छ, जुन स्लाइड, डायग्राम, सङ्गीतका नोटेसन र तपाईंले टिप्पणी लेख्न वा प्रस्तुतीकरणमा राख्न चाहेका पृष्ठहरूका लागि उपयुक्त छ।`],
   [`Filee turns the PDF into a Word document with real paragraphs instead of page pictures, so you can fix typos or reuse the text. Complex layouts may need touch-ups, and a scanned PDF that only contains page images has no text to extract.`,
     `Filee ले PDF लाई पृष्ठका तस्बिरको सट्टा वास्तविक अनुच्छेदसहितको Word कागजातमा बदल्छ, ताकि तपाईं टाइपो सच्याउन वा पाठ फेरि प्रयोग गर्न सक्नुहोस्। जटिल लेआउटमा थोरै सुधार चाहिन सक्छ, र पृष्ठका छवि मात्र भएको स्क्यान गरिएको PDF मा निकाल्ने पाठ हुँदैन।`],
+  [`Get the plain text of a PDF to search it, quote it or paste it into another tool, without the layout. A scanned PDF holds only pictures of text: make it searchable with text recognition (OCR) first.`,
+    `लेआउटबिना PDF को सादा पाठ निकाल्नुहोस्, ताकि खोज्न, उद्धरण दिन वा अर्को उपकरणमा टाँस्न सकियोस्। स्क्यान गरिएको PDF मा पाठका तस्बिर मात्र हुन्छन्: पहिले पाठ पहिचान (OCR) ले यसलाई खोज्न मिल्ने बनाउनुहोस्।`],
   [`Filee goes PDF → Word → EPUB on its own, so the text reflows to fit a phone or an e-reader screen. It works best with PDFs that have real text in them. Headings come through as plain paragraphs, and scanned pages have no text to convert.`,
     `Filee आफैं PDF → Word → EPUB को बाटो लिन्छ, त्यसैले पाठ फोन वा इ-रिडरको स्क्रिनमा मिल्ने गरी मिलिन्छ। वास्तविक पाठ भएका PDF सँग यसले सबैभन्दा राम्रो काम गर्छ। शीर्षकहरू सादा अनुच्छेदका रूपमा आउँछन्, र स्क्यान गरिएका पृष्ठहरूमा रूपान्तरण गर्ने पाठ हुँदैन।`],
   [`Filee takes the text of the PDF into a Word document, writes it as HWPX and then saves that as HWP, all with built-in engines. It works for PDFs with real text in them. Complex layouts may need touch-ups, and scanned pages have no text to take out.`,
@@ -582,6 +595,8 @@ export default dictionary([
   // Conversion guides: e-books
   [`A PDF keeps a fixed page layout, which is handy for printing an e-book, reading it on a PC or sending it to a device without an EPUB reader.`,
     `PDF ले पृष्ठको लेआउट स्थिर राख्छ, जुन इ-पुस्तक छाप्न, PC मा पढ्न वा EPUB रिडर नभएको उपकरणमा पठाउन उपयोगी हुन्छ।`],
+  [`Open the text of an e-book in Word to edit it, comment on it or reuse a chapter, for example for a translation or a study guide.`,
+    `ई-पुस्तकको पाठ Word मा खोलेर सम्पादन गर्नुहोस्, टिप्पणी थप्नुहोस् वा कुनै अध्याय फेरि प्रयोग गर्नुहोस्, जस्तै अनुवाद वा अध्ययन सामग्रीका लागि।`],
   [`Move an old Kindle/Mobipocket library to EPUB so it opens in Apple Books, Google Play Books, Kobo and most reader apps. This direction is built in, so Calibre isn't needed.`,
     `पुरानो Kindle/Mobipocket पुस्तकालयलाई EPUB मा सार्नुहोस्, ताकि त्यो Apple Books, Google Play Books, Kobo र धेरैजसो रिडर एपमा खुलोस्। यो दिशा निर्मित छ, त्यसैले Calibre चाहिँदैन।`],
   [`The e-book tool Calibre writes the MOBI and AZW3 files. Current Kindles also accept EPUB through Send to Kindle, so MOBI is mainly useful for older Kindle devices and apps.`,
@@ -590,6 +605,8 @@ export default dictionary([
   // Conversion guides: video
   [`Save the soundtrack of a lecture, concert or interview as an MP3 that plays everywhere: in the car, on an old player or in a transcription tool.`,
     `लेक्चर, कन्सर्ट वा अन्तर्वार्ताको आवाजलाई जताततै चल्ने MP3 का रूपमा सुरक्षित गर्नुहोस्: कारमा, पुरानो प्लेयरमा वा ट्रान्सक्रिप्सन उपकरणमा।`],
+  [`WebM files saved from the web often hold a talk, a song or a podcast. Saving only the sound as MP3 gives a small file that plays in any player, car or phone.`,
+    `वेबबाट सेभ गरिएका WebM फाइलमा प्रायः प्रवचन, गीत वा पोडकास्ट हुन्छ। आवाज मात्र MP3 मा सेभ गर्दा जुनसुकै प्लेयर, गाडी वा फोनमा बज्ने सानो फाइल बन्छ।`],
   [`iPhone and Mac videos are MOV files. As MP4 they play on Android phones, smart TVs, older Windows apps and upload forms that reject MOV. The video and sound usually fit MP4 as they are, so Filee only rewraps them: no quality lost, HDR kept, done in seconds. The MP4 720p preset shrinks 4K clips for sharing.`,
     `iPhone र Mac का भिडियोहरू MOV फाइल हुन्। MP4 मा ती Android फोन, स्मार्ट टिभी, पुराना Windows एप र MOV अस्वीकार गर्ने अपलोड फारममा चल्छन्। भिडियो र ध्वनि प्रायः MP4 मा जस्ताको तस्तै अटाउँछन्, त्यसैले Filee ले तिनलाई केवल पुन: र्‍याप गर्छ: गुणस्तर घट्दैन, HDR कायम रहन्छ, सेकेन्डमै सकिन्छ। MP4 720p प्रिसेटले 4K क्लिपहरूलाई साझा गर्नका लागि सानो बनाउँछ।`],
   [`MKV recordings, for example from OBS, often won't import into video editors or play on TVs, while MP4 is accepted almost everywhere. The conversion runs locally, so long recordings never have to be uploaded.`,
@@ -598,6 +615,10 @@ export default dictionary([
     `स्क्रिन रेकर्डिङ र ब्राउजरबाट सुरक्षित गरिएका भिडियोहरू प्रायः WebM हुन्छन्, जसलाई धेरै भिडियो सम्पादक, पुराना प्लेयर र मेसेजिङ एपले राम्रोसँग चलाउन सक्दैनन्। MP4 लगभग जताततै चल्छ, र क्लिपहरूको पूरै ब्याच एकै पटक रूपान्तरण हुन्छ।`],
   [`Turn a short clip into an animated GIF for chats, documentation or bug reports. Keep it short: GIF stores every frame as a 256-colour image, so long or high-resolution videos make very large files.`,
     `च्याट, कागजातीकरण वा बग रिपोर्टका लागि छोटो क्लिपलाई एनिमेटेड GIF मा बदल्नुहोस्। यसलाई छोटो राख्नुहोस्: GIF ले हरेक फ्रेमलाई 256 रङको छविका रूपमा राख्छ, त्यसैले लामा वा उच्च रिजोल्युसनका भिडियोबाट धेरै ठूला फाइल बन्छन्।`],
+  [`An animated GIF saved as MP4 is usually far smaller and plays smoothly in chats, slides and video editors. Every frame of the animation is kept.`,
+    `एनिमेटेड GIF लाई MP4 मा सेभ गर्दा प्रायः निकै सानो हुन्छ र च्याट, स्लाइड तथा भिडियो सम्पादकमा सहज रूपमा चल्छ। एनिमेसनका सबै फ्रेम रहन्छन्।`],
+  [`Turn an iPhone video or a Mac screen recording into a GIF for a chat, a how-to or a bug report. The built-in GIF preset makes 12 frames per second at most 480 pixels wide, which keeps the file small.`,
+    `iPhone को भिडियो वा Mac को स्क्रिन रेकर्डिङलाई च्याट, कसरी गर्ने गाइड वा बग रिपोर्टका लागि GIF बनाउनुहोस्। बिल्ट-इन GIF प्रिसेटले प्रति सेकेन्ड १२ फ्रेम र बढीमा ४८० पिक्सेल चौडाइ राख्छ, त्यसैले फाइल सानो रहन्छ।`],
   [`A video dropped on JPG gives one still picture. To pick a thumbnail or go through a clip frame by frame, use the Extract frames (JPG) preset: the pictures land in a folder next to the video, every frame or every Nth. A video that would give more than 100,000 pictures or fill the disk is refused before it starts.`,
     `JPG मा छाडिएको भिडियोले एउटा स्थिर तस्बिर दिन्छ। थम्बनेल छान्न वा क्लिपलाई फ्रेम-फ्रेम हेर्न “फ्रेमहरू निकाल्नुहोस् (JPG)” प्रिसेट प्रयोग गर्नुहोस्: तस्बिरहरू भिडियोको छेउमा एउटा फोल्डरमा आउँछन्, हरेक फ्रेम वा हरेक N-औं फ्रेम। 1,00,000 भन्दा बढी तस्बिर बन्ने वा डिस्क भरिने भिडियोलाई सुरु हुनुअघि नै रोकिन्छ।`],
   [`AVI files from old camcorders and cameras are large and often use codecs that phones and TVs no longer play. An MP4 with modern compression is usually much smaller and plays everywhere.`,
@@ -606,6 +627,8 @@ export default dictionary([
   // Conversion guides: audio
   [`A WAV recording takes about 10 MB per minute; as MP3 it needs a fraction of that and still plays on every device.`,
     `WAV रेकर्डिङले प्रति मिनेट करिब 10 MB लिन्छ; MP3 मा त्यसको सानो अंश मात्र लाग्छ र यो अझै हरेक उपकरणमा चल्छ।`],
+  [`Some audio editors, samplers and phone systems want uncompressed WAV. Converting doesn't bring back quality the MP3 already lost, and the WAV file is about ten times larger.`,
+    `केही अडियो सम्पादक, स्याम्पलर र फोन प्रणालीलाई कम्प्रेस नगरिएको WAV चाहिन्छ। रूपान्तरणले MP3 मा गुमेको गुणस्तर फर्काउँदैन, र WAV फाइल करिब दस गुणा ठूलो हुन्छ।`],
   [`Keep your lossless FLAC library at home and put MP3 copies on the phone, a USB stick for the car or an older player that doesn't play FLAC. Whole albums convert in one go.`,
     `आफ्नो लसलेस FLAC सङ्ग्रह घरमै राख्नुहोस् र MP3 प्रतिलिपिहरू फोनमा, कारका लागि USB स्टिकमा वा FLAC नचलाउने पुरानो प्लेयरमा राख्नुहोस्। पूरै एल्बम एकै पटक रूपान्तरण हुन्छन्।`],
   [`iPhone voice memos, DRM-free iTunes downloads and many recorders produce M4A. MP3 is accepted by every player, car stereo and upload form.`,
@@ -682,8 +705,8 @@ export default dictionary([
     `हरेक रूपान्तरण तपाईंकै PC मा हुन्छ र फाइलहरू कहिल्यै अपलोड हुँदैनन्। इन्टरनेट ऐच्छिक इन्जिन डाउनलोड गर्न वा अपडेट जाँच गर्न मात्र प्रयोग हुन्छ, त्यसैले गोप्य कागजात, फोटो र रेकर्डिङहरू तपाईंको कम्प्युटरमै रहन्छन्।`],
   [`Which file formats does Filee support?`,
     `Filee ले कुन-कुन फाइल ढाँचा समर्थन गर्छ?`],
-  [`Filee reads {formatTotal} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
-    `Filee ले {categoryCount} वर्गमा {formatTotal} फाइल ढाँचा पढ्छ: {categoryList}। तीमध्ये {builtinTotal} स्थापना गर्नेबित्तिकै काम गर्छन्; बाँकीले नि:शुल्क ऐच्छिक इन्जिन प्रयोग गर्छन्। ढाँचा क्याटलगमा हरेक ढाँचा र त्यो केमा रूपान्तरण हुन्छ भन्ने सूची छ।`],
+  [`Filee reads {formatCount} file formats in {categoryCount} categories: {categoryList}. {builtinTotal} of them work right after install; the others use a free optional engine. The format catalog lists every format and what it converts to.`,
+    `Filee ले {categoryCount} वर्गमा {formatCount} फाइल ढाँचा पढ्छ: {categoryList}। तीमध्ये {builtinTotal} स्थापना गर्नेबित्तिकै काम गर्छन्; बाँकीले नि:शुल्क ऐच्छिक इन्जिन प्रयोग गर्छन्। ढाँचा क्याटलगमा हरेक ढाँचा र त्यो केमा रूपान्तरण हुन्छ भन्ने सूची छ।`],
   [`Do I need Microsoft Office, Hancom Office or LibreOffice?`,
     `के मलाई Microsoft Office, Hancom Office वा LibreOffice चाहिन्छ?`],
   [`No. Word, Excel and PowerPoint files (DOCX, XLSX, XLS, CSV, PPTX) and Korean HWP/HWPX documents are converted by engines built into Filee. Filee doesn't use Office or Hancom Office even when they are installed; LibreOffice is only an optional in-app download for older formats such as DOC, PPT, ODT and RTF. Text that needs shaping (Arabic, Hebrew, Indic scripts, Thai and others) is the exception: DOCX, TXT, Markdown, HTML, XLSX, PPTX and HWPX files with it go to PDF and images through the optional LibreOffice engine. Without LibreOffice, that file fails with a message naming the script instead of becoming a broken PDF.`,
