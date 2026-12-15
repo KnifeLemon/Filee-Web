@@ -29,7 +29,7 @@
     "download": "다운로드 선택",
     "downloadNote": "Windows 10/11 · Linux · macOS 미리보기 · 무료",
     "sponsored": "후원사",
-    "formats": "지원 형식 {formatTotal}가지 보기"
+    "formats": "지원 형식 {formatCount}가지 보기"
   },
   "demo": {
     "label": "여기서 직접 해보세요",
@@ -126,7 +126,7 @@
     "title": "변환기에 필요한 건 다, 필요 없는 건 없이",
     "items": [
       { "icon": "donut", "title": "커서 위에 뜨는 도넛", "text": "프로그램 창을 열 필요가 없어요. 수정키, 마우스 버튼, 길게 누르기, 단축키 중 무엇으로든 지금 커서 위치에 형식이 열려요. 한 칸에 프리셋 여러 개를 묶어 둘 수도 있어요." },
-      { "icon": "stack", "title": "{formatTotal}가지 형식, 동작 하나", "text": "이미지, PDF, 워드·엑셀·파워포인트, 한글, 전자책, 동영상, 오디오, 자막, 데이터 파일, 3D 모델, 지리 정보, 압축 파일, CAD 도면, 글꼴까지. 형식 사이의 변환 경로는 Filee가 알아서 찾아요." },
+      { "icon": "stack", "title": "{formatCount}가지 형식, 동작 하나", "text": "이미지, PDF, 워드·엑셀·파워포인트, 한글, 전자책, 동영상, 오디오, 자막, 데이터 파일, 3D 모델, 지리 정보, 압축 파일, CAD 도면, 글꼴까지. 형식 사이의 변환 경로는 Filee가 알아서 찾아요." },
       { "icon": "document", "title": "오피스 없어도 OK", "text": "워드·엑셀·파워포인트 파일은 MS 오피스나 LibreOffice 없이, 한글 파일은 한컴오피스 없이 변환해요. 오피스나 한컴오피스가 설치되어 있어도 쓰지 않아요." },
       { "icon": "doors", "title": "일괄 변환", "text": "1개든 100개든 한 번에. 여러 파일을 동시에 변환하고, 하나가 실패해도 나머지는 계속 변환해요. PDF 하나나 ZIP 하나로 묶을 수도 있어요." },
       { "icon": "lock", "title": "100% 내 PC에서", "text": "아무것도 업로드하지 않아요. 인터넷 없이 동작해 개인 문서·사진·녹음 파일이 PC 밖으로 나가지 않아요." },
@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{categoryCount}개 분야, {formatTotal}가지 형식",
+    "title": "{categoryCount}개 분야, {formatCount}가지 형식",
     "lead": "형식 사이의 가장 좋은 경로를 알아서 찾습니다. HWPX → PDF → PNG처럼 단계마다 가장 잘하는 엔진을 씁니다.",
     "count": "{n}가지 형식",
     "popular": "많이 찾는 변환",
-    "catalog": "지원 형식 {formatTotal}가지 전체 보기"
+    "catalog": "지원 형식 {formatCount}가지 전체 보기"
   },
   "hwp": {
     "eyebrow": "한글 파일을 쓴다면",
@@ -172,7 +172,7 @@
       ["버전", "{version}"],
       ["운영체제", "Windows 10/11 x64/ARM64 · Linux x64/ARM64(Ubuntu 22.04 이상) · macOS 13 이상(미리보기)"],
       ["오프라인", "지원 (파일이 PC 밖으로 나가지 않음)"],
-      ["지원 형식", "{categoryCount}개 분야 {formatTotal}가지"],
+      ["지원 형식", "{categoryCount}개 분야 {formatCount}가지"],
       ["기본 내장", "{builtinTotal}가지 형식은 추가 설치 없이"],
       ["추가 엔진", "{engineNames}"],
       ["명령줄", "filee convert, filee watch (설치할 때 PATH에 추가)"],
@@ -259,11 +259,11 @@
     "batch": "일괄 변환"
   },
   "catalog": {
-    "title": "지원 형식 전체 목록: {formatTotal}가지 파일 형식 변환 | Filee",
-    "description": "Filee가 지원하는 {formatTotal}가지 형식. 이미지·PDF·문서·HWP·동영상·오디오·자막·데이터·3D·지리 정보·전자책·압축·CAD·글꼴을 무엇으로 바꿀 수 있는지 한눈에 보세요.",
+    "title": "지원 형식 전체 목록: {formatCount}가지 파일 형식 변환 | Filee",
+    "description": "Filee가 지원하는 {formatCount}가지 형식. 이미지·PDF·문서·HWP·동영상·오디오·자막·데이터·3D·지리 정보·전자책·압축·CAD·글꼴을 무엇으로 바꿀 수 있는지 한눈에 보세요.",
     "crumb": "지원 형식",
     "h1": "지원 형식 목록",
-    "lead": "{categoryCount}개 분야, {formatTotal}가지 형식. 이 중 {builtinTotal}가지는 설치 직후 바로 쓸 수 있고, 나머지는 필요할 때만 받는 무료 추가 엔진을 씁니다.",
+    "lead": "{categoryCount}개 분야, {formatCount}가지 형식. 이 중 {builtinTotal}가지는 설치 직후 바로 쓸 수 있고, 나머지는 필요할 때만 받는 무료 추가 엔진을 씁니다.",
     "stats": { "formats": "형식", "categories": "분야", "builtin": "기본 내장", "guides": "변환 안내" },
     "jump": "분야",
     "legendBuiltIn": "기본 내장: 설치 직후 바로 됩니다. 내장 엔진:",
@@ -274,10 +274,10 @@
     "engine": "엔진",
     "guides": "단계별 변환 안내",
     "ctaTitle": "모든 형식을 동작 하나로",
-    "ctaText": "Windows 10·11용 Filee를 받아 {formatTotal}가지 형식을 인터넷 없이 무료로 변환하세요."
+    "ctaText": "Windows 10·11용 Filee를 받아 {formatCount}가지 형식을 인터넷 없이 무료로 변환하세요."
   },
   "convert": {
-    "title": "{from} {to} 변환: 무료·오프라인 일괄 변환 | Filee",
+    "title": "{from} {to} 변환: 윈도우용 무료·오프라인 | Filee",
     "description": "{from} 파일을 {toRo} 바꾸는 무료 변환기. Windows에서 끌어다 놓기만 하면 여러 개를 한 번에, 업로드 없이 오프라인으로 변환합니다. {engineShort}",
     "descBuiltIn": "추가 설치가 필요 없습니다.",
     "descOptional": "무료 {engine} 엔진 사용.",
@@ -310,7 +310,15 @@
     "sameTarget": "다른 형식을 {toRo} 변환",
     "sameCategory": "{category} 변환 더 보기",
     "ctaTitle": "{fromEul} {toRo}, 지금 무료로 변환하세요",
-    "ctaText": "Filee는 Windows 10·11용 무료 오픈소스 파일 변환기입니다. 인터넷 없이 동작하고, 끌어다 놓기 한 번으로 {formatTotal}가지 형식을 변환합니다."
+    "ctaText": "Filee는 Windows 10·11용 무료 오픈소스 파일 변환기입니다. 인터넷 없이 동작하고, 끌어다 놓기 한 번으로 {formatCount}가지 형식을 변환합니다.",
+    "faqTitle": "{from} → {to} 변환 자주 묻는 질문",
+    "faq": [
+      { "q": "파일을 업로드하지 않고 {from} → {to} 변환을 할 수 있나요?", "a": "네. Filee는 내 PC에서 변환하므로 파일이 업로드되지 않습니다. 대부분의 온라인 변환 사이트는 파일을 먼저 자기 서버로 보내요." },
+      { "q": "Filee로 {from} → {to} 변환은 무료인가요?", "a": "네. Filee는 MIT 라이선스의 무료 오픈소스 프로그램입니다. 광고·워터마크·회원가입이 없고, 파일 개수나 크기 제한도 따로 두지 않습니다." },
+      { "q": "다른 프로그램을 더 설치해야 하나요?", "builtIn": "아니요. {from} → {to} 변환은 Filee에 내장된 엔진으로 하므로 설치 직후 바로 쓸 수 있어요.", "optional": "무료 엔진인 {engine}만 있으면 됩니다. 처음 {from} → {to} 변환을 할 때 Filee가 전용 폴더에 받을지 물어보고, 그 뒤로는 인터넷 없이 변환돼요." },
+      { "q": "여러 {from} 파일을 한 번에 {to} 형식으로 바꿀 수 있나요?", "a": "네. {from} 파일을 원하는 만큼 골라 {to}에 한 번 놓으면 됩니다. Filee가 동시에 변환하고, 실패한 파일이 있어도 나머지는 멈추지 않아요." },
+      { "q": "변환된 {to} 파일은 어디에 저장되나요?", "a": "원본 {from} 파일 바로 옆에 저장되어 바로 찾을 수 있어요. 원하는 폴더와 파일 이름 규칙을 정해 저장할 수도 있습니다." }
+    ]
   },
   "auto": {
     "eyebrow": "자동화",

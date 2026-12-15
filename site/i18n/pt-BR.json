@@ -137,11 +137,11 @@
     ]
   },
   "formats": {
-    "title": "{formatTotal} formatos em {categoryCount} categorias",
+    "title": "{formatCount} formatos em {categoryCount} categorias",
     "lead": "O Filee encontra sozinho o melhor caminho entre os formatos, por exemplo HWPX → PDF → PNG, e usa em cada etapa o motor que faz isso melhor.",
     "count": "{n|one:# formato|other:# formatos}",
     "popular": "Conversões populares",
-    "catalog": "Veja todos os {formatTotal} formatos no catálogo"
+    "catalog": "Veja todos os {formatCount} formatos no catálogo"
   },
   "hwp": {
     "eyebrow": "Para quem usa HWP",
@@ -172,7 +172,7 @@
       ["Versão", "{version}"],
       ["Plataforma", "Windows 10/11 x64/ARM64 · Linux x64/ARM64 (Ubuntu 22.04+) · macOS 13+ (prévia)"],
       ["Funciona offline", "Sim, os arquivos nunca saem do seu PC"],
-      ["Formatos", "{formatTotal} em {categoryCount} categorias"],
+      ["Formatos", "{formatCount} em {categoryCount} categorias"],
       ["Integrados", "{builtinTotal} formatos, sem nada mais para instalar"],
       ["Motores opcionais", "{engineNames}"],
       ["Linha de comando", "filee convert e filee watch, adicionados ao PATH pelo instalador"],
@@ -259,11 +259,11 @@
     "batch": "Em lote"
   },
   "catalog": {
-    "title": "Formatos compatíveis: {formatTotal} formatos em {categoryCount} categorias | Filee",
-    "description": "Os {formatTotal} formatos que o Filee converte: imagens, PDF, documentos, HWP, vídeo, áudio, legendas, dados, 3D, mapas, e-books, compactados, CAD e fontes.",
+    "title": "Formatos compatíveis: {formatCount} formatos em {categoryCount} categorias | Filee",
+    "description": "Os {formatCount} formatos que o Filee converte: imagens, PDF, documentos, HWP, vídeo, áudio, legendas, dados, 3D, mapas, e-books, compactados, CAD e fontes.",
     "crumb": "Formatos",
     "h1": "Catálogo de formatos",
-    "lead": "{formatTotal} formatos em {categoryCount} categorias. {builtinTotal} deles funcionam logo depois da instalação; os demais usam um motor opcional gratuito que o Filee baixa só quando você precisa.",
+    "lead": "{formatCount} formatos em {categoryCount} categorias. {builtinTotal} deles funcionam logo depois da instalação; os demais usam um motor opcional gratuito que o Filee baixa só quando você precisa.",
     "stats": { "formats": "formatos", "categories": "categorias", "builtin": "integrados", "guides": "guias passo a passo" },
     "jump": "Categorias",
     "legendBuiltIn": "Integrado: funciona logo depois da instalação. Entre os motores integrados estão",
@@ -277,7 +277,7 @@
     "ctaText": "Baixe o Filee para Windows 10/11 e converta {formatCount} formatos offline, de graça."
   },
   "convert": {
-    "title": "Converter {from} para {to}: grátis, offline e em lote | Filee",
+    "title": "Converter {from} para {to} no Windows: grátis e offline | Filee",
     "description": "Converta {from} para {to} grátis no Windows 10/11: arraste e solte, conversão em lote, funciona offline, sem upload. {engineShort}",
     "descBuiltIn": "Nada mais para instalar.",
     "descOptional": "Usa o motor gratuito {engine}.",
@@ -310,7 +310,15 @@
     "sameTarget": "Converter outros formatos para {to}",
     "sameCategory": "Mais guias de {category}",
     "ctaTitle": "Converta {from} para {to} de graça",
-    "ctaText": "O Filee é um conversor de arquivos gratuito e de código aberto para Windows 10 e 11. Funciona offline e converte {formatCount} formatos com um só arrastar e soltar."
+    "ctaText": "O Filee é um conversor de arquivos gratuito e de código aberto para Windows 10 e 11. Funciona offline e converte {formatCount} formatos com um só arrastar e soltar.",
+    "faqTitle": "De {from} para {to}: perguntas frequentes",
+    "faq": [
+      { "q": "Posso converter {from} para {to} sem enviar meus arquivos?", "a": "Sim. O Filee converte {from} para {to} no seu próprio PC, e os arquivos nunca são enviados. A maioria dos conversores online manda seus arquivos para o servidor deles primeiro." },
+      { "q": "Converter {from} para {to} com o Filee é grátis?", "a": "Sim. O Filee é gratuito e de código aberto sob a licença MIT: sem anúncios, sem marca d'água, sem conta e sem limites próprios de quantidade ou tamanho de arquivos." },
+      { "q": "Preciso instalar mais alguma coisa?", "builtIn": "Não. O Filee converte {from} para {to} com um mecanismo embutido no app, então funciona logo depois de instalar.", "optional": "Só o {engine}, um mecanismo gratuito. Na primeira conversão de {from} para {to}, o Filee oferece baixá-lo na pasta dele; depois disso, a conversão funciona offline." },
+      { "q": "Posso converter muitos arquivos {from} para {to} de uma vez?", "a": "Sim. Selecione quantos arquivos {from} quiser e solte-os uma vez em {to}. O Filee converte em paralelo, e um arquivo que falha nunca para os outros." },
+      { "q": "Onde os arquivos {to} são salvos?", "a": "Ao lado dos arquivos {from} originais, então você os encontra na hora. Você também pode salvá-los na pasta e com o padrão de nome de arquivo que escolher." }
+    ]
   },
   "auto": {
     "eyebrow": "Para automação",
