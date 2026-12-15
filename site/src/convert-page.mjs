@@ -94,6 +94,11 @@ export function renderConvertPage(t, languages, assets, pair) {
     f(c.points.output),
   ];
 
+  const faq = c.faq.map(item => ({
+    q: f(item.q),
+    a: f(item.a ?? (route.engine === 'builtin' ? item.builtIn : item.optional)),
+  }));
+
   const sameSource = PAIRS.filter(p => p !== pair && p.from === pair.from);
   const sameTarget = PAIRS.filter(p => p !== pair && p.to === pair.to && p.from !== pair.from).slice(0, 10);
   const sameCategory = PAIRS.filter(p => p !== pair && !sameSource.includes(p) && !sameTarget.includes(p)
@@ -157,6 +162,14 @@ export function renderConvertPage(t, languages, assets, pair) {
     </div>
   </section>
 
+  <section class="section section-tight" id="faq">
+    <header class="section-head" data-reveal><h2>${escape(f(c.faqTitle))}</h2></header>
+    <div class="faq" data-reveal>
+      ${faq.map(item => `<details><summary><h3>${escape(item.q)}</h3>${icon('chevron', 'icon faq-chevron')}</summary>
+        <div class="faq-answer"><p>${escape(item.a)}</p></div></details>`).join('\n      ')}
+    </div>
+  </section>
+
   ${downloadCard(t, { title: f(c.ctaTitle), text: f(c.ctaText), button: t.download.button })}`;
 
   const howTo = {
@@ -172,7 +185,12 @@ export function renderConvertPage(t, languages, assets, pair) {
   return renderDocument({
     t, languages, assets, alternates,
     title: meta.title, description: meta.description,
-    jsonLd: [howTo, crumbs.ld],
+    jsonLd: [howTo, {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: t.htmlLang,
+      mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+    }, crumbs.ld],
     main,
   });
 }
