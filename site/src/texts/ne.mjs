@@ -72,9 +72,9 @@ export default dictionary([
   [`compress PDF`, `PDF कम्प्रेस`],
   [`The Compress PDF preset makes a PDF smaller while it stays a PDF: pictures are scaled down to 72, 150 or 300 dpi and photos saved again as JPEG, while text, fonts, links, bookmarks and forms stay. A PDF that can't get smaller is left as it was. With Ghostscript installed, Filee can try it too and keep the smaller result.`,
     `“PDF कम्प्रेस गर्नुहोस्” प्रिसेटले PDF लाई PDF नै राख्दै सानो बनाउँछ: तस्बिरहरू 72, 150 वा 300 dpi सम्म घटाइन्छन् र फोटोहरू फेरि JPEG का रूपमा सुरक्षित हुन्छन्, जबकि पाठ, फन्ट, लिङ्क, बुकमार्क र फारमहरू जस्ताको तस्तै रहन्छन्। सानो हुन नसक्ने PDF जस्तो थियो त्यस्तै छोडिन्छ। Ghostscript स्थापना भएमा Filee ले त्यसबाट पनि प्रयास गर्न सक्छ र सानो परिणाम राख्छ।`],
-  [`a picture per slide`, `हरेक स्लाइडमा एउटा तस्बिर`],
-  [`PPTX (slides) puts a picture of each page on its own slide, at the page's size, with the page's text in the speaker notes. The slides look exactly like the PDF but aren't editable; convert to DOCX for editable text.`,
-    `PPTX (स्लाइडहरू) ले हरेक पृष्ठको तस्बिरलाई पृष्ठकै आकारमा आफ्नै स्लाइडमा राख्छ, र पृष्ठको पाठ वक्ता नोटमा रहन्छ। स्लाइडहरू ठ्याक्कै PDF जस्तै देखिन्छन् तर सम्पादन गर्न मिल्दैन; सम्पादनयोग्य पाठका लागि DOCX मा रूपान्तरण गर्नुहोस्।`],
+  [`slides you can edit`, `सम्पादनयोग्य स्लाइड`],
+  [`PDF to PPTX puts the text in text boxes and the pictures on their own, so you can change them in PowerPoint.`,
+    `PDF बाट PPTX मा पाठ टेक्स्ट बक्समा र तस्बिरहरू छुट्टै आउँछन्, त्यसैले PowerPoint मा बदल्न सकिन्छ।`],
   [`vector PDF`, `भेक्टर PDF`],
   [`The PDF stays vector, so it is sharp at any zoom and in print.`,
     `PDF भेक्टर नै रहन्छ, त्यसैले जुनसुकै जुममा र छापामा पनि स्पष्ट देखिन्छ।`],
@@ -535,8 +535,8 @@ export default dictionary([
     `Filee ले पहिले PDF लाई Word कागजातमा र त्यसपछि Markdown मा बदल्छ, र छुट्याउन सकेसम्म अनुच्छेद, शीर्षक र बोल्ड पाठ कायम राख्छ। नोट, विकि वा पाठलाई अन्य उपकरणमा टाँस्न उपयोगी। स्क्यान गरिएका पृष्ठहरूमा रूपान्तरण गर्ने पाठ हुँदैन।`],
   [`Korean offices often need documents in Hangul format. Filee converts the PDF's text into an HWPX file you can open and edit in Hancom Hangul, without Hancom Office for the conversion; turn it into HWP afterwards if a form requires the old format.`,
     `कोरियाली कार्यालयहरूलाई प्रायः Hangul ढाँचामा कागजात चाहिन्छ। Filee ले PDF को पाठलाई Hancom Hangul मा खोलेर सम्पादन गर्न मिल्ने HWPX फाइलमा बदल्छ, रूपान्तरणका लागि Hancom Office बिना; कुनै फारमले पुरानो ढाँचा माग्छ भने पछि यसलाई HWP मा बदल्नुहोस्।`],
-  [`Handy when a PDF has to be shown in PowerPoint or added to an existing deck: every page becomes a slide that looks exactly like the PDF, and the page's text waits in the speaker notes. The slides are pictures, so to change the wording convert the PDF to DOCX instead.`,
-    `PDF लाई PowerPoint मा देखाउनुपर्दा वा पहिलेदेखिको डेकमा थप्नुपर्दा उपयोगी: हरेक पृष्ठ ठ्याक्कै PDF जस्तै देखिने स्लाइड बन्छ, र पृष्ठको पाठ वक्ता नोटमा रहन्छ। स्लाइडहरू तस्बिर हुन्, त्यसैले शब्दहरू बदल्न PDF लाई यसको सट्टा DOCX मा रूपान्तरण गर्नुहोस्।`],
+  [`Handy when a PDF has to go into an existing deck. Parts that can't be moved without losing something stay in the background, and a page that can't be taken apart at all stays a picture.`,
+    `PDF लाई भइरहेको प्रस्तुतिमा थप्नुपर्दा उपयोगी। केही नगुमाई छुट्याउन नसकिने भागहरू पृष्ठभूमिमा रहन्छन्, र पटक्कै छुट्याउन नसकिने पृष्ठ तस्बिर नै रहन्छ।`],
 
   // Conversion guides: documents
   [`No Microsoft Word or LibreOffice needed: Filee reads the DOCX itself and lays out the pages with headers, footers, tables and pictures. Drop several documents on the merge preset to combine them into one PDF.`,

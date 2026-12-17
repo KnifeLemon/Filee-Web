@@ -22,7 +22,7 @@
     "skip": "Zum Inhalt springen"
   },
   "hero": {
-    "badge": "Neu in {newIn}: Archive mit Passwort, DVDs als Video, übersetzte Untertitel, neue Formate und Ukrainisch",
+    "badge": "Neu in {newIn}: PDFs unterschreiben, Kamera-RAW entwickeln, persönliche Daten verdecken, bearbeitbare Folien aus PDFs und neue Formate",
     "kicker": "Kostenloser Dateikonverter für Windows, macOS und Linux",
     "title": ["Ziehen.", "Ablegen.", "Fertig."],
     "lead": "Konvertiere Bilder, PDFs, Word-, Excel- und PowerPoint-Dateien, Videos, Musik, E-Books, Archive und mehr direkt auf deinem PC. Taste gedrückt halten, Dateien ziehen und auf einem Format ablegen. Kein Upload, kein Konto, kostenlos und quelloffen.",
@@ -98,6 +98,13 @@
     "lead": "Kurze Clips direkt aus der App. Die Markierung zeigt, mit welcher Version die Funktion kam.",
     "since": "Seit {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "PDF unterschreiben", "text": "Zeichne deine Unterschrift, tippe sie oder nimm sie aus einem Foto. „PDF unterschreiben“ fügst du aus der Palette hinzu; das Original bleibt unverändert." },
+        "raw": { "title": "Kamera-RAW entwickeln", "text": "Stell Weißabgleich, Belichtung, Schatten und mehr ein und sieh das Foto davor und danach. Zu finden in der Karte „Kamera-RAW“ einer Bildvorgabe." },
+        "clean": { "title": "Persönliche Daten verdecken", "text": "„Bereinigen“ verdeckt E-Mail-Adressen, Telefon- und Kartennummern auf Bildern und entfernt Metadaten. Der Text wird auf deinem Computer gelesen." },
+        "slides": { "title": "Bearbeitbare Folien aus PDFs", "text": "PDF zu PPTX setzt Text in Textfelder und Bilder einzeln auf die Folie, sodass du sie in PowerPoint ändern kannst." },
+        "formats": { "title": "Neue Formate und noch mehr", "text": "XMind, draw.io, MIDI als Noten, GeoPackage, Access (MDB), Outlook (PST) und XPS. Dazu DVDs direkt aus dem Laufwerk und Bild-Untertitel als SRT." }
+      },
       "2.6": {
         "password": { "title": "Archive mit Passwort", "text": "ZIP-, 7Z-, RAR- und andere Archive mit Passwort lassen sich jetzt entpacken. Filee fragt nach dem Passwort und vergisst es nach der Konvertierung." },
         "dvd": { "title": "DVDs als Video", "text": "Zieh ein DVD-Abbild (ISO) auf ein Videoformat. Wähle den Titel und die Ton- und Untertitelspuren, die bleiben sollen; die Kapitel kommen mit." },

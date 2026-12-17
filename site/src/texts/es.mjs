@@ -70,9 +70,9 @@ export default dictionary([
   [`compress PDF`, `comprimir PDF`],
   [`The Compress PDF preset makes a PDF smaller while it stays a PDF: pictures are scaled down to 72, 150 or 300 dpi and photos saved again as JPEG, while text, fonts, links, bookmarks and forms stay. A PDF that can't get smaller is left as it was. With Ghostscript installed, Filee can try it too and keep the smaller result.`,
     `El ajuste preestablecido Comprimir PDF reduce el tamaño de un PDF sin que deje de ser PDF: las imágenes se reducen a 72, 150 o 300 ppp y las fotos se vuelven a guardar como JPEG, mientras que el texto, las fuentes, los enlaces, los marcadores y los formularios se mantienen. Un PDF que no se puede reducir se deja como estaba. Con Ghostscript instalado, Filee también puede probar con él y quedarse con el resultado más pequeño.`],
-  [`a picture per slide`, `una imagen por diapositiva`],
-  [`PPTX (slides) puts a picture of each page on its own slide, at the page's size, with the page's text in the speaker notes. The slides look exactly like the PDF but aren't editable; convert to DOCX for editable text.`,
-    `PPTX (diapositivas) coloca una imagen de cada página en su propia diapositiva, con el tamaño de la página, y el texto de la página en las notas del orador. Las diapositivas se ven exactamente como el PDF, pero no se pueden editar; para tener texto editable, convierte a DOCX.`],
+  [`slides you can edit`, `diapositivas editables`],
+  [`PDF to PPTX puts the text in text boxes and the pictures on their own, so you can change them in PowerPoint.`,
+    `De PDF a PPTX, el texto va en cuadros de texto y las imágenes aparte, para que puedas cambiarlos en PowerPoint.`],
   [`vector PDF`, `PDF vectorial`],
   [`The PDF stays vector, so it is sharp at any zoom and in print.`,
     `El PDF sigue siendo vectorial, así que se ve nítido con cualquier zoom y al imprimir.`],
@@ -533,8 +533,8 @@ export default dictionary([
     `Filee convierte primero el PDF en un documento de Word y luego en Markdown, conservando párrafos, títulos y negritas cuando puede distinguirlos. Útil para notas, wikis o para pegar el texto en otras herramientas. Las páginas escaneadas no tienen texto que convertir.`],
   [`Korean offices often need documents in Hangul format. Filee converts the PDF's text into an HWPX file you can open and edit in Hancom Hangul, without Hancom Office for the conversion; turn it into HWP afterwards if a form requires the old format.`,
     `Las oficinas coreanas a menudo piden documentos en formato Hangul. Filee convierte el texto del PDF en un archivo HWPX que puedes abrir y editar en Hancom Hangul, sin necesidad de Hancom Office para la conversión; conviértelo después a HWP si un formulario exige el formato antiguo.`],
-  [`Handy when a PDF has to be shown in PowerPoint or added to an existing deck: every page becomes a slide that looks exactly like the PDF, and the page's text waits in the speaker notes. The slides are pictures, so to change the wording convert the PDF to DOCX instead.`,
-    `Útil cuando un PDF tiene que mostrarse en PowerPoint o añadirse a una presentación existente: cada página se convierte en una diapositiva idéntica al PDF, y el texto de la página queda en las notas del orador. Las diapositivas son imágenes, así que para cambiar el texto convierte el PDF a DOCX.`],
+  [`Handy when a PDF has to go into an existing deck. Parts that can't be moved without losing something stay in the background, and a page that can't be taken apart at all stays a picture.`,
+    `Útil cuando un PDF tiene que ir en una presentación existente. Las partes que no se pueden mover sin perder algo se quedan en el fondo, y una página que no se puede separar sigue siendo una imagen.`],
 
   // Conversion guides: documents
   [`No Microsoft Word or LibreOffice needed: Filee reads the DOCX itself and lays out the pages with headers, footers, tables and pictures. Drop several documents on the merge preset to combine them into one PDF.`,

@@ -22,7 +22,7 @@
     "skip": "Vai al contenuto"
   },
   "hero": {
-    "badge": "Novità della {newIn}: archivi protetti da password, dai DVD ai video, sottotitoli tradotti, nuovi formati e ucraino",
+    "badge": "Novità della {newIn}: firmare i PDF, sviluppare i RAW, nascondere i dati personali, diapositive modificabili dai PDF e nuovi formati",
     "kicker": "Convertitore di file gratuito per Windows, macOS e Linux",
     "title": ["Trascina.", "Rilascia.", "Converti."],
     "lead": "Converti immagini, PDF, file Word, Excel e PowerPoint, video, musica, e-book, archivi e molto altro, direttamente sul tuo PC. Tieni premuto un tasto, trascina i file e rilasciali su un formato. Nessun caricamento, nessun account, gratuito e open source.",
@@ -98,6 +98,13 @@
     "lead": "Brevi clip prese dall'app stessa. L'etichetta indica in quale versione è arrivata ogni funzione.",
     "since": "Dalla {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Firma un PDF", "text": "Disegna la firma, scrivila o prendila da una foto e mettila sulla pagina. Aggiungi Firma PDF al menu dalla tavolozza; l'originale non cambia." },
+        "raw": { "title": "Sviluppa i RAW", "text": "Regola bilanciamento del bianco, esposizione, ombre e altro vedendo la foto prima e dopo. È nella scheda RAW di un preset immagine." },
+        "clean": { "title": "Nascondi i dati personali", "text": "Pulisci copre e-mail, numeri di telefono e di carta in un'immagine e toglie i metadati. Il testo viene letto sul tuo computer." },
+        "slides": { "title": "Diapositive modificabili", "text": "Da PDF a PPTX il testo va in caselle di testo e le immagini a parte, così puoi cambiarli in PowerPoint." },
+        "formats": { "title": "Nuovi formati e qualcosa in più", "text": "XMind, draw.io, MIDI in spartito, GeoPackage, Access (MDB), Outlook (PST) e XPS. Anche i DVD direttamente dall'unità e i sottotitoli grafici in SRT." }
+      },
       "2.6": {
         "password": { "title": "Archivi protetti da password", "text": "ZIP, 7Z, RAR e altri archivi con password ora si estraggono. Filee chiede la password e la dimentica quando la conversione finisce." },
         "dvd": { "title": "Dai DVD ai video", "text": "Trascina un'immagine disco DVD (ISO) su un formato video. Scegli il titolo e le tracce audio e dei sottotitoli da tenere; i capitoli restano." },

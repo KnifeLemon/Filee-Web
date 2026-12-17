@@ -22,7 +22,7 @@
     "skip": "Chuyển đến nội dung"
   },
   "hero": {
-    "badge": "Mới trong {newIn}: tệp nén có mật khẩu, DVD thành video, phụ đề đã dịch, định dạng mới và tiếng Ukraina",
+    "badge": "Mới trong {newIn}: ký tệp PDF, xử lý ảnh RAW, che thông tin cá nhân, trang chiếu sửa được từ PDF và định dạng mới",
     "kicker": "Trình chuyển đổi tệp miễn phí cho Windows, macOS và Linux",
     "title": ["Kéo.", "Thả.", "Xong."],
     "lead": "Chuyển đổi ảnh, PDF, tệp Word, Excel và PowerPoint, video, nhạc, sách điện tử, tệp nén và nhiều loại khác ngay trên máy tính của bạn. Giữ một phím, kéo tệp rồi thả vào một định dạng. Không tải lên, không cần tài khoản, miễn phí và mã nguồn mở.",
@@ -98,6 +98,13 @@
     "lead": "Những đoạn clip ngắn lấy từ chính ứng dụng. Nhãn cho biết mỗi tính năng có từ phiên bản nào.",
     "since": "Từ {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Ký tệp PDF", "text": "Vẽ chữ ký, gõ tên hoặc lấy từ ảnh rồi đặt lên trang. Thêm Ký PDF vào vòng tròn từ bảng chọn; tệp PDF gốc vẫn giữ nguyên." },
+        "raw": { "title": "Xử lý ảnh RAW", "text": "Chỉnh cân bằng trắng, độ phơi sáng, vùng tối và hơn thế, vừa chỉnh vừa xem ảnh trước và sau. Có trong thẻ RAW của thiết lập ảnh." },
+        "clean": { "title": "Che thông tin cá nhân", "text": "Làm sạch che địa chỉ email, số điện thoại và số thẻ trên ảnh, đồng thời xóa siêu dữ liệu. Chữ được đọc ngay trên máy của bạn." },
+        "slides": { "title": "Trang chiếu sửa được từ PDF", "text": "PDF sang PPTX đặt chữ vào hộp văn bản và để ảnh riêng, nên bạn có thể sửa trong PowerPoint." },
+        "formats": { "title": "Định dạng mới, và thêm một chút nữa", "text": "XMind, draw.io, MIDI thành bản nhạc, GeoPackage, Access (MDB), Outlook (PST) và XPS. Cùng với DVD ngay từ ổ đĩa và phụ đề dạng hình thành SRT." }
+      },
       "2.6": {
         "password": { "title": "Tệp nén có mật khẩu", "text": "Giờ có thể giải nén ZIP, 7Z, RAR và các tệp nén khác có mật khẩu. Filee hỏi mật khẩu và quên nó khi chuyển đổi xong." },
         "dvd": { "title": "DVD thành video", "text": "Thả ảnh đĩa DVD (ISO) vào một định dạng video. Chọn tiêu đề và các rãnh âm thanh, phụ đề muốn giữ; các chương cũng được giữ lại." },

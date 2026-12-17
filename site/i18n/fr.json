@@ -22,7 +22,7 @@
     "skip": "Aller au contenu"
   },
   "hero": {
-    "badge": "Nouveau dans la {newIn} : archives protégées par mot de passe, des DVD en vidéo, sous-titres traduits, nouveaux formats et ukrainien",
+    "badge": "Nouveau dans la {newIn} : signer un PDF, développer les RAW, masquer les infos privées, diapositives modifiables depuis un PDF et nouveaux formats",
     "kicker": "Convertisseur de fichiers gratuit pour Windows, macOS et Linux",
     "title": ["Glissez.", "Déposez.", "Converti."],
     "lead": "Convertissez images, PDF, fichiers Word, Excel et PowerPoint, vidéos, musique, livres numériques, archives et bien plus, directement sur votre PC. Maintenez une touche, faites glisser les fichiers et déposez-les sur un format. Aucun envoi en ligne, aucun compte, gratuit et open source.",
@@ -98,6 +98,13 @@
     "lead": "De courts extraits tirés de l'application. L'étiquette indique la version qui a apporté chaque fonction.",
     "since": "Depuis la {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Signer un PDF", "text": "Dessinez votre signature, tapez-la ou prenez-la sur une photo. Ajoutez « Signer le PDF » au menu depuis la palette ; l'original reste intact." },
+        "raw": { "title": "Développer les RAW", "text": "Réglez la balance des blancs, l'exposition, les ombres et plus en voyant la photo avant et après, dans la carte RAW d'un préréglage d'image." },
+        "clean": { "title": "Masquer les infos privées", "text": "« Nettoyer » couvre e-mails, téléphones et numéros de carte sur une image et retire ses métadonnées. Le texte est lu sur votre ordinateur." },
+        "slides": { "title": "Diapositives modifiables", "text": "De PDF à PPTX, le texte va dans des zones de texte et les images à part : vous pouvez les modifier dans PowerPoint." },
+        "formats": { "title": "Nouveaux formats, et encore un peu plus", "text": "XMind, draw.io, MIDI en partition, GeoPackage, Access (MDB), Outlook (PST) et XPS. Et aussi les DVD depuis le lecteur et les sous-titres en image en SRT." }
+      },
       "2.6": {
         "password": { "title": "Archives protégées par mot de passe", "text": "Les ZIP, 7Z, RAR et autres archives protégées par mot de passe s'extraient désormais. Filee demande le mot de passe et l'oublie à la fin de la conversion." },
         "dvd": { "title": "Des DVD en vidéo", "text": "Déposez une image disque de DVD (ISO) sur un format vidéo. Choisissez le titre et les pistes audio et de sous-titres à garder ; les chapitres suivent." },

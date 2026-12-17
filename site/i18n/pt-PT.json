@@ -22,7 +22,7 @@
     "skip": "Saltar para o conteúdo"
   },
   "hero": {
-    "badge": "Novidades da {newIn}: arquivos com palavra-passe, de DVD para vídeo, legendas traduzidas, novos formatos e ucraniano",
+    "badge": "Novidades da {newIn}: assinar PDF, revelar RAW da câmara, ocultar dados pessoais, diapositivos editáveis de um PDF e novos formatos",
     "kicker": "Conversor de ficheiros gratuito para Windows, macOS e Linux",
     "title": ["Arrasta.", "Larga.", "Já está."],
     "lead": "Converte imagens, PDF, ficheiros de Word, Excel e PowerPoint, vídeos, músicas, livros digitais, ficheiros comprimidos e muito mais, diretamente no teu computador. Mantém uma tecla premida, arrasta os ficheiros e larga-os num formato. Sem envios, sem conta, gratuito e de código aberto.",
@@ -98,6 +98,13 @@
     "lead": "Clipes curtos da própria aplicação. A etiqueta indica a versão em que cada funcionalidade chegou.",
     "since": "Desde a {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Assine um PDF", "text": "Desenhe a sua assinatura, escreva-a ou retire-a de uma foto e coloque-a na página. Adicione Assinar PDF ao menu pela paleta; o original não muda." },
+        "raw": { "title": "Revele RAW da câmara", "text": "Ajuste o balanço de brancos, a exposição, as sombras e mais, vendo a foto antes e depois. Está no cartão RAW de uma predefinição de imagem." },
+        "clean": { "title": "Oculte dados pessoais", "text": "Limpar tapa e-mails, telefones e números de cartão numa imagem e remove os metadados. O texto é lido no seu computador." },
+        "slides": { "title": "Diapositivos editáveis", "text": "De PDF para PPTX, o texto fica em caixas de texto e as imagens à parte, para os poder alterar no PowerPoint." },
+        "formats": { "title": "Novos formatos e mais algumas novidades", "text": "XMind, draw.io, MIDI para partitura, GeoPackage, Access (MDB), Outlook (PST) e XPS. Também DVD diretamente da unidade e legendas em imagem como SRT." }
+      },
       "2.6": {
         "password": { "title": "Arquivos com palavra-passe", "text": "ZIP, 7Z, RAR e outros arquivos com palavra-passe já se extraem. O Filee pede a palavra-passe e esquece-a quando a conversão termina." },
         "dvd": { "title": "De DVD para vídeo", "text": "Larga uma imagem de disco de DVD (ISO) num formato de vídeo. Escolhe o título e as faixas de áudio e de legendas a manter; os capítulos vêm junto." },

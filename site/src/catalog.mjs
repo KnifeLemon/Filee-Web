@@ -16,9 +16,9 @@ export { LANGS };
  * The latest release, set from GitHub at build time (useVersion); this value is the fallback when GitHub can't be
  * reached.
  */
-export let VERSION = '2.6.0';
+export let VERSION = '2.7.0';
 /** The release the hero badge's "New in …" list (hero.badge) is about. Update both together at a release. */
-export const NEW_IN = '2.6';
+export const NEW_IN = '2.7';
 
 /** Sets VERSION to the latest release before the pages are rendered (build.mjs). */
 export function useVersion(version) {
@@ -171,10 +171,12 @@ export const OPTIONS = {
       '“压缩 PDF”预设可以让 PDF 变小，同时仍是 PDF。图片缩小到 72、150 或 300 dpi，照片重新存为 JPEG，文字、字体、链接、书签和表单保持不变。无法变小的 PDF 保持原样。装有 Ghostscript 时还可以用它试一次，保留更小的结果。'),
   },
   slides: {
-    short: T('a picture per slide', '페이지마다 슬라이드 그림', '每页一张幻灯片图片'),
-    long: T('PPTX (slides) puts a picture of each page on its own slide, at the page\'s size, with the page\'s text in the speaker notes. The slides look exactly like the PDF but aren\'t editable; convert to DOCX for editable text.',
-      'PPTX (슬라이드)는 페이지마다 그 크기 그대로 그림 한 장을 슬라이드에 넣고, 페이지의 글은 발표자 노트에 담아요. PDF와 똑같이 보이지만 편집은 안 돼요. 글을 고치려면 DOCX로 바꾸세요.',
-      '“PPTX（幻灯片）”把每一页按原尺寸作为一张图片放在单独的幻灯片上，页面文字放在演讲者备注中。幻灯片与 PDF 看起来完全一样，但无法编辑。需要编辑文字请转为 DOCX。'),
+    short: T('slides you can edit',
+      '고칠 수 있는 슬라이드',
+      '可编辑的幻灯片'),
+    long: T('PDF to PPTX puts the text in text boxes and the pictures on their own, so you can change them in PowerPoint.',
+      'PDF를 PPTX로 바꾸면 글자는 텍스트 상자로, 그림은 따로 들어가서 파워포인트에서 고칠 수 있어요.',
+      'PDF 转 PPTX 会把文字放进文本框，图片单独放置，可以直接在 PowerPoint 中修改。'),
   },
   vectorPdf: {
     short: T('vector PDF', '벡터 PDF', '矢量 PDF'),
@@ -1471,9 +1473,9 @@ export const PAIRS = [
       '관공서나 회사에 한글 파일로 내야 할 때가 많죠. Filee는 PDF의 내용을 한글에서 열고 고칠 수 있는 HWPX로 바꿉니다. 변환에 한컴오피스는 필요 없고, HWP 형식이 필요하면 만들어진 HWPX를 다시 HWP로 바꾸면 됩니다.',
       '在韩国，公文和提交材料常常需要韩文（한글）格式。Filee 可以把 PDF 内容转成能在 Hancom 韩文软件中打开和编辑的 HWPX，转换过程不需要 Hancom Office；如需旧的 HWP 格式，再把 HWPX 转成 HWP 即可。') },
   { from: 'pdf', to: 'pptx', options: ['slides'],
-    tip: T('Handy when a PDF has to be shown in PowerPoint or added to an existing deck: every page becomes a slide that looks exactly like the PDF, and the page\'s text waits in the speaker notes. The slides are pictures, so to change the wording convert the PDF to DOCX instead.',
-      'PDF를 파워포인트로 띄우거나 기존 발표 자료에 넣어야 할 때 좋아요. 페이지마다 PDF와 똑같이 보이는 슬라이드가 되고, 페이지의 글은 발표자 노트에 들어가요. 슬라이드는 그림이라서 문구를 고치려면 PDF를 DOCX로 바꾸세요.',
-      '需要在 PowerPoint 中放映 PDF，或把它加进现有演示文稿时很方便。每一页都变成与 PDF 看起来完全一样的幻灯片，页面文字放在演讲者备注中。幻灯片是图片，要修改文字请把 PDF 转为 DOCX。') },
+    tip: T('Handy when a PDF has to go into an existing deck. Parts that can\'t be moved without losing something stay in the background, and a page that can\'t be taken apart at all stays a picture.',
+      'PDF를 기존 발표 자료에 넣어야 할 때 좋아요. 떼어 내면 모양이 달라지는 부분은 배경에 남고, 전혀 나눌 수 없는 페이지는 그림 한 장으로 들어가요.',
+      '需要把 PDF 加进现有演示文稿时很方便。分离后会丢失内容的部分保留在背景中，完全无法拆分的页面则保留为图片。') },
   // Documents
   { from: 'docx', to: 'pdf', popular: true, options: [],
     tip: T('No Microsoft Word or LibreOffice needed: Filee reads the DOCX itself and lays out the pages with headers, footers, tables and pictures. Drop several documents on the merge preset to combine them into one PDF.',

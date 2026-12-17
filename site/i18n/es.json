@@ -22,7 +22,7 @@
     "skip": "Saltar al contenido"
   },
   "hero": {
-    "badge": "Novedades de la {newIn}: archivos comprimidos con contraseña, de DVD a vídeo, subtítulos traducidos, nuevos formatos y ucraniano",
+    "badge": "Novedades de la {newIn}: firmar PDF, revelar RAW de cámara, ocultar datos personales, diapositivas editables desde PDF y nuevos formatos",
     "kicker": "Conversor de archivos gratis para Windows, macOS y Linux",
     "title": ["Arrastra.", "Suelta.", "Convertido."],
     "lead": "Convierte imágenes, PDF, archivos de Word, Excel y PowerPoint, vídeos, música, libros electrónicos, archivos comprimidos y mucho más, directamente en tu PC. Mantén pulsada una tecla, arrastra los archivos y suéltalos sobre un formato. Sin subidas, sin cuenta, gratis y de código abierto.",
@@ -98,6 +98,13 @@
     "lead": "Clips cortos de la propia aplicación. La etiqueta indica en qué versión llegó cada función.",
     "since": "Desde la {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Firma un PDF", "text": "Dibuja tu firma, escríbela o sácala de una foto y ponla en la página. Añade Firmar PDF al menú desde la paleta; el original no cambia." },
+        "raw": { "title": "Revela RAW de cámara", "text": "Ajusta el balance de blancos, la exposición, las sombras y más mientras ves la foto antes y después. Está en la tarjeta RAW de un preajuste de imagen." },
+        "clean": { "title": "Oculta datos personales", "text": "Limpiar tapa correos, teléfonos y números de tarjeta en una imagen y quita sus metadatos. El texto se lee en tu ordenador." },
+        "slides": { "title": "Diapositivas editables", "text": "De PDF a PPTX, el texto va en cuadros de texto y las imágenes aparte, para que puedas cambiarlos en PowerPoint." },
+        "formats": { "title": "Nuevos formatos y un poco más", "text": "XMind, draw.io, MIDI a partitura, GeoPackage, Access (MDB), Outlook (PST) y XPS. También DVD desde la unidad y subtítulos en imagen como SRT." }
+      },
       "2.6": {
         "password": { "title": "Archivos comprimidos con contraseña", "text": "Los ZIP, 7Z, RAR y otros archivos comprimidos con contraseña ya se descomprimen. Filee pide la contraseña y la olvida al terminar la conversión." },
         "dvd": { "title": "De DVD a vídeo", "text": "Suelta una imagen de disco de DVD (ISO) sobre un formato de vídeo. Elige el título y las pistas de audio y subtítulos que quieres conservar; los capítulos se mantienen." },

@@ -40,6 +40,7 @@ const CLIP_SIZE = 720;
  * Next release: export its slides, add its entry at the top here and its texts to every i18n/<lang>.json.
  */
 const FEATURE_VIDEOS = [
+  { release: '2.7', clips: ['sign', 'raw', 'clean', 'slides', 'formats'] },
   { release: '2.6', clips: ['password', 'dvd', 'captions', 'frames', 'updates', 'formats'] },
   { release: '2.5', clips: ['gallery', 'share', 'trash', 'formats', 'mongolian'] },
   { release: '2.3', clips: ['annotate', 'crop_video', 'sheets', 'fields', 'translate'] },
