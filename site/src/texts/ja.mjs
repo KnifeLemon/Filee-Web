@@ -65,9 +65,9 @@ export default dictionary([
   [`compress PDF`, `PDF圧縮`],
   [`The Compress PDF preset makes a PDF smaller while it stays a PDF: pictures are scaled down to 72, 150 or 300 dpi and photos saved again as JPEG, while text, fonts, links, bookmarks and forms stay. A PDF that can't get smaller is left as it was. With Ghostscript installed, Filee can try it too and keep the smaller result.`,
     `「PDFを圧縮」プリセットは、PDFのままファイルサイズを小さくします。画像は72、150、300 dpiのいずれかに縮小され、写真はJPEGで保存し直されます。テキスト、フォント、リンク、しおり、フォームはそのまま残ります。小さくできないPDFは元のまま残します。Ghostscriptがインストールされていれば、Fileeはそちらでも試し、小さいほうの結果を残します。`],
-  [`a picture per slide`, `1スライドに1枚の画像`],
-  [`PPTX (slides) puts a picture of each page on its own slide, at the page's size, with the page's text in the speaker notes. The slides look exactly like the PDF but aren't editable; convert to DOCX for editable text.`,
-    `「PPTX（スライド）」は、各ページの画像をページと同じサイズで1枚ずつスライドに配置し、ページのテキストを発表者ノートに入れます。スライドの見た目はPDFとまったく同じですが、編集はできません。テキストを編集したい場合はDOCXに変換してください。`],
+  [`slides you can edit`, `編集できるスライド`],
+  [`PDF to PPTX puts the text in text boxes and the pictures on their own, so you can change them in PowerPoint.`,
+    `PDF を PPTX にすると、文字はテキストボックスに、画像は別々に入るので、PowerPoint で直せます。`],
   [`vector PDF`, `ベクターPDF`],
   [`The PDF stays vector, so it is sharp at any zoom and in print.`,
     `PDFはベクターのままなので、どれだけ拡大しても、印刷してもくっきりしています。`],
@@ -516,8 +516,8 @@ export default dictionary([
     `FileeはPDFをまずWord文書にしてからMarkdownに変換し、判別できる範囲で段落、見出し、太字を保持します。メモやWikiに使ったり、テキストをほかのツールに貼り付けたりするのに便利です。スキャンしたページには変換できるテキストがありません。`],
   [`Korean offices often need documents in Hangul format. Filee converts the PDF's text into an HWPX file you can open and edit in Hancom Hangul, without Hancom Office for the conversion; turn it into HWP afterwards if a form requires the old format.`,
     `韓国の役所や企業では、ハングル形式の文書を求められることがよくあります。FileeはPDFのテキストを、Hancomハングルで開いて編集できるHWPXファイルに変換します。変換にHancom Officeは不要です。書式が古い形式を求める場合は、そのあとでHWPに変換してください。`],
-  [`Handy when a PDF has to be shown in PowerPoint or added to an existing deck: every page becomes a slide that looks exactly like the PDF, and the page's text waits in the speaker notes. The slides are pictures, so to change the wording convert the PDF to DOCX instead.`,
-    `PDFをPowerPointで見せたり、既存のスライドに追加したりする場合に便利です。各ページがPDFとまったく同じ見た目のスライドになり、ページのテキストは発表者ノートに入ります。スライドは画像なので、文言を変えたい場合はPDFをDOCXに変換してください。`],
+  [`Handy when a PDF has to go into an existing deck. Parts that can't be moved without losing something stay in the background, and a page that can't be taken apart at all stays a picture.`,
+    `PDF を既存のプレゼンテーションに入れたいときに便利です。動かすと何かが失われる部分は背景に残り、まったく分解できないページは画像のままになります。`],
 
   // Conversion guides: documents
   [`No Microsoft Word or LibreOffice needed: Filee reads the DOCX itself and lays out the pages with headers, footers, tables and pictures. Drop several documents on the merge preset to combine them into one PDF.`,

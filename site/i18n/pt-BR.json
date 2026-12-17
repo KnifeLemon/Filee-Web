@@ -22,7 +22,7 @@
     "skip": "Pular para o conteúdo"
   },
   "hero": {
-    "badge": "Novidades da {newIn}: arquivos compactados com senha, de DVD para vídeo, legendas traduzidas, novos formatos e ucraniano",
+    "badge": "Novidades da {newIn}: assinar PDF, revelar RAW da câmera, ocultar dados pessoais, slides editáveis de um PDF e novos formatos",
     "kicker": "Conversor de arquivos grátis para Windows, macOS e Linux",
     "title": ["Arraste.", "Solte.", "Convertido."],
     "lead": "Converta imagens, PDFs, arquivos de Word, Excel e PowerPoint, vídeos, músicas, e-books, arquivos compactados e muito mais, direto no seu PC. Segure uma tecla, arraste os arquivos e solte num formato. Sem upload, sem conta, grátis e de código aberto.",
@@ -98,6 +98,13 @@
     "lead": "Clipes curtos do próprio app. A etiqueta mostra em qual versão cada recurso chegou.",
     "since": "Desde a {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Assine um PDF", "text": "Desenhe sua assinatura, digite ou tire de uma foto e coloque na página. Adicione Assinar PDF ao menu pela paleta; o original não muda." },
+        "raw": { "title": "Revele RAW da câmera", "text": "Ajuste balanço de branco, exposição, sombras e mais vendo a foto antes e depois. Fica no cartão RAW de uma predefinição de imagem." },
+        "clean": { "title": "Oculte dados pessoais", "text": "Limpar cobre e-mails, telefones e números de cartão em uma imagem e remove os metadados. O texto é lido no seu computador." },
+        "slides": { "title": "Slides editáveis de um PDF", "text": "De PDF para PPTX, o texto vai em caixas de texto e as imagens separadas, para você alterar no PowerPoint." },
+        "formats": { "title": "Novos formatos e um pouco mais", "text": "XMind, draw.io, MIDI para partitura, GeoPackage, Access (MDB), Outlook (PST) e XPS. Também DVDs direto da unidade e legendas em imagem como SRT." }
+      },
       "2.6": {
         "password": { "title": "Arquivos compactados com senha", "text": "ZIP, 7Z, RAR e outros arquivos compactados com senha agora são extraídos. O Filee pede a senha e a esquece quando a conversão termina." },
         "dvd": { "title": "De DVD para vídeo", "text": "Solte uma imagem de disco de DVD (ISO) em um formato de vídeo. Escolha o título e as faixas de áudio e de legenda que quer manter; os capítulos vêm junto." },

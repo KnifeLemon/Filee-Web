@@ -22,7 +22,7 @@
     "skip": "Lewati ke konten"
   },
   "hero": {
-    "badge": "Baru di {newIn}: arsip dengan kata sandi, DVD jadi video, subtitel terjemahan, format baru dan bahasa Ukraina",
+    "badge": "Baru di {newIn}: tanda tangani PDF, cuci RAW kamera, sembunyikan info pribadi, slide yang dapat diedit dari PDF, dan format baru",
     "kicker": "Konverter file gratis untuk Windows, macOS, dan Linux",
     "title": ["Seret.", "Lepas.", "Terkonversi."],
     "lead": "Konversi gambar, PDF, file Word, Excel, dan PowerPoint, video, musik, e-book, arsip, dan lainnya, langsung di PC Anda. Tahan sebuah tombol, seret file, lalu lepaskan di sebuah format. Tanpa unggahan, tanpa akun, gratis, dan open source.",
@@ -98,6 +98,13 @@
     "lead": "Klip pendek langsung dari aplikasinya. Label menunjukkan versi tempat setiap fitur hadir.",
     "since": "Sejak {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Tanda tangani PDF", "text": "Gambar tanda tangan, ketik, atau ambil dari foto, lalu taruh di halaman. Tambahkan Tanda tangani PDF ke donat dari palet; PDF asli tidak berubah." },
+        "raw": { "title": "Cuci RAW kamera", "text": "Atur keseimbangan putih, pencahayaan, bayangan, dan lainnya sambil melihat foto sebelum dan sesudah. Ada di kartu RAW pada preset gambar." },
+        "clean": { "title": "Sembunyikan info pribadi", "text": "Bersihkan menutupi alamat email, nomor telepon, dan nomor kartu pada gambar serta menghapus metadatanya. Teks dibaca di komputer Anda." },
+        "slides": { "title": "Slide yang dapat diedit", "text": "PDF ke PPTX menaruh teks di kotak teks dan gambar secara terpisah, jadi Anda bisa mengubahnya di PowerPoint." },
+        "formats": { "title": "Format baru, dan sedikit lagi", "text": "XMind, draw.io, MIDI ke partitur, GeoPackage, Access (MDB), Outlook (PST), dan XPS. Juga DVD langsung dari drive dan subtitel gambar sebagai SRT." }
+      },
       "2.6": {
         "password": { "title": "Arsip dengan kata sandi", "text": "ZIP, 7Z, RAR, dan arsip lain yang memakai kata sandi kini bisa diekstrak. Filee menanyakan kata sandinya dan melupakannya setelah konversi selesai." },
         "dvd": { "title": "DVD jadi video", "text": "Letakkan image disk DVD (ISO) di format video. Pilih judul serta trek audio dan subtitel yang ingin disimpan; babnya ikut terbawa." },

@@ -22,7 +22,7 @@
     "skip": "Przejdź do treści"
   },
   "hero": {
-    "badge": "Nowość w {newIn}: archiwa z hasłem, z DVD do wideo, przetłumaczone napisy, nowe formaty i ukraiński",
+    "badge": "Nowość w {newIn}: podpisywanie PDF, wywoływanie plików RAW, ukrywanie danych osobowych, edytowalne slajdy z PDF i nowe formaty",
     "kicker": "Darmowy konwerter plików dla Windows, macOS i Linuksa",
     "title": ["Przeciągnij.", "Upuść.", "Gotowe."],
     "lead": "Konwertuj obrazy, pliki PDF, Word, Excel i PowerPoint, filmy, muzykę, e-booki, archiwa i nie tylko – prosto na swoim komputerze. Przytrzymaj klawisz, przeciągnij pliki i upuść je na format. Bez przesyłania, bez konta, za darmo i open source.",
@@ -98,6 +98,13 @@
     "lead": "Krótkie klipy prosto z aplikacji. Etykieta pokazuje, w której wersji pojawiła się każda funkcja.",
     "since": "Od wersji {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Podpisz PDF", "text": "Narysuj podpis, wpisz go lub weź ze zdjęcia i umieść na stronie. Dodaj „Podpisz PDF” do menu z palety; oryginał się nie zmienia." },
+        "raw": { "title": "Wywołuj pliki RAW", "text": "Ustaw balans bieli, ekspozycję, cienie i więcej, widząc zdjęcie przed i po. Znajdziesz to w karcie RAW ustawienia obrazu." },
+        "clean": { "title": "Ukryj dane osobowe", "text": "„Wyczyść” zakrywa adresy e-mail, numery telefonów i kart na obrazie i usuwa metadane. Tekst jest odczytywany na Twoim komputerze." },
+        "slides": { "title": "Edytowalne slajdy z PDF", "text": "PDF na PPTX daje tekst w polach tekstowych i osobne obrazy, więc zmienisz je w PowerPoincie." },
+        "formats": { "title": "Nowe formaty i jeszcze trochę", "text": "XMind, draw.io, MIDI na nuty, GeoPackage, Access (MDB), Outlook (PST) i XPS. Także DVD prosto z napędu i napisy graficzne jako SRT." }
+      },
       "2.6": {
         "password": { "title": "Archiwa z hasłem", "text": "ZIP, 7Z, RAR i inne archiwa z hasłem można teraz rozpakować. Filee pyta o hasło i zapomina je po zakończeniu konwersji." },
         "dvd": { "title": "Z DVD do wideo", "text": "Upuść obraz płyty DVD (ISO) na format wideo. Wybierz tytuł oraz ścieżki dźwiękowe i napisy do zachowania; rozdziały też zostają." },

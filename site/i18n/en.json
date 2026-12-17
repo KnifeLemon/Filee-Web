@@ -22,7 +22,7 @@
     "skip": "Skip to content"
   },
   "hero": {
-    "badge": "New in {newIn}: password-protected archives, DVDs to video, translated subtitles, new formats and Ukrainian",
+    "badge": "New in {newIn}: sign PDFs, develop camera RAW, hide personal info in pictures, editable slides from PDFs and new formats",
     "kicker": "Free file converter for Windows, macOS and Linux",
     "title": ["Drag.", "Drop.", "Converted."],
     "lead": "Convert images, PDFs, Word, Excel and PowerPoint files, videos, music, e-books, archives and more, right on your PC. Hold a key, drag the files and drop them on a format. No upload, no account, free and open source.",
@@ -98,6 +98,13 @@
     "lead": "Short clips from the app itself. The tag says which version each one arrived in.",
     "since": "Since {release}",
     "items": {
+      "2.7": {
+        "sign": { "title": "Sign a PDF", "text": "Draw your signature, type it or take it from a photo, and put it on the page. Add Sign PDF to a donut from the palette; the original PDF stays as it is." },
+        "raw": { "title": "Develop camera RAW", "text": "Set white balance, exposure, shadows and more while you see the photo before and after. It's in the Camera RAW card of an image preset." },
+        "clean": { "title": "Hide personal info", "text": "Clean covers e-mail addresses, phone and card numbers on a picture and removes its metadata. The text is read on your computer." },
+        "slides": { "title": "Editable slides from a PDF", "text": "PDF to PPTX puts the text in text boxes and the pictures on their own, so you can change them in PowerPoint." },
+        "formats": { "title": "New formats, and a little more", "text": "XMind, draw.io, MIDI to sheet music, GeoPackage, Access (MDB), Outlook (PST) and XPS. Also DVDs straight from the drive, and picture subtitles as SRT." }
+      },
       "2.6": {
         "password": { "title": "Password-protected archives", "text": "ZIP, 7Z, RAR and other archives with a password now unpack. Filee asks for the password and forgets it once the conversion ends." },
         "dvd": { "title": "DVDs to video", "text": "Drop a DVD disc image (ISO) on a video format. Pick the title and the audio and subtitle tracks to keep; the chapters come along." },

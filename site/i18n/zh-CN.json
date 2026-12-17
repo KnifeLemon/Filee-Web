@@ -22,7 +22,7 @@
     "skip": "跳到正文"
   },
   "hero": {
-    "badge": "{newIn} 新增带密码的压缩包、DVD 转视频、翻译字幕、新格式，以及乌克兰语",
+    "badge": "{newIn} 新增签署 PDF、相机 RAW 显影、隐藏个人信息、PDF 转可编辑幻灯片，以及新格式",
     "kicker": "适用于 Windows、macOS、Linux 的免费文件转换器",
     "title": ["拖一下，", "放一下，", "转好了。"],
     "lead": "图片、PDF、Word/Excel/PowerPoint、视频、音乐、电子书、压缩包……都能直接在你的电脑上转换。按住一个键拖动文件，放到想要的格式上即可。无需上传、无需注册，免费开源。",
@@ -98,6 +98,13 @@
     "lead": "每段短片都取自应用本身。标签表示该功能从哪个版本开始提供。",
     "since": "自 {release} 起",
     "items": {
+      "2.7": {
+        "sign": { "title": "签署 PDF", "text": "手绘、输入签名，或从照片中提取，然后放到页面上。从面板把“签署 PDF”添加到圆环即可使用，原 PDF 保持不变。" },
+        "raw": { "title": "相机 RAW 显影", "text": "一边对比调整前后的照片，一边设置白平衡、曝光、阴影等。在图片预设的“相机 RAW”卡片中。" },
+        "clean": { "title": "隐藏个人信息", "text": "遮住图片上的邮箱地址、电话号码和银行卡号，并删除元数据。文字识别在您的电脑上完成。" },
+        "slides": { "title": "PDF 转可编辑幻灯片", "text": "PDF 转 PPTX 会把文字放进文本框，图片单独放置，可以直接在 PowerPoint 中修改。" },
+        "formats": { "title": "新格式，还有更多", "text": "XMind、draw.io、MIDI 转乐谱、GeoPackage、Access（MDB）、Outlook（PST）和 XPS。还可以直接转换光驱中的 DVD，并把图形字幕转成 SRT。" }
+      },
       "2.6": {
         "password": { "title": "带密码的压缩包", "text": "带密码的 ZIP、7Z、RAR 等压缩包现在可以解压了。Filee 会询问密码，转换结束后即忘记。" },
         "dvd": { "title": "DVD 转视频", "text": "把 DVD 光盘镜像（ISO）拖到视频格式上，选择标题以及要保留的音轨和字幕轨，章节也会一并保留。" },
