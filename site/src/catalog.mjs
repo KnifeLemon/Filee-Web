@@ -381,7 +381,7 @@ const IMG_READ = ['jpg', 'png', 'webp', 'avif', 'heic', 'tiff', 'bmp', 'gif', 'i
   'icns', 'apng', 'mng', 'qoi', 'dds', 'pcx', 'cur', 'xpm', 'xbm', 'wbmp', 'pam', 'pfm', 'sgi', 'ras', 'miff', 'dcm', 'exr', 'hdr', 'pcd'];
 /** Video formats FFmpeg reads. */
 const VIDEO_READ = ['mp4', 'm4v', 'mov', 'mkv', 'webm', 'avi', 'wmv', 'flv', 'mpg', 'ts', 'm2ts', '3gp', '3g2', 'ogv', 'vob', 'mod', 'dv', 'mxf',
-  'rm', 'swf', 'wtv', 'cavs', 'nov', 'dav', 'usm', 'bik', 'flc', 'm4s', 'h264', 'h265'];
+  'rm', 'swf', 'wtv', 'cavs', 'nov', 'dav', 'usm', 'bik', 'flc', 'm4s', 'm3u8', 'h264', 'h265'];
 
 export const CATEGORIES = [
   {
@@ -391,13 +391,13 @@ export const CATEGORIES = [
       '아이폰 HEIC와 라이브 포토, 포토샵 PSD, 주요 카메라 브랜드의 RAW, 움직이는 APNG, DICOM, Windows의 HDR 스크린샷(JPEG XR)까지 사진과 그래픽을 변환합니다. 변환하면서 크기·회전·품질·DPI를 바꾸거나 메타데이터를 지우고, 그림을 SVG로 벡터화할 수도 있어요.',
       '照片和图形，包括 iPhone 的 HEIC 和实况照片、Photoshop 的 PSD、各大品牌相机的 RAW、动态 APNG、DICOM 以及 Windows 的 HDR 截图（JPEG XR）。转换时可调整尺寸、旋转、质量和 DPI，或清除元数据，还能把图片描摹成 SVG。'),
     formats: [
-      fmt('jpg', 'JPG', ['jpg', 'jpeg', 'jpe', 'jfif', 'insp'], {
+      fmt('jpg', 'JPG', ['jpg', 'jpeg', 'jpe', 'jfif', 'jif', 'insp', 'jpg_large'], {
         name: T('JPEG image', 'JPEG 이미지', 'JPEG 图像'),
         about: T('JPEG is the most widely used photo format. Its lossy compression keeps files small, but every save at lower quality discards some detail, and it has no transparency.',
           'JPG(JPEG)는 가장 널리 쓰이는 사진 형식입니다. 손실 압축이라 파일이 작지만, 품질을 낮춰 저장할수록 디테일이 조금씩 사라지고 투명도는 지원하지 않습니다.',
           'JPG（JPEG）是最常用的照片格式，采用有损压缩，文件小，但降低质量保存时会丢失部分细节，且不支持透明。'),
       }),
-      fmt('png', 'PNG', ['png'], {
+      fmt('png', 'PNG', ['png', 'png_large'], {
         name: T('PNG image', 'PNG 이미지', 'PNG 图像'),
         about: T('PNG is a lossless image format with transparency, ideal for screenshots, logos and graphics with sharp edges. Photos saved as PNG are usually much larger than JPG.',
           'PNG는 투명도를 지원하는 무손실 이미지 형식으로, 스크린샷·로고·선이 선명한 그래픽에 알맞습니다. 사진을 PNG로 저장하면 보통 JPG보다 훨씬 커집니다.',
@@ -480,6 +480,7 @@ export const CATEGORIES = [
       fmt('blp', 'BLP', ['blp'], { brand: 'Blizzard texture (Warcraft III, World of Warcraft)' }),
       fmt('hgt', 'HGT', ['hgt'], { brand: 'SRTM elevation tile' }),
       fmt('exe', 'EXE', ['exe', 'dll'], { display: 'EXE/DLL', brand: 'Windows program icon (read, never run)' }),
+      fmt('cal', 'CALS', ['cal', 'cals'], { brand: 'scanned drawings from engineering and defence archives (Type 1)' }),
       fmt('fits', 'FITS', ['fits', 'fts'], { brand: 'astronomy pictures from telescope cameras' }),
       fmt('kra', 'KRA', ['kra', 'kra~'], { brand: 'Krita (its merged picture)' }),
       ...RAW.map(([id, label, brand]) => fmt(id, label, [id], { brand, raw: true, ...RAW_ABOUT[id] })),
@@ -499,7 +500,7 @@ export const CATEGORIES = [
         note: T('the photo of the Live Photo', '라이브 포토의 사진', '实况照片中的照片') },
       { from: ['livp'], to: ['mp4', 'mov'], engine: 'ffmpeg', extras: ['livePhoto'],
         note: T('the video of the Live Photo', '라이브 포토의 동영상', '实况照片中的视频') },
-      { from: ['pdn', 'vtf', 'blp', 'exe', 'fits', 'kra'], to: IMG_WRITE, engine: 'builtin' },
+      { from: ['pdn', 'vtf', 'blp', 'exe', 'fits', 'kra', 'cal'], to: IMG_WRITE, engine: 'builtin' },
       { from: [...IMG_READ, 'pdn'], to: ['xcf', 'pdn', 'vtf'], engine: 'builtin' },
       { from: ['ani'], to: ['gif', 'apng', 'webp', 'png'], engine: 'builtin' },
       { from: ['hgt'], to: ['tiff', 'png', 'jpg'], engine: 'builtin' },
@@ -538,6 +539,10 @@ export const CATEGORIES = [
       fmt('canvas', 'JSON Canvas', ['canvas'], { brand: 'Obsidian boards' }),
       fmt('plt', 'PLT', ['plt', 'hpgl', 'hpg', 'hgl'], { display: 'PLT/HP-GL', brand: 'HP-GL plotter files' }),
       fmt('dst', 'DST', ['dst'], { brand: 'Tajima embroidery designs' }),
+      fmt('pes', 'PES', ['pes'], { brand: 'Brother embroidery designs' }),
+      fmt('xmind', 'XMind', ['xmind'], { brand: 'mind maps', koJong: 0 }),
+      fmt('drawio', 'draw.io', ['drawio', 'dio'], { brand: 'diagrams', koJong: 0 }),
+      fmt('mol', 'MOL', ['mol'], { brand: 'chemical structures (V2000)', koJong: 2 }),
     ],
     routes: [
       { from: ['svg', 'svgz'], to: ['pdf', 'png', 'jpg', 'svg', 'svgz'], engine: 'builtin', extras: ['vectorPdf'] },
@@ -548,7 +553,9 @@ export const CATEGORIES = [
         note: T('AI files saved with PDF content (Illustrator\'s default)', 'PDF 내용을 함께 저장한 AI 파일(일러스트레이터 기본값)', '包含 PDF 内容的 AI 文件（Illustrator 默认设置）') },
       { from: ['eps', 'ps'], to: ['pdf', 'png'], engine: 'ghostscript', extras: ['vectorPdf'] },
       { from: ['cdr', 'cgm', 'vsd', 'odg', 'fodg'], to: ['pdf', 'svg', 'png'], engine: 'libreoffice' },
-      { from: ['jef', 'dst'], to: ['png', 'jpg', 'pdf', 'svg'], engine: 'builtin' },
+      { from: ['jef', 'dst', 'pes'], to: ['png', 'jpg', 'pdf', 'svg'], engine: 'builtin' },
+      { from: ['xmind'], to: ['pdf', 'png', 'jpg', 'svg', 'md'], engine: 'builtin' },
+      { from: ['drawio', 'mol'], to: ['pdf', 'png', 'jpg', 'svg'], engine: 'builtin' },
       { from: ['plt'], to: ['svg', 'pdf', 'png', 'jpg'], engine: 'builtin' },
       { from: ['canvas'], to: ['svg', 'pdf', 'png', 'jpg', 'md'], engine: 'builtin' },
     ],
@@ -619,6 +626,9 @@ export const CATEGORIES = [
       fmt('602', 'T602', ['602']),
       fmt('psw', 'Pocket Word', ['psw'], { koJong: 0 }),
       fmt('pub', 'PUB', ['pub'], { brand: 'Microsoft Publisher', koJong: 1 }),
+      fmt('xps', 'XPS', ['xps', 'oxps'], { display: 'XPS/OXPS', brand: 'Microsoft XPS Document Writer' }),
+      fmt('pst', 'PST', ['pst'], { brand: 'Outlook mailbox: every message as an EML file' }),
+      fmt('bak', 'BAK', ['bak'], { brand: 'backup copy: converted as the format inside (PDF, Office files, pictures and more)' }),
       fmt('p7m', 'P7M', ['p7m'], { brand: 'digitally signed file (e-invoices, certified mail): the file inside is opened' }),
       fmt('eml', 'EML', ['eml'], {
         koJong: 2,
@@ -647,6 +657,9 @@ export const CATEGORIES = [
       { from: ['pub'], to: ['pdf', 'svg', 'png'], engine: 'libreoffice' },
       { from: ['eml', 'msg'], to: ['pdf', 'html', 'txt', 'zip'], engine: 'builtin', extras: ['attachments'] },
       { from: ['p7m'], to: [], engine: 'builtin', extras: ['extract'] },
+      { from: ['xps'], to: ['pdf', 'png', 'jpg', 'docx', 'txt'], engine: 'builtin', extras: ['noOffice'] },
+      { from: ['pst'], to: ['zip'], engine: 'builtin', extras: ['extract'] },
+      { from: ['bak'], to: ['pdf', 'docx', 'png', 'jpg'], engine: 'builtin' },
       { from: ['msg'], to: ['eml'], engine: 'builtin' },
     ],
   },
@@ -769,7 +782,8 @@ export const CATEGORIES = [
       '텍스트·마크다운·HTML과 저장한 웹 페이지(MHTML)를 PDF·워드·HWPX·EPUB으로 변환합니다. LaTeX, reStructuredText, Org, AsciiDoc, Typst, 주피터 같은 마크업은 추가 엔진 Pandoc을 쓰고, 마크다운을 파워포인트 슬라이드로도 만들어요.',
       '把纯文本、Markdown、HTML 和保存的网页（MHTML）转成 PDF、Word、HWPX 和 EPUB。LaTeX、reStructuredText、Org、AsciiDoc、Typst、Jupyter 等标记语言使用可选引擎 Pandoc，它还能把 Markdown 转成 PowerPoint 幻灯片。'),
     formats: [
-      fmt('txt', 'TXT', ['txt', 'log', 'cxlog', 'py', 'pac', 'bat', 'command', 'ino', 'pde', 'jsp'], {
+      fmt('txt', 'TXT', ['txt', 'log', 'cxlog', 'py', 'pac', 'bat', 'cmd', 'command', 'ps1', 'lua', 'css', 'sql', 'hql', 'dbml', 'ahk', 'ini', 'rsc',
+        'c', 'h', 'cpp', 'cc', 'cxx', 'hpp', 'hh', 'hxx', 'cs', 'dart', 'java', 'ino', 'pde', 'jsp', 'jsx'], {
         name: T('Plain text', '텍스트 파일', '纯文本'),
         about: T('TXT is plain text without any formatting, the simplest and most portable document format. The only thing that can differ is the character encoding (UTF-8, UTF-16 or a legacy code page).',
           'TXT는 서식이 전혀 없는 순수 텍스트로, 가장 단순하고 어디서나 열리는 문서 형식입니다. 다를 수 있는 건 문자 인코딩(UTF-8, UTF-16, CP949 같은 옛 코드 페이지)뿐입니다.',
@@ -856,6 +870,9 @@ export const CATEGORIES = [
       fmt('ics', 'iCalendar', ['ics', 'ical'], { brand: 'calendar events', koJong: 0 }),
       fmt('har', 'HAR', ['har'], { brand: 'browser network log (HTTP Archive)' }),
       fmt('plist', 'PLIST', ['plist'], { brand: 'Apple property list' }),
+      fmt('mdb', 'MDB', ['mdb'], { brand: 'Access 2000-2003 databases' }),
+      fmt('scel', 'SCEL', ['scel'], { brand: 'Sogou Pinyin dictionaries', koJong: 2 }),
+      fmt('fcpxml', 'FCPXML', ['fcpxml'], { brand: 'Final Cut Pro X timelines, for Premiere Pro', koJong: 2 }),
     ],
     routes: [
       { from: ['json', 'jsonl', 'yaml', 'toml', 'xml'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml', 'csv', 'xlsx'], engine: 'builtin', extras: ['tables'] },
@@ -863,6 +880,9 @@ export const CATEGORIES = [
       { from: ['vcf'], to: ['csv', 'xlsx'], engine: 'builtin', extras: ['utf8'] },
       { from: ['csv'], to: ['vcf', 'ics'], engine: 'builtin' },
       { from: ['ics'], to: ['csv'], engine: 'builtin', extras: ['utf8'] },
+      { from: ['mdb'], to: ['json', 'yaml', 'toml', 'xml'], engine: 'builtin' },
+      { from: ['scel'], to: ['txt', 'yaml'], engine: 'builtin' },
+      { from: ['fcpxml'], to: ['xml'], engine: 'builtin' },
       { from: ['har'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml', 'csv'], engine: 'builtin' },
       { from: ['plist'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml', 'csv', 'txt'], engine: 'builtin' },
       { from: ['pal', 'gpl', 'act'], to: ['gpl', 'act', 'txt', 'json', 'png', 'svg', 'pdf'], engine: 'builtin' },
@@ -965,7 +985,7 @@ export const CATEGORIES = [
       fmt('wmv', 'WMV', ['wmv', 'asf']),
       fmt('flv', 'FLV', ['flv', 'f4v']),
       fmt('mpg', 'MPEG', ['mpg', 'mpeg', 'mpe', 'm1v', 'm2v', 'dat'], { brand: 'MPEG-1/2, Video CD (.dat)' }),
-      fmt('ts', 'TS', ['ts']),
+      fmt('ts', 'TS', ['ts', 'trp']),
       fmt('m2ts', 'M2TS', ['m2ts', 'mts', 'm2t'], { display: 'M2TS/MTS' }),
       fmt('3gp', '3GP', ['3gp', '3gpp']),
       fmt('3g2', '3G2', ['3g2']),
@@ -983,6 +1003,8 @@ export const CATEGORIES = [
       fmt('usm', 'USM', ['usm'], { brand: 'CRI Sofdec game video' }),
       fmt('bik', 'BIK', ['bik'], { brand: 'Bink game video' }),
       fmt('flc', 'FLIC', ['flc', 'fli'], { brand: 'Autodesk Animator' }),
+      fmt('m3u8', 'M3U8', ['m3u8'], { brand: 'HLS playlist of segments on this computer' }),
+      fmt('ifo', 'IFO', ['ifo'], { brand: 'DVD folder (VIDEO_TS) without copy protection' }),
       fmt('m4s', 'M4S', ['m4s'], { brand: 'DASH video segment' }),
       fmt('h264', 'H.264', ['h264', '264'], { brand: 'raw H.264 stream' }),
       fmt('h265', 'H.265', ['h265', '265', 'hevc'], { brand: 'raw HEVC stream' }),
@@ -993,6 +1015,7 @@ export const CATEGORIES = [
       { from: VIDEO_READ, to: ['png', 'jpg'], engine: 'ffmpeg', extras: ['frames', 'livePhoto'],
         note: T('one still frame or every frame', '정지 이미지 한 장 또는 모든 프레임', '一张静止画面或每一帧') },
       { from: ['gif', 'apng'], to: ['mp4', 'webm', 'mov'], engine: 'ffmpeg' },
+      { from: ['ifo'], to: ['mkv', 'mp4', 'webm', 'mov', 'avi', 'mp3', 'm4a'], engine: 'ffmpeg' },
       { from: ['iso'], to: ['mkv', 'mp4', 'webm', 'mov', 'avi', 'mp3', 'm4a'], engine: 'ffmpeg',
         note: T('DVD-Video disc images without copy protection', '복제 방지가 없는 DVD 비디오 디스크 이미지', '无复制保护的 DVD 视频光盘镜像') },
     ],
@@ -1060,11 +1083,14 @@ export const CATEGORIES = [
       fmt('s3m', 'S3M', ['s3m'], { brand: 'Scream Tracker 3 module', koJong: 1 }),
       fmt('m4r', 'M4R', ['m4r'], { brand: 'iPhone ringtone (at most 40 seconds)', koJong: 2 }),
       fmt('qta', 'QTA', ['qta'], { brand: 'QuickTime audio' }),
+      fmt('mid', 'MIDI', ['mid', 'midi'], { brand: 'to sheet music', koJong: 0 }),
+      fmt('musicxml', 'MusicXML', ['musicxml'], { brand: 'sheet music (MuseScore and other notation programs)', koJong: 2 }),
     ],
     routes: [
       { from: ['mp3', 'm4a', 'm4b', 'aac', 'wav', 'flac', 'ogg', 'opus', 'wma', 'aiff', 'ac3', 'amr', 'au', 'caf', 'weba', 'mka', 'mp2', 'dss', 'voc',
         'wv', 'tta', 'w64', 'eac3', 'ape', 'mpc', 'tak', 'dsf', 'dff', 'dts', 'spx', 'xm', 'it', 's3m', 'qta'],
         to: ['mp3', 'm4a', 'm4r', 'wav', 'flac', 'ogg', 'opus', 'aac', 'wv', 'tta', 'w64', 'ac3', 'eac3'], engine: 'ffmpeg', extras: ['mp3128', 'alac'] },
+      { from: ['mid'], to: ['musicxml'], engine: 'builtin' },
     ],
   },
   {
@@ -1315,13 +1341,15 @@ export const CATEGORIES = [
       fmt('gpx', 'GPX', ['gpx'], { brand: 'GPS tracks and waypoints' }),
       fmt('shp', 'Shapefile', ['shp'], { brand: 'Esri Shapefile (.shp with .dbf, .prj, .cpg)' }),
       fmt('osm', 'OSM', ['osm'], { brand: 'OpenStreetMap XML', koJong: 1 }),
+      fmt('gpkg', 'GeoPackage', ['gpkg'], { brand: 'OGC GeoPackage (vector layers)', koJong: 0 }),
+      fmt('rtz', 'RTZ', ['rtz'], { brand: 'ship routes (ECDIS, IEC 61174)' }),
       fmt('fit', 'FIT', ['fit'], { brand: 'Garmin activity file' }),
     ],
     routes: [
-      { from: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'osm', 'fit'], to: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'csv'], engine: 'builtin', extras: ['wgs84', 'geoZip'] },
-      { from: ['geojson', 'kml', 'kmz', 'gpx', 'shp'], to: ['xlsx', 'json'], engine: 'builtin', via: 'CSV',
+      { from: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'osm', 'fit', 'gpkg', 'rtz'], to: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'rtz', 'csv'], engine: 'builtin', extras: ['wgs84', 'geoZip'] },
+      { from: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'gpkg', 'rtz'], to: ['xlsx', 'json'], engine: 'builtin', via: 'CSV',
         note: T('one row per feature, with its coordinates', '지형지물마다 좌표와 함께 한 행씩', '每个要素一行，附带坐标') },
-      { from: ['csv'], to: ['geojson', 'kml', 'kmz', 'gpx', 'shp'], engine: 'builtin', extras: ['wgs84'],
+      { from: ['csv'], to: ['geojson', 'kml', 'kmz', 'gpx', 'shp', 'rtz'], engine: 'builtin', extras: ['wgs84'],
         note: T('a CSV with longitude and latitude columns or WKT', '경도·위도 열이나 WKT 열이 있는 CSV', '包含经度、纬度列或 WKT 列的 CSV') },
     ],
   },
