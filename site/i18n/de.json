@@ -240,6 +240,7 @@
   },
   "footer": {
     "tagline": "Ziehen. Ablegen. Fertig.",
+    "toTop": "Nach oben",
     "license": "MIT-Lizenz",
     "notices": "Hinweise zu Drittanbietern",
     "signing": "Richtlinie zur Codesignatur",
