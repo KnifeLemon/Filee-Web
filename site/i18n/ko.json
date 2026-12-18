@@ -240,6 +240,7 @@
   },
   "footer": {
     "tagline": "끌어서 놓으면, 변환 끝.",
+    "toTop": "맨 위로",
     "license": "MIT 라이선스",
     "notices": "서드파티 고지",
     "signing": "Code signing policy",

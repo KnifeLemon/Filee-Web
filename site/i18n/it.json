@@ -240,6 +240,7 @@
   },
   "footer": {
     "tagline": "Trascina, rilascia, converti.",
+    "toTop": "Torna su",
     "license": "Licenza MIT",
     "notices": "Note di terze parti",
     "signing": "Criteri di firma del codice",

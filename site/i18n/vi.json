@@ -240,6 +240,7 @@
   },
   "footer": {
     "tagline": "Kéo, thả, xong.",
+    "toTop": "Lên đầu trang",
     "license": "Giấy phép MIT",
     "notices": "Thông báo của bên thứ ba",
     "signing": "Chính sách ký mã",

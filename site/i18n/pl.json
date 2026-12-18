@@ -240,6 +240,7 @@
   },
   "footer": {
     "tagline": "Przeciągnij. Upuść. Gotowe.",
+    "toTop": "Do góry",
     "license": "Licencja MIT",
     "notices": "Informacje o komponentach zewnętrznych",
     "signing": "Zasady podpisywania kodu",
