@@ -97,6 +97,9 @@
     "title": "So sieht es aus",
     "lead": "Kurze Clips direkt aus der App. Die Markierung zeigt, mit welcher Version die Funktion kam.",
     "since": "Seit {release}",
+    "filter": "Nach Version filtern",
+    "all": "Alle",
+    "showAll": "Alle zeigen",
     "items": {
       "2.7": {
         "sign": { "title": "PDF unterschreiben", "text": "Zeichne deine Unterschrift, tippe sie oder nimm sie aus einem Foto. „PDF unterschreiben“ fügst du aus der Palette hinzu; das Original bleibt unverändert." },

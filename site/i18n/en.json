@@ -97,6 +97,9 @@
     "title": "See it in action",
     "lead": "Short clips from the app itself. The tag says which version each one arrived in.",
     "since": "Since {release}",
+    "filter": "Filter by version",
+    "all": "All",
+    "showAll": "Show all",
     "items": {
       "2.7": {
         "sign": { "title": "Sign a PDF", "text": "Draw your signature, type it or take it from a photo, and put it on the page. Add Sign PDF to a donut from the palette; the original PDF stays as it is." },

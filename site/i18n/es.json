@@ -97,6 +97,9 @@
     "title": "Míralo en acción",
     "lead": "Clips cortos de la propia aplicación. La etiqueta indica en qué versión llegó cada función.",
     "since": "Desde la {release}",
+    "filter": "Filtrar por versión",
+    "all": "Todos",
+    "showAll": "Ver todos",
     "items": {
       "2.7": {
         "sign": { "title": "Firma un PDF", "text": "Dibuja tu firma, escríbela o sácala de una foto y ponla en la página. Añade Firmar PDF al menú desde la paleta; el original no cambia." },
