@@ -31,6 +31,12 @@
     "sponsored": "Patrocinado por",
     "formats": "Explora {formatCount} formatos"
   },
+  "finder": {
+    "title": "¿Qué quieres convertir?",
+    "from": "De",
+    "to": "A",
+    "go": "Ver cómo"
+  },
   "demo": {
     "label": "Pruébalo aquí",
     "hint": "Arrastra un archivo al escenario",
