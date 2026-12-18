@@ -31,6 +31,12 @@
     "sponsored": "Unterstützt von",
     "formats": "{formatCount} Formate ansehen"
   },
+  "finder": {
+    "title": "Was möchtest du umwandeln?",
+    "from": "Von",
+    "to": "Nach",
+    "go": "So geht’s"
+  },
   "demo": {
     "label": "Hier ausprobieren",
     "hint": "Ziehe eine Datei auf die Bühne",

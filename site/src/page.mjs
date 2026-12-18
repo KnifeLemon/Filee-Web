@@ -2,7 +2,7 @@
 // Texts come from i18n/<lang>.json, every format fact and count from catalog.mjs.
 
 import {
-  CATEGORIES, DEMO_DONUTS, ENGINES, FAQ, MARQUEE, PAIRS, VERSION, L, countFormats, enginesOf, fill, label, vars,
+  CATEGORIES, DEMO_DONUTS, ENGINES, FAQ, MARQUEE, PAIRS, VERSION, L, countFormats, enginesOf, fill, label, pairSlug, vars,
 } from './catalog.mjs';
 import {
   DOWNLOAD, REPO, SITE, alternatesOf, brandLogo, downloadCard, engineBadge, escape, icon, pairLinks, paths, renderDocument,
@@ -240,6 +240,26 @@ function hwpPoints(t) {
 }
 
 /** Renders the home page for language t; languages lists every translation (for links and hreflang). */
+/** "Convert [from] to [to]": picks one of the conversion guides (PAIRS). Without JavaScript the form opens the format
+ *  catalog; main.js fills the second list for the chosen source and opens the guide. */
+function formatFinder(t) {
+  const sources = [...new Set(PAIRS.map(p => p.from))];
+  const first = PAIRS[0];
+  const targets = Object.fromEntries(sources.map(from => [from,
+    PAIRS.filter(p => p.from === from).map(p => [label(p.to, t.lang), paths.convert(t, pairSlug(p))])]));
+  const option = (value, text, selected) => `<option value="${escape(value)}"${selected ? ' selected' : ''}>${escape(text)}</option>`;
+  return `<form class="finder" action="${paths.formats(t)}" data-finder data-reveal>
+        <p class="finder-title" id="finder-title">${escape(t.finder.title)}</p>
+        <div class="finder-row" role="group" aria-labelledby="finder-title">
+          <label><span class="sr-only">${escape(t.finder.from)}</span><select name="from" data-finder-from>${sources.map(f => option(f, label(f, t.lang), f === first.from)).join('')}</select></label>
+          <span class="finder-arrow" aria-hidden="true">→</span>
+          <label><span class="sr-only">${escape(t.finder.to)}</span><select name="to" data-finder-to>${targets[first.from].map(([text, href]) => option(href, text, false)).join('')}</select></label>
+          <button class="btn btn-primary" type="submit">${escape(t.finder.go)}</button>
+        </div>
+        <script type="application/json" data-finder-targets>${JSON.stringify(targets).replaceAll('<', '\\u003c')}</script>
+      </form>`;
+}
+
 export function renderPage(t, languages, assets) {
   const v = vars(t.lang);
   const f = text => fill(text, v);
@@ -270,7 +290,8 @@ export function renderPage(t, languages, assets) {
         <a class="btn btn-primary btn-large" href="#download">${icon('download')}<span>${escape(t.hero.download)}</span></a>
         <a class="btn btn-ghost btn-large" href="${paths.formats(t)}">${icon('stack')}<span>${escape(f(t.hero.formats))}</span></a>
       </div>
-      <p class="cta-note" data-reveal><span data-version></span>${escape(t.hero.downloadNote)}</p>${heroSponsors(t, assets.supporters ?? NOBODY)}
+      <p class="cta-note" data-reveal><span data-version></span>${escape(t.hero.downloadNote)}</p>
+      ${formatFinder(t)}${heroSponsors(t, assets.supporters ?? NOBODY)}
     </div>
 
     <div class="demo" data-demo aria-label="${escape(t.demo.label)}">
