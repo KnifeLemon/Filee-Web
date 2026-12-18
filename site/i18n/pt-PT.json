@@ -37,6 +37,12 @@
     "to": "Para",
     "go": "Veja como"
   },
+  "proof": {
+    "stars": "estrelas no GitHub",
+    "downloads": "transferências",
+    "formats": "formatos",
+    "languages": "idiomas"
+  },
   "demo": {
     "label": "Experimenta aqui",
     "hint": "Arrasta um ficheiro para esta área",

@@ -37,6 +37,12 @@
     "to": "Hedef",
     "go": "Nasıl yapılır"
   },
+  "proof": {
+    "stars": "GitHub yıldızı",
+    "downloads": "indirme",
+    "formats": "biçim",
+    "languages": "dil"
+  },
   "demo": {
     "label": "Burada deneyin",
     "hint": "Bir dosyayı sahneye sürükleyin",

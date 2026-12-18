@@ -196,6 +196,10 @@ a.badge:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent)
 }
 @keyframes word-in { from { opacity: 0; transform: translateY(0.45em); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); max-width: 34em; }
+/* Proof strip: big number, small label, under the lead. */
+.proof { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.proof li { display: flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.proof strong { color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .cta-note { margin-top: 14px; color: var(--muted); font-size: 14px; }
 /* Format finder: "Convert [from] → [to]" under the hero buttons. */

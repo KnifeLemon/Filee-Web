@@ -8,7 +8,8 @@ import {
   DOWNLOAD, REPO, SITE, alternatesOf, brandLogo, downloadCard, engineBadge, escape, icon, pairLinks, paths, renderDocument,
 } from './layout.mjs';
 import { NOBODY, heroSponsors, supportersSection } from './sponsors.mjs';
-import { LANGUAGE } from './languages.mjs';
+import { LANGUAGE, LANGUAGES } from './languages.mjs';
+import { proofStrip } from './proof.mjs';
 import { md, terminal } from './cli-page.mjs';
 
 export { DOWNLOAD, INLINE_SCRIPTS, REPO, SITE } from './layout.mjs';
@@ -286,6 +287,7 @@ export function renderPage(t, languages, assets) {
       <a class="badge" href="${REPO}/releases/latest" rel="noopener" data-reveal>${escape(f(t.hero.badge))}</a>
       <h1 class="hero-title"><span class="kicker">${escape(f(t.hero.kicker))}</span> ${t.hero.title.map((w, i) => `<span class="word" style="--i:${i}">${escape(w)}</span>`).join(' ')}</h1>
       <p class="lead" data-reveal>${escape(f(t.hero.lead))}</p>
+      ${proofStrip(t, assets.proof ?? {}, v.formatCount, LANGUAGES.length)}
       <div class="cta" data-reveal>
         <a class="btn btn-primary btn-large" href="#download">${icon('download')}<span>${escape(t.hero.download)}</span></a>
         <a class="btn btn-ghost btn-large" href="${paths.formats(t)}">${icon('stack')}<span>${escape(f(t.hero.formats))}</span></a>

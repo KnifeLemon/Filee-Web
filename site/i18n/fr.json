@@ -37,6 +37,12 @@
     "to": "Vers",
     "go": "Voir comment"
   },
+  "proof": {
+    "stars": "étoiles sur GitHub",
+    "downloads": "téléchargements",
+    "formats": "formats",
+    "languages": "langues"
+  },
   "demo": {
     "label": "Essayez ici",
     "hint": "Faites glisser un fichier sur la scène",

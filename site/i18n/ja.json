@@ -37,6 +37,12 @@
     "to": "変換先",
     "go": "方法を見る"
   },
+  "proof": {
+    "stars": "GitHub スター",
+    "downloads": "ダウンロード",
+    "formats": "形式",
+    "languages": "言語"
+  },
   "demo": {
     "label": "ここで試す",
     "hint": "ファイルをここへドラッグ",
