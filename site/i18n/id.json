@@ -31,6 +31,18 @@
     "sponsored": "Didukung oleh",
     "formats": "Jelajahi {formatCount} format"
   },
+  "finder": {
+    "title": "Apa yang ingin Anda konversi?",
+    "from": "Dari",
+    "to": "Ke",
+    "go": "Lihat caranya"
+  },
+  "proof": {
+    "stars": "bintang GitHub",
+    "downloads": "unduhan",
+    "formats": "format",
+    "languages": "bahasa"
+  },
   "demo": {
     "label": "Coba di sini",
     "hint": "Seret file ke panggung",

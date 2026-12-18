@@ -31,6 +31,18 @@
     "sponsored": "후원사",
     "formats": "지원 형식 {formatCount}가지 보기"
   },
+  "finder": {
+    "title": "무엇을 변환하시나요?",
+    "from": "원본 형식",
+    "to": "변환할 형식",
+    "go": "방법 보기"
+  },
+  "proof": {
+    "stars": "GitHub 스타",
+    "downloads": "다운로드",
+    "formats": "형식",
+    "languages": "언어"
+  },
   "demo": {
     "label": "여기서 직접 해보세요",
     "hint": "파일을 끌어 보세요",

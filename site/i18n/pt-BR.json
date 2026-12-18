@@ -31,6 +31,18 @@
     "sponsored": "Patrocinado por",
     "formats": "Explore {formatCount} formatos"
   },
+  "finder": {
+    "title": "O que você quer converter?",
+    "from": "De",
+    "to": "Para",
+    "go": "Veja como"
+  },
+  "proof": {
+    "stars": "estrelas no GitHub",
+    "downloads": "downloads",
+    "formats": "formatos",
+    "languages": "idiomas"
+  },
   "demo": {
     "label": "Experimente aqui",
     "hint": "Arraste um arquivo para esta área",

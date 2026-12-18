@@ -31,6 +31,18 @@
     "sponsored": "Được tài trợ bởi",
     "formats": "Xem {formatCount} định dạng"
   },
+  "finder": {
+    "title": "Bạn muốn chuyển đổi gì?",
+    "from": "Từ",
+    "to": "Sang",
+    "go": "Xem cách làm"
+  },
+  "proof": {
+    "stars": "sao trên GitHub",
+    "downloads": "lượt tải",
+    "formats": "định dạng",
+    "languages": "ngôn ngữ"
+  },
   "demo": {
     "label": "Thử ngay tại đây",
     "hint": "Kéo một tệp vào khung này",

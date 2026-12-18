@@ -31,6 +31,18 @@
     "sponsored": "贊助商",
     "formats": "瀏覽全部 {formatCount} 種格式"
   },
+  "finder": {
+    "title": "你想轉換什麼？",
+    "from": "來源格式",
+    "to": "目標格式",
+    "go": "查看方法"
+  },
+  "proof": {
+    "stars": "GitHub 星星",
+    "downloads": "次下載",
+    "formats": "種格式",
+    "languages": "種語言"
+  },
   "demo": {
     "label": "在這裡試試看",
     "hint": "把檔案拖到這裡",
