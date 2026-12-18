@@ -156,6 +156,20 @@ p { margin: 0; }
 .lang-menu summary::-webkit-details-marker { display: none; }
 .lang-menu summary .icon { width: 18px; height: 18px; flex: none; fill: currentColor; }
 .lang-menu summary:hover { color: var(--ink); background: var(--accent-soft); }
+/* "More" in the header: the links that don't fit the row, in a small list like the language menu's. */
+.nav-more { position: relative; }
+.nav-more summary { list-style: none; display: flex; align-items: center; gap: 2px; cursor: pointer; color: var(--muted); font-weight: 550; font-size: 15px; white-space: nowrap; transition: color 0.2s; }
+.nav-more summary::-webkit-details-marker { display: none; }
+.nav-more summary:hover, .nav-more:has([aria-current]) summary { color: var(--ink); }
+.nav-more summary .icon { width: 18px; height: 18px; fill: currentColor; transform: rotate(90deg); transition: transform 0.2s; }
+.nav-more[open] summary .icon { transform: rotate(-90deg); }
+.nav-more ul {
+  position: absolute; inset-inline-start: -12px; top: calc(100% + 12px); z-index: 20; list-style: none; margin: 0; padding: 6px; min-width: 180px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+}
+.nav-links .nav-more a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--ink); }
+.nav-links .nav-more a:hover, .nav-links .nav-more a[aria-current] { background: var(--accent-soft); }
+.nav:has(.nav-more[open]) { z-index: 70; }
 /* An open menu lifts the header over the hero's demo donut and its drag ghost (z-index 55 and 60). */
 .nav:has(.lang-menu[open]) { z-index: 70; }
 /* Two columns that scroll inside the window once the languages outgrow it; one column on phones (below). */
