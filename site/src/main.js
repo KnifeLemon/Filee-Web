@@ -507,6 +507,40 @@ function setupClips() {
 }
 
 /**
+ * What's new filter: version chips and, under "All", the first FIRST clips with a "Show all" button. Without
+ * JavaScript every clip shows and the chips stay hidden.
+ */
+function setupClipFilter() {
+  const bar = document.querySelector('[data-clip-filter]');
+  if (!bar) return;
+  const FIRST = 6;
+  const section = bar.closest('section');
+  const cards = [...section.querySelectorAll('li[data-release]')];
+  const more = section.querySelector('[data-clip-more]');
+  let release = '', expanded = false;
+  const render = () => {
+    const shown = cards.filter(card => !release || card.dataset.release === release);
+    const limit = release || expanded ? Infinity : FIRST;
+    cards.forEach(card => { card.hidden = !shown.includes(card) || shown.indexOf(card) >= limit; });
+    more.hidden = shown.length <= limit;
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.release === release)));
+  };
+  bar.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    release = button.dataset.release;
+    render();
+  });
+  more.querySelector('button').addEventListener('click', () => {
+    expanded = true;
+    render();
+    cards[FIRST]?.querySelector('button')?.focus(); // keyboard users land on the first new clip
+  });
+  bar.hidden = false;
+  render();
+}
+
+/**
  * The feature showcase's scroll motion: GSAP (served from this site, see build.mjs) is loaded only when the section
  * comes near and only without reduced motion.
  */
@@ -940,6 +974,7 @@ setupReveal();
 setupDemo();
 setupVideo();
 setupClips();
+setupClipFilter();
 setupShowcase();
 setupTilt();
 setupGitHub();

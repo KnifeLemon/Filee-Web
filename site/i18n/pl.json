@@ -97,6 +97,9 @@
     "title": "Zobacz w działaniu",
     "lead": "Krótkie klipy prosto z aplikacji. Etykieta pokazuje, w której wersji pojawiła się każda funkcja.",
     "since": "Od wersji {release}",
+    "filter": "Filtruj według wersji",
+    "all": "Wszystkie",
+    "showAll": "Pokaż wszystkie",
     "items": {
       "2.7": {
         "sign": { "title": "Podpisz PDF", "text": "Narysuj podpis, wpisz go lub weź ze zdjęcia i umieść na stronie. Dodaj „Podpisz PDF” do menu z palety; oryginał się nie zmienia." },

@@ -97,6 +97,9 @@
     "title": "Xem tận mắt",
     "lead": "Những đoạn clip ngắn lấy từ chính ứng dụng. Nhãn cho biết mỗi tính năng có từ phiên bản nào.",
     "since": "Từ {release}",
+    "filter": "Lọc theo phiên bản",
+    "all": "Tất cả",
+    "showAll": "Xem tất cả",
     "items": {
       "2.7": {
         "sign": { "title": "Ký tệp PDF", "text": "Vẽ chữ ký, gõ tên hoặc lấy từ ảnh rồi đặt lên trang. Thêm Ký PDF vào vòng tròn từ bảng chọn; tệp PDF gốc vẫn giữ nguyên." },

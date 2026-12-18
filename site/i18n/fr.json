@@ -97,6 +97,9 @@
     "title": "Voyez-le en action",
     "lead": "De courts extraits tirés de l'application. L'étiquette indique la version qui a apporté chaque fonction.",
     "since": "Depuis la {release}",
+    "filter": "Filtrer par version",
+    "all": "Tous",
+    "showAll": "Tout afficher",
     "items": {
       "2.7": {
         "sign": { "title": "Signer un PDF", "text": "Dessinez votre signature, tapez-la ou prenez-la sur une photo. Ajoutez « Signer le PDF » au menu depuis la palette ; l'original reste intact." },
