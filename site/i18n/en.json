@@ -240,6 +240,7 @@
   },
   "footer": {
     "tagline": "Drag. Drop. Converted.",
+    "toTop": "Back to top",
     "license": "MIT License",
     "notices": "Third-party notices",
     "signing": "Code signing policy",

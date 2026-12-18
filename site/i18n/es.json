@@ -240,6 +240,7 @@
   },
   "footer": {
     "tagline": "Arrastra. Suelta. Convertido.",
+    "toTop": "Volver arriba",
     "license": "Licencia MIT",
     "notices": "Avisos de terceros",
     "signing": "Política de firma de código",
