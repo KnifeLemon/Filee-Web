@@ -317,11 +317,16 @@ function header(t, languages, alternates, current) {
       ${link(`${home}#how`, t.nav.how, 'how')}
       ${link(`${home}#features`, t.nav.features, 'features')}
       ${link(paths.formats(t), t.nav.formats, 'formats')}
-      ${link(paths.cli(t), t.nav.cli, 'cli')}
-      ${link(paths.presets(t), t.nav.presets, 'presets')}
-      ${link(`${home}#hwp`, t.nav.hwp, 'hwp')}
       ${link(`${home}#faq`, t.nav.faq, 'faq')}
       ${link(paths.blog(t), t.nav.blog, 'blog')}
+      <details class="nav-more">
+        <summary>${escape(t.nav.more)}${icon('chevron')}</summary>
+        <ul>
+          <li>${link(paths.cli(t), t.nav.cli, 'cli')}</li>
+          <li>${link(paths.presets(t), t.nav.presets, 'presets')}</li>
+          <li>${link(`${home}#hwp`, t.nav.hwp, 'hwp')}</li>
+        </ul>
+      </details>
     </nav>
     <div class="nav-actions">
       ${languageMenu(t, languages, alternates)}
