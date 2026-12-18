@@ -170,6 +170,20 @@ p { margin: 0; }
 .nav-links .nav-more a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--ink); }
 .nav-links .nav-more a:hover, .nav-links .nav-more a[aria-current] { background: var(--accent-soft); }
 .nav:has(.nav-more[open]) { z-index: 70; }
+/* The phone and tablet menu (below 980 px, where .nav-links is hidden): every header link in a list under the header. */
+.nav-menu { display: none; }
+.nav-menu summary { list-style: none; display: flex; padding: 8px; border-radius: 999px; cursor: pointer; color: var(--ink); }
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu summary .icon { width: 22px; height: 22px; fill: currentColor; }
+.nav-menu summary:hover, .nav-menu[open] summary { background: var(--accent-soft); }
+.nav-menu ul {
+  position: fixed; top: 60px; inset-inline: 16px; z-index: 20; list-style: none; margin: 0; padding: 6px;
+  max-height: calc(100dvh - 84px); overflow: auto; overscroll-behavior: contain;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+}
+.nav-menu a { display: block; padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--ink); font-weight: 550; }
+.nav-menu a:hover, .nav-menu a[aria-current] { background: var(--accent-soft); }
+.nav:has(.nav-menu[open]) { z-index: 70; }
 /* An open menu lifts the header over the hero's demo donut and its drag ghost (z-index 55 and 60). */
 .nav:has(.lang-menu[open]) { z-index: 70; }
 /* Two columns that scroll inside the window once the languages outgrow it; one column on phones (below). */
@@ -885,6 +899,7 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
   .hero-sponsors { flex-direction: column; gap: 10px; }
   .demo { max-width: 560px; margin: 0 auto; width: 100%; }
   .nav-links { display: none; }
+  .nav-menu { display: block; }
   .nav-inner { justify-content: space-between; }
   .steps, .bento { grid-template-columns: 1fr 1fr; }
   .hwp { grid-template-columns: 1fr; }
@@ -902,6 +917,8 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .nav-inner { padding: 10px 16px; gap: 10px; }
+  /* Room for the menu button next to Download, also in wider scripts (Arabic). */
+  .nav-actions { gap: 6px; }
   .nav .btn-small span, .lang-menu summary span { display: none; }
   /* The language list spans the screen under the header, one column, scrolling. */
   .lang-menu ul { position: fixed; top: 60px; inset-inline: 16px; grid-template-columns: minmax(0, 1fr); max-height: calc(100dvh - 84px); }

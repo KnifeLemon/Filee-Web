@@ -903,10 +903,13 @@ function setupNav() {
   addEventListener('scroll', update, { passive: true });
   update();
 
-  // The header's "More" and the language menus: a click outside or Escape closes the open one; opening one closes the other.
-  const menus = [...document.querySelectorAll('.lang-menu, .nav-more')];
+  // The header's "More", the phone menu and the language menus: a click outside or Escape closes the open one; opening one
+  // closes the other. The phone menu closes too when one of its links is chosen (most are links to this page's sections).
+  const menus = [...document.querySelectorAll('.lang-menu, .nav-more, .nav-menu')];
   if (!menus.length) return;
-  document.addEventListener('click', e => { for (const menu of menus) if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('click', e => {
+    for (const menu of menus) if (menu.open && (!menu.contains(e.target) || (menu.matches('.nav-menu') && e.target.closest('a')))) menu.open = false;
+  });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const menu = menus.find(m => m.open);
