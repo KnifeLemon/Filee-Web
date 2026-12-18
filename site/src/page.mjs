@@ -386,7 +386,11 @@ export function renderPage(t, languages, assets) {
 
   ${supportersSection(t, assets.supporters ?? NOBODY)}
 
-  ${downloadCard(t, { title: t.download.title, text: f(t.download.text), button: t.download.button })}`;
+  ${downloadCard(t, { title: t.download.title, text: f(t.download.text), button: t.download.button })}
+  <div class="dl-bar" data-dl-bar>
+    <p>${brandLogo('bar')}<span>${escape(t.footer.tagline)}</span></p>
+    <a class="btn btn-primary btn-small" href="${DOWNLOAD}" data-download>${icon('download')}<span data-download-label>${escape(t.download.button)}</span></a>
+  </div>`;
 
   return renderDocument({
     t, languages, assets, alternates, extraHead,

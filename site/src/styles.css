@@ -589,6 +589,19 @@ kbd { display: inline-block; padding: 2px 8px; border-radius: 7px; font: 700 13p
 body:has(.lang-banner.is-visible) .to-top { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 88px); }
 /* Above the home page download bar too (#59), which is near the corner on narrow phones. */
 body:has(.dl-bar.is-shown) .to-top { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 60px); }
+
+/* Home page download bar (setupDownloadBar): between the hero and the download card. Never shown without JavaScript. */
+.dl-bar {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 24px); padding: 7px; padding-inline-start: 14px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  translate: -50% 0; transition: opacity 0.3s, translate 0.45s var(--ease-spring), visibility 0.3s;
+}
+.dl-bar p { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 750; white-space: nowrap; }
+.dl-bar .logo { width: 28px; height: 28px; flex: none; }
+.dl-bar:not(.is-shown), body:has(.lang-banner.is-visible) .dl-bar { opacity: 0; translate: -50% 150%; visibility: hidden; }
+@media (max-width: 640px) { .dl-bar p span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-bar { transition: none; } }
 .lang-banner a { color: inherit; font-weight: 750; }
 .lang-banner button { border: 0; background: rgba(255, 255, 255, 0.15); color: inherit; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; }
 

@@ -720,6 +720,24 @@ function setupGitHub() {
  * to GitHub for a star or an issue,
  * which visitors who download from here would otherwise never see.
  */
+/** Home page: the download bar shows once the hero has scrolled away, and goes again when the download card is near. */
+function setupDownloadBar() {
+  const bar = document.querySelector('[data-dl-bar]');
+  const hero = document.querySelector('.hero');
+  const card = document.getElementById('download');
+  if (!bar || !hero || !card || !('IntersectionObserver' in window)) return;
+  let pastHero = false, atCard = false;
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.target === hero) pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      else atCard = e.isIntersecting || e.boundingClientRect.top < 0;
+    }
+    bar.classList.toggle('is-shown', pastHero && !atCard);
+  });
+  io.observe(hero);
+  io.observe(card);
+}
+
 function setupDownloadGuide() {
   const t = page.afterDownload;
   if (!t || typeof HTMLDialogElement !== 'function') return;
@@ -948,6 +966,7 @@ setupShowcase();
 setupTilt();
 setupGitHub();
 setupDownloadGuide();
+setupDownloadBar();
 setupFaq();
 setupCopyCommand();
 setupLanguageBanner();
