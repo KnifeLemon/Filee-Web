@@ -863,7 +863,9 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
 
 /* ───────── Responsive ───────── */
 @media (max-width: 980px) {
-  .hero { grid-template-columns: 1fr; }
+  /* The hero is the full width here: clip the demo's donut at the screen edge, or RTL pages scroll sideways
+     (body's overflow-x: hidden only stops the right side). Not on html: that would unstick the header. */
+  .hero { grid-template-columns: 1fr; overflow-x: clip; }
   .hero-copy { text-align: center; }
   .lead { margin: 0 auto; }
   .cta, .hero-sponsors, .hero-sponsors ul { justify-content: center; }
