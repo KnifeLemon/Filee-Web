@@ -288,6 +288,13 @@ export function renderPage(t, languages, assets) {
     </div>
   </section>
 
+  <section class="section" id="how">
+    <header class="section-head" data-reveal><h2>${escape(t.how.title)}</h2></header>
+    <ol class="steps">
+      ${t.how.steps.map((step, i) => `<li class="step" data-reveal style="--i:${i}"><span class="step-number">${i + 1}</span><h3>${escape(step.title)}</h3><p>${escape(step.text)}</p></li>`).join('')}
+    </ol>
+  </section>
+
   <section class="section video-section" id="video">
     <header class="section-head" data-reveal>
       <h2>${escape(t.video.title)}</h2>
@@ -296,13 +303,6 @@ export function renderPage(t, languages, assets) {
     <div class="video-frame" data-reveal>
       <video class="promo" data-src="/media/promo-${t.media}.mp4" poster="/media/poster-${t.media}.jpg" muted playsinline loop controls preload="none" width="1280" height="720" aria-label="${escape(t.video.title)}"></video>
     </div>
-  </section>
-
-  <section class="section" id="how">
-    <header class="section-head" data-reveal><h2>${escape(t.how.title)}</h2></header>
-    <ol class="steps">
-      ${t.how.steps.map((step, i) => `<li class="step" data-reveal style="--i:${i}"><span class="step-number">${i + 1}</span><h3>${escape(step.title)}</h3><p>${escape(step.text)}</p></li>`).join('')}
-    </ol>
   </section>
 
   ${showcase(t, assets)}
