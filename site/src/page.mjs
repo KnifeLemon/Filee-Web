@@ -215,7 +215,7 @@ function featureVideos(t) {
   if (texts.join() !== shown.join()) throw new Error(`featureVideos: texts for ${texts.join(', ')}; clips ${shown.join(', ')}`);
   const cards = FEATURE_VIDEOS.flatMap(({ release, clips }) => clips.map(name => ({ release, name, item: w.items[release][name] })))
     .map(({ release, name, item }, i) => `
-      <li class="news-card" data-reveal style="--i:${i % 3}">
+      <li class="news-card" data-reveal data-release="${release}" style="--i:${i % 3}">
         ${clip({ media: `/media/whats-new/${release}/${name}`, label: item.title, play: t.showcase.play, size: WIDE_CLIP, className: 'clip-wide' })}
         <p class="news-since"><span class="tag tag-release">${escape(fill(w.since, { _lang: t.lang, release }))}</span></p>
         <h3>${escape(item.title)}</h3>
@@ -226,8 +226,12 @@ function featureVideos(t) {
       <h2>${escape(w.title)}</h2>
       <p>${escape(w.lead)}</p>
     </header>
+    <div class="clip-filter" role="group" aria-label="${escape(w.filter)}" data-clip-filter hidden>
+      ${['', ...FEATURE_VIDEOS.map(v => v.release)].map(release => `<button class="btn btn-ghost btn-small" type="button" data-release="${release}" aria-pressed="${!release}">${escape(release || w.all)}</button>`).join('')}
+    </div>
     <ul class="news-grid">${cards}
     </ul>
+    <p class="clip-more" data-clip-more hidden><button class="btn btn-ghost" type="button">${escape(w.showAll)}</button></p>
   </section>`;
 }
 

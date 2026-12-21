@@ -97,6 +97,9 @@
     "title": "Veja em ação",
     "lead": "Clipes curtos da própria aplicação. A etiqueta indica a versão em que cada funcionalidade chegou.",
     "since": "Desde a {release}",
+    "filter": "Filtrar por versão",
+    "all": "Todos",
+    "showAll": "Mostrar todos",
     "items": {
       "2.7": {
         "sign": { "title": "Assine um PDF", "text": "Desenhe a sua assinatura, escreva-a ou retire-a de uma foto e coloque-a na página. Adicione Assinar PDF ao menu pela paleta; o original não muda." },

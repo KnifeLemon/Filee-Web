@@ -97,6 +97,9 @@
     "title": "Lihat cara kerjanya",
     "lead": "Klip pendek langsung dari aplikasinya. Label menunjukkan versi tempat setiap fitur hadir.",
     "since": "Sejak {release}",
+    "filter": "Saring menurut versi",
+    "all": "Semua",
+    "showAll": "Tampilkan semua",
     "items": {
       "2.7": {
         "sign": { "title": "Tanda tangani PDF", "text": "Gambar tanda tangan, ketik, atau ambil dari foto, lalu taruh di halaman. Tambahkan Tanda tangani PDF ke donat dari palet; PDF asli tidak berubah." },

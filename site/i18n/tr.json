@@ -97,6 +97,9 @@
     "title": "Nasıl çalıştığını görün",
     "lead": "Doğrudan uygulamanın kendisinden kısa klipler. Etiket, her özelliğin hangi sürümle geldiğini gösterir.",
     "since": "{release} sürümünden beri",
+    "filter": "Sürüme göre filtrele",
+    "all": "Tümü",
+    "showAll": "Tümünü göster",
     "items": {
       "2.7": {
         "sign": { "title": "PDF imzalayın", "text": "İmzanızı çizin, yazın ya da bir fotoğraftan alın ve sayfaya yerleştirin. PDF'yi imzala aracını paletten menüye ekleyin; özgün PDF değişmez." },
