@@ -32,6 +32,12 @@
     "sponsored": "Con il sostegno di",
     "formats": "Sfoglia {formatCount} formati"
   },
+  "finder": {
+    "title": "Cosa vuoi convertire?",
+    "from": "Da",
+    "to": "A",
+    "go": "Scopri come"
+  },
   "demo": {
     "label": "Provalo qui",
     "hint": "Trascina un file sul palco",

@@ -32,6 +32,12 @@
     "sponsored": "Avec le soutien de",
     "formats": "Parcourir les {formatCount} formats"
   },
+  "finder": {
+    "title": "Que voulez-vous convertir ?",
+    "from": "De",
+    "to": "Vers",
+    "go": "Voir comment"
+  },
   "demo": {
     "label": "Essayez ici",
     "hint": "Faites glisser un fichier sur la scène",

@@ -32,6 +32,12 @@
     "sponsored": "Wspierają nas",
     "formats": "Przeglądaj {formatCount} formatów"
   },
+  "finder": {
+    "title": "Co chcesz przekonwertować?",
+    "from": "Z",
+    "to": "Na",
+    "go": "Zobacz jak"
+  },
   "demo": {
     "label": "Wypróbuj tutaj",
     "hint": "Przeciągnij plik na scenę",

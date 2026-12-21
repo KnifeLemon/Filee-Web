@@ -32,6 +32,12 @@
     "sponsored": "スポンサー",
     "formats": "{formatCount}種類の対応形式を見る"
   },
+  "finder": {
+    "title": "何を変換しますか？",
+    "from": "変換元",
+    "to": "変換先",
+    "go": "方法を見る"
+  },
   "demo": {
     "label": "ここで試す",
     "hint": "ファイルをここへドラッグ",

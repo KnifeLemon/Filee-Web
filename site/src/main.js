@@ -976,9 +976,28 @@ function setupTilt() {
   }
 }
 
+/* ───────── Format finder (home page): "Convert [from] to [to]" opens the conversion guide ───────── */
+
+function setupFinder() {
+  const form = document.querySelector('[data-finder]');
+  if (!form) return;
+  const from = form.querySelector('[data-finder-from]'), to = form.querySelector('[data-finder-to]');
+  let targets = {};
+  try { targets = JSON.parse(form.querySelector('[data-finder-targets]').textContent); } catch { return; }
+  from.addEventListener('change', () => {
+    to.replaceChildren(...(targets[from.value] ?? []).map(([text, href]) => new Option(text, href)));
+  });
+  form.addEventListener('submit', event => {
+    if (!to.value.startsWith('/')) return; // only our own guide pages
+    event.preventDefault();
+    location.href = to.value;
+  });
+}
+
 setupNav();
 setupReveal();
 setupDemo();
+setupFinder();
 setupVideo();
 setupClips();
 setupClipFilter();

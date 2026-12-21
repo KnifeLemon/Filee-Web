@@ -32,6 +32,12 @@
     "sponsored": "Destekleyenler",
     "formats": "{formatCount} biçime göz atın"
   },
+  "finder": {
+    "title": "Neyi dönüştürmek istiyorsunuz?",
+    "from": "Kaynak",
+    "to": "Hedef",
+    "go": "Nasıl yapılır"
+  },
   "demo": {
     "label": "Burada deneyin",
     "hint": "Bir dosyayı sahneye sürükleyin",

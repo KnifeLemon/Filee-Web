@@ -32,6 +32,12 @@
     "sponsored": "Sponsored by",
     "formats": "Browse {formatCount} formats"
   },
+  "finder": {
+    "title": "What do you want to convert?",
+    "from": "From",
+    "to": "To",
+    "go": "Show me how"
+  },
   "demo": {
     "label": "Try it here",
     "hint": "Drag a file onto the stage",
