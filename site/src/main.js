@@ -937,8 +937,8 @@ function setupNav() {
   addEventListener('scroll', update, { passive: true });
   update();
 
-  // The header's and the footer's language menus: a click outside or Escape closes the open one; opening one closes the other.
-  const menus = [...document.querySelectorAll('.lang-menu')];
+  // The header's "More" and the language menus: a click outside or Escape closes the open one; opening one closes the other.
+  const menus = [...document.querySelectorAll('.lang-menu, .nav-more')];
   if (!menus.length) return;
   document.addEventListener('click', e => { for (const menu of menus) if (menu.open && !menu.contains(e.target)) menu.open = false; });
   document.addEventListener('keydown', e => {
