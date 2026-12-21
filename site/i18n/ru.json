@@ -42,7 +42,7 @@
     "stars": "звёзд на GitHub",
     "downloads": "загрузок",
     "formats": "форматов",
-    "languages": "языков"
+    "languages": "{n|one:язык|few:языка|many:языков|other:языка}"
   },
   "demo": {
     "label": "Попробуйте здесь",

@@ -942,11 +942,11 @@ function setupNav() {
   update();
 
   // The header's "More", the phone menu and the language menus: a click outside or Escape closes the open one; opening one
-  // closes the other. The phone menu closes too when one of its links is chosen (most are links to this page's sections).
+  // closes the other. "More" and the phone menu close too when one of their links is chosen (most are links to this page's sections).
   const menus = [...document.querySelectorAll('.lang-menu, .nav-more, .nav-menu')];
   if (!menus.length) return;
   document.addEventListener('click', e => {
-    for (const menu of menus) if (menu.open && (!menu.contains(e.target) || (menu.matches('.nav-menu') && e.target.closest('a')))) menu.open = false;
+    for (const menu of menus) if (menu.open && (!menu.contains(e.target) || (menu.matches('.nav-menu, .nav-more') && e.target.closest('a')))) menu.open = false;
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -984,9 +984,10 @@ function setupFinder() {
   const from = form.querySelector('[data-finder-from]'), to = form.querySelector('[data-finder-to]');
   let targets = {};
   try { targets = JSON.parse(form.querySelector('[data-finder-targets]').textContent); } catch { return; }
-  from.addEventListener('change', () => {
-    to.replaceChildren(...(targets[from.value] ?? []).map(([text, href]) => new Option(text, href)));
-  });
+  const fill = () => to.replaceChildren(...(targets[from.value] ?? []).map(([text, href]) => new Option(text, href)));
+  from.addEventListener('change', fill);
+  // Going back to the page, the browser puts the first list back as it was, but not the options of the second.
+  addEventListener('pageshow', () => { if (![...to.options].some(o => targets[from.value]?.some(([, href]) => href === o.value))) fill(); });
   form.addEventListener('submit', event => {
     if (!to.value.startsWith('/')) return; // only our own guide pages
     event.preventDefault();

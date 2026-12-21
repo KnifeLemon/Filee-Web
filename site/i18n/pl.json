@@ -42,7 +42,7 @@
     "stars": "gwiazdek na GitHubie",
     "downloads": "pobrań",
     "formats": "formatów",
-    "languages": "języków"
+    "languages": "{n|one:język|few:języki|many:języków|other:języka}"
   },
   "demo": {
     "label": "Wypróbuj tutaj",

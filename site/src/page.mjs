@@ -244,7 +244,6 @@ function hwpPoints(t) {
   return [...hwp.routes.map(route), t.hwp.quality];
 }
 
-/** Renders the home page for language t; languages lists every translation (for links and hreflang). */
 /** "Convert [from] to [to]": picks one of the conversion guides (PAIRS). Without JavaScript the form opens the format
  *  catalog; main.js fills the second list for the chosen source and opens the guide. */
 function formatFinder(t) {
@@ -259,12 +258,13 @@ function formatFinder(t) {
           <label><span class="sr-only">${escape(t.finder.from)}</span><select name="from" data-finder-from>${sources.map(f => option(f, label(f, t.lang), f === first.from)).join('')}</select></label>
           <span class="finder-arrow" aria-hidden="true">→</span>
           <label><span class="sr-only">${escape(t.finder.to)}</span><select name="to" data-finder-to>${targets[first.from].map(([text, href]) => option(href, text, false)).join('')}</select></label>
-          <button class="btn btn-primary" type="submit">${escape(t.finder.go)}</button>
+          <button class="btn btn-ghost" type="submit">${escape(t.finder.go)}</button>
         </div>
         <script type="application/json" data-finder-targets>${JSON.stringify(targets).replaceAll('<', '\\u003c')}</script>
       </form>`;
 }
 
+/** Renders the home page for language t; languages lists every translation (for links and hreflang). */
 export function renderPage(t, languages, assets) {
   const v = vars(t.lang);
   const f = text => fill(text, v);
@@ -291,13 +291,12 @@ export function renderPage(t, languages, assets) {
       <a class="badge" href="${REPO}/releases/latest" rel="noopener" data-reveal>${escape(f(t.hero.badge))}</a>
       <h1 class="hero-title"><span class="kicker">${escape(f(t.hero.kicker))}</span> ${t.hero.title.map((w, i) => `<span class="word" style="--i:${i}">${escape(w)}</span>`).join(' ')}</h1>
       <p class="lead" data-reveal>${escape(f(t.hero.lead))}</p>
-      ${proofStrip(t, assets.proof ?? {}, v.formatCount, LANGUAGES.length)}
       <div class="cta" data-reveal>
         <a class="btn btn-primary btn-large" href="#download">${icon('download')}<span>${escape(t.hero.download)}</span></a>
         <a class="btn btn-ghost btn-large" href="${paths.formats(t)}">${icon('stack')}<span>${escape(f(t.hero.formats))}</span></a>
       </div>
       <p class="cta-note" data-reveal><span data-version></span>${escape(t.hero.downloadNote)}</p>
-      ${formatFinder(t)}${heroSponsors(t, assets.supporters ?? NOBODY)}
+      ${proofStrip(t, assets.proof ?? {}, v.formatCount, LANGUAGES.length)}${heroSponsors(t, assets.supporters ?? NOBODY)}
     </div>
 
     <div class="demo" data-demo aria-label="${escape(t.demo.label)}">
@@ -313,6 +312,8 @@ export function renderPage(t, languages, assets) {
       </div>
       <p class="sr-only">${escape(t.demo.keyboard)}</p>
     </div>
+
+    ${formatFinder(t)}
   </section>
 
   <section class="section" id="how">

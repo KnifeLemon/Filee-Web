@@ -42,7 +42,7 @@
     "stars": "зірок на GitHub",
     "downloads": "завантажень",
     "formats": "форматів",
-    "languages": "мов"
+    "languages": "{n|one:мова|few:мови|many:мов|other:мови}"
   },
   "demo": {
     "label": "Спробуйте тут",
