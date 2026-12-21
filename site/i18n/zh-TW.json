@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "語言",
     "menu": "選單",
+    "more": "更多",
     "skip": "跳到主要內容"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS 預覽版 · 免費",
     "sponsored": "贊助商",
     "formats": "瀏覽全部 {formatCount} 種格式"
+  },
+  "finder": {
+    "title": "你想轉換什麼？",
+    "from": "來源格式",
+    "to": "目標格式",
+    "go": "查看方法"
+  },
+  "proof": {
+    "stars": "GitHub 星星",
+    "downloads": "次下載",
+    "formats": "種格式",
+    "languages": "種語言"
   },
   "demo": {
     "label": "在這裡試試看",
@@ -97,6 +110,9 @@
     "title": "看看實際效果",
     "lead": "每段短片都取自應用程式本身。標籤表示該功能從哪個版本開始提供。",
     "since": "自 {release} 起",
+    "filter": "依版本篩選",
+    "all": "全部",
+    "showAll": "顯示全部",
     "items": {
       "2.7": {
         "sign": { "title": "簽署 PDF", "text": "手繪、輸入簽名，或從照片中擷取，再放到頁面上。從面板把「簽署 PDF」加入圓環即可使用，原始 PDF 不會變動。" },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "拖一拖，放一放，轉換完成。",
+    "toTop": "回到頂端",
     "license": "MIT 授權條款",
     "notices": "第三方聲明",
     "signing": "程式碼簽章政策",

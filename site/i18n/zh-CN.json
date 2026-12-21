@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "语言",
     "menu": "菜单",
+    "more": "更多",
     "skip": "跳到正文"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS 预览版 · 免费",
     "sponsored": "赞助商",
     "formats": "浏览全部 {formatCount} 种格式"
+  },
+  "finder": {
+    "title": "你想转换什么？",
+    "from": "源格式",
+    "to": "目标格式",
+    "go": "查看方法"
+  },
+  "proof": {
+    "stars": "GitHub 星标",
+    "downloads": "次下载",
+    "formats": "种格式",
+    "languages": "种语言"
   },
   "demo": {
     "label": "在这里试一试",
@@ -97,6 +110,9 @@
     "title": "看看实际效果",
     "lead": "每段短片都取自应用本身。标签表示该功能从哪个版本开始提供。",
     "since": "自 {release} 起",
+    "filter": "按版本筛选",
+    "all": "全部",
+    "showAll": "显示全部",
     "items": {
       "2.7": {
         "sign": { "title": "签署 PDF", "text": "手绘、输入签名，或从照片中提取，然后放到页面上。从面板把“签署 PDF”添加到圆环即可使用，原 PDF 保持不变。" },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "拖一下，放一下，转好了。",
+    "toTop": "返回顶部",
     "license": "MIT 许可证",
     "notices": "第三方声明",
     "signing": "Code signing policy",

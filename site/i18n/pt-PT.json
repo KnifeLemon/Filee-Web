@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "Idioma",
     "menu": "Menu",
+    "more": "Mais",
     "skip": "Saltar para o conteúdo"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · Pré-visualização para macOS · Gratuito",
     "sponsored": "Patrocinado por",
     "formats": "Explora {formatCount} formatos"
+  },
+  "finder": {
+    "title": "O que quer converter?",
+    "from": "De",
+    "to": "Para",
+    "go": "Veja como"
+  },
+  "proof": {
+    "stars": "estrelas no GitHub",
+    "downloads": "transferências",
+    "formats": "formatos",
+    "languages": "idiomas"
   },
   "demo": {
     "label": "Experimenta aqui",
@@ -97,6 +110,9 @@
     "title": "Veja em ação",
     "lead": "Clipes curtos da própria aplicação. A etiqueta indica a versão em que cada funcionalidade chegou.",
     "since": "Desde a {release}",
+    "filter": "Filtrar por versão",
+    "all": "Todos",
+    "showAll": "Mostrar todos",
     "items": {
       "2.7": {
         "sign": { "title": "Assine um PDF", "text": "Desenhe a sua assinatura, escreva-a ou retire-a de uma foto e coloque-a na página. Adicione Assinar PDF ao menu pela paleta; o original não muda." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "Arrasta. Larga. Já está.",
+    "toTop": "Voltar ao topo",
     "license": "Licença MIT",
     "notices": "Avisos de terceiros",
     "signing": "Política de assinatura de código",

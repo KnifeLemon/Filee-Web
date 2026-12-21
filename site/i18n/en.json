@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "Language",
     "menu": "Menu",
+    "more": "More",
     "skip": "Skip to content"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS preview · Free",
     "sponsored": "Sponsored by",
     "formats": "Browse {formatCount} formats"
+  },
+  "finder": {
+    "title": "What do you want to convert?",
+    "from": "From",
+    "to": "To",
+    "go": "Show me how"
+  },
+  "proof": {
+    "stars": "GitHub stars",
+    "downloads": "downloads",
+    "formats": "formats",
+    "languages": "languages"
   },
   "demo": {
     "label": "Try it here",
@@ -97,6 +110,9 @@
     "title": "See it in action",
     "lead": "Short clips from the app itself. The tag says which version each one arrived in.",
     "since": "Since {release}",
+    "filter": "Filter by version",
+    "all": "All",
+    "showAll": "Show all",
     "items": {
       "2.7": {
         "sign": { "title": "Sign a PDF", "text": "Draw your signature, type it or take it from a photo, and put it on the page. Add Sign PDF to a donut from the palette; the original PDF stays as it is." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "Drag. Drop. Converted.",
+    "toTop": "Back to top",
     "license": "MIT License",
     "notices": "Third-party notices",
     "signing": "Code signing policy",

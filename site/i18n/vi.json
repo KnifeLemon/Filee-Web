@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "Ngôn ngữ",
     "menu": "Menu",
+    "more": "Thêm",
     "skip": "Chuyển đến nội dung"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS bản xem trước · Miễn phí",
     "sponsored": "Được tài trợ bởi",
     "formats": "Xem {formatCount} định dạng"
+  },
+  "finder": {
+    "title": "Bạn muốn chuyển đổi gì?",
+    "from": "Từ",
+    "to": "Sang",
+    "go": "Xem cách làm"
+  },
+  "proof": {
+    "stars": "sao trên GitHub",
+    "downloads": "lượt tải",
+    "formats": "định dạng",
+    "languages": "ngôn ngữ"
   },
   "demo": {
     "label": "Thử ngay tại đây",
@@ -97,6 +110,9 @@
     "title": "Xem tận mắt",
     "lead": "Những đoạn clip ngắn lấy từ chính ứng dụng. Nhãn cho biết mỗi tính năng có từ phiên bản nào.",
     "since": "Từ {release}",
+    "filter": "Lọc theo phiên bản",
+    "all": "Tất cả",
+    "showAll": "Xem tất cả",
     "items": {
       "2.7": {
         "sign": { "title": "Ký tệp PDF", "text": "Vẽ chữ ký, gõ tên hoặc lấy từ ảnh rồi đặt lên trang. Thêm Ký PDF vào vòng tròn từ bảng chọn; tệp PDF gốc vẫn giữ nguyên." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "Kéo, thả, xong.",
+    "toTop": "Lên đầu trang",
     "license": "Giấy phép MIT",
     "notices": "Thông báo của bên thứ ba",
     "signing": "Chính sách ký mã",

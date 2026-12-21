@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "Langue",
     "menu": "Menu",
+    "more": "Plus",
     "skip": "Aller au contenu"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS en préversion · Gratuit",
     "sponsored": "Avec le soutien de",
     "formats": "Parcourir les {formatCount} formats"
+  },
+  "finder": {
+    "title": "Que voulez-vous convertir ?",
+    "from": "De",
+    "to": "Vers",
+    "go": "Voir comment"
+  },
+  "proof": {
+    "stars": "étoiles sur GitHub",
+    "downloads": "téléchargements",
+    "formats": "formats",
+    "languages": "langues"
   },
   "demo": {
     "label": "Essayez ici",
@@ -97,6 +110,9 @@
     "title": "Voyez-le en action",
     "lead": "De courts extraits tirés de l'application. L'étiquette indique la version qui a apporté chaque fonction.",
     "since": "Depuis la {release}",
+    "filter": "Filtrer par version",
+    "all": "Tous",
+    "showAll": "Tout afficher",
     "items": {
       "2.7": {
         "sign": { "title": "Signer un PDF", "text": "Dessinez votre signature, tapez-la ou prenez-la sur une photo. Ajoutez « Signer le PDF » au menu depuis la palette ; l'original reste intact." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "Glissez. Déposez. Converti.",
+    "toTop": "Retour en haut",
     "license": "Licence MIT",
     "notices": "Mentions des tiers",
     "signing": "Politique de signature du code",

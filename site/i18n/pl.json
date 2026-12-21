@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "Język",
     "menu": "Menu",
+    "more": "Więcej",
     "skip": "Przejdź do treści"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS w wersji zapoznawczej · Za darmo",
     "sponsored": "Wspierają nas",
     "formats": "Przeglądaj {formatCount} formatów"
+  },
+  "finder": {
+    "title": "Co chcesz przekonwertować?",
+    "from": "Z",
+    "to": "Na",
+    "go": "Zobacz jak"
+  },
+  "proof": {
+    "stars": "gwiazdek na GitHubie",
+    "downloads": "pobrań",
+    "formats": "formatów",
+    "languages": "{n|one:język|few:języki|many:języków|other:języka}"
   },
   "demo": {
     "label": "Wypróbuj tutaj",
@@ -97,6 +110,9 @@
     "title": "Zobacz w działaniu",
     "lead": "Krótkie klipy prosto z aplikacji. Etykieta pokazuje, w której wersji pojawiła się każda funkcja.",
     "since": "Od wersji {release}",
+    "filter": "Filtruj według wersji",
+    "all": "Wszystkie",
+    "showAll": "Pokaż wszystkie",
     "items": {
       "2.7": {
         "sign": { "title": "Podpisz PDF", "text": "Narysuj podpis, wpisz go lub weź ze zdjęcia i umieść na stronie. Dodaj „Podpisz PDF” do menu z palety; oryginał się nie zmienia." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "Przeciągnij. Upuść. Gotowe.",
+    "toTop": "Do góry",
     "license": "Licencja MIT",
     "notices": "Informacje o komponentach zewnętrznych",
     "signing": "Zasady podpisywania kodu",

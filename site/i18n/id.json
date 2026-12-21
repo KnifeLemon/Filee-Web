@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "Bahasa",
     "menu": "Menu",
+    "more": "Lainnya",
     "skip": "Lewati ke konten"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · Preview macOS · Gratis",
     "sponsored": "Didukung oleh",
     "formats": "Jelajahi {formatCount} format"
+  },
+  "finder": {
+    "title": "Apa yang ingin Anda konversi?",
+    "from": "Dari",
+    "to": "Ke",
+    "go": "Lihat caranya"
+  },
+  "proof": {
+    "stars": "bintang GitHub",
+    "downloads": "unduhan",
+    "formats": "format",
+    "languages": "bahasa"
   },
   "demo": {
     "label": "Coba di sini",
@@ -97,6 +110,9 @@
     "title": "Lihat cara kerjanya",
     "lead": "Klip pendek langsung dari aplikasinya. Label menunjukkan versi tempat setiap fitur hadir.",
     "since": "Sejak {release}",
+    "filter": "Saring menurut versi",
+    "all": "Semua",
+    "showAll": "Tampilkan semua",
     "items": {
       "2.7": {
         "sign": { "title": "Tanda tangani PDF", "text": "Gambar tanda tangan, ketik, atau ambil dari foto, lalu taruh di halaman. Tambahkan Tanda tangani PDF ke donat dari palet; PDF asli tidak berubah." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "Seret, lepas, terkonversi.",
+    "toTop": "Kembali ke atas",
     "license": "Lisensi MIT",
     "notices": "Pemberitahuan pihak ketiga",
     "signing": "Kebijakan penandatanganan kode",

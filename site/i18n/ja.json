@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "言語",
     "menu": "メニュー",
+    "more": "その他",
     "skip": "本文へスキップ"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOSはプレビュー版 · 無料",
     "sponsored": "スポンサー",
     "formats": "{formatCount}種類の対応形式を見る"
+  },
+  "finder": {
+    "title": "何を変換しますか？",
+    "from": "変換元",
+    "to": "変換先",
+    "go": "方法を見る"
+  },
+  "proof": {
+    "stars": "GitHub スター",
+    "downloads": "ダウンロード",
+    "formats": "形式",
+    "languages": "言語"
   },
   "demo": {
     "label": "ここで試す",
@@ -97,6 +110,9 @@
     "title": "実際の動きを見る",
     "lead": "アプリの実際の画面から取った短い動画です。タグは、その機能が加わったバージョンです。",
     "since": "{release} から",
+    "filter": "バージョンで絞り込む",
+    "all": "すべて",
+    "showAll": "すべて表示",
     "items": {
       "2.7": {
         "sign": { "title": "PDF に署名", "text": "署名を描く、入力する、写真から取り込む。どれでもページに置けます。パレットから「PDF に署名」をドーナツに追加してください。元の PDF は変わりません。" },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "ドラッグ。ドロップ。変換完了。",
+    "toTop": "ページの先頭へ",
     "license": "MITライセンス",
     "notices": "サードパーティのライセンス情報",
     "signing": "コード署名ポリシー",

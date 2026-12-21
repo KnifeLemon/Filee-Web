@@ -507,6 +507,40 @@ function setupClips() {
 }
 
 /**
+ * What's new filter: version chips and, under "All", the first FIRST clips with a "Show all" button. Without
+ * JavaScript every clip shows and the chips stay hidden.
+ */
+function setupClipFilter() {
+  const bar = document.querySelector('[data-clip-filter]');
+  if (!bar) return;
+  const FIRST = 6;
+  const section = bar.closest('section');
+  const cards = [...section.querySelectorAll('li[data-release]')];
+  const more = section.querySelector('[data-clip-more]');
+  let release = '', expanded = false;
+  const render = () => {
+    const shown = cards.filter(card => !release || card.dataset.release === release);
+    const limit = release || expanded ? Infinity : FIRST;
+    cards.forEach(card => { card.hidden = !shown.includes(card) || shown.indexOf(card) >= limit; });
+    more.hidden = shown.length <= limit;
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.release === release)));
+  };
+  bar.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    release = button.dataset.release;
+    render();
+  });
+  more.querySelector('button').addEventListener('click', () => {
+    expanded = true;
+    render();
+    cards[FIRST]?.querySelector('button')?.focus(); // keyboard users land on the first new clip
+  });
+  bar.hidden = false;
+  render();
+}
+
+/**
  * The feature showcase's scroll motion: GSAP (served from this site, see build.mjs) is loaded only when the section
  * comes near and only without reduced motion.
  */
@@ -899,14 +933,21 @@ function setupLanguageBanner() {
 
 function setupNav() {
   const nav = document.querySelector('[data-nav]');
-  const update = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+  const toTop = document.querySelector('.to-top');
+  const update = () => {
+    nav.classList.toggle('is-scrolled', scrollY > 8);
+    toTop?.classList.toggle('is-shown', scrollY > innerHeight); // after one screen of scrolling
+  };
   addEventListener('scroll', update, { passive: true });
   update();
 
-  // The header's and the footer's language menus: a click outside or Escape closes the open one; opening one closes the other.
-  const menus = [...document.querySelectorAll('.lang-menu')];
+  // The header's "More", the phone menu and the language menus: a click outside or Escape closes the open one; opening one
+  // closes the other. "More" and the phone menu close too when one of their links is chosen (most are links to this page's sections).
+  const menus = [...document.querySelectorAll('.lang-menu, .nav-more, .nav-menu')];
   if (!menus.length) return;
-  document.addEventListener('click', e => { for (const menu of menus) if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('click', e => {
+    for (const menu of menus) if (menu.open && (!menu.contains(e.target) || (menu.matches('.nav-menu, .nav-more') && e.target.closest('a')))) menu.open = false;
+  });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const menu = menus.find(m => m.open);
@@ -935,11 +976,32 @@ function setupTilt() {
   }
 }
 
+/* ───────── Format finder (home page): "Convert [from] to [to]" opens the conversion guide ───────── */
+
+function setupFinder() {
+  const form = document.querySelector('[data-finder]');
+  if (!form) return;
+  const from = form.querySelector('[data-finder-from]'), to = form.querySelector('[data-finder-to]');
+  let targets = {};
+  try { targets = JSON.parse(form.querySelector('[data-finder-targets]').textContent); } catch { return; }
+  const fill = () => to.replaceChildren(...(targets[from.value] ?? []).map(([text, href]) => new Option(text, href)));
+  from.addEventListener('change', fill);
+  // Going back to the page, the browser puts the first list back as it was, but not the options of the second.
+  addEventListener('pageshow', () => { if (![...to.options].some(o => targets[from.value]?.some(([, href]) => href === o.value))) fill(); });
+  form.addEventListener('submit', event => {
+    if (!to.value.startsWith('/')) return; // only our own guide pages
+    event.preventDefault();
+    location.href = to.value;
+  });
+}
+
 setupNav();
 setupReveal();
 setupDemo();
+setupFinder();
 setupVideo();
 setupClips();
+setupClipFilter();
 setupShowcase();
 setupTilt();
 setupGitHub();

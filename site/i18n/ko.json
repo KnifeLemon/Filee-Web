@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "언어",
     "menu": "메뉴",
+    "more": "더 보기",
     "skip": "본문으로 건너뛰기"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS 미리보기 · 무료",
     "sponsored": "후원사",
     "formats": "지원 형식 {formatCount}가지 보기"
+  },
+  "finder": {
+    "title": "무엇을 변환하시나요?",
+    "from": "원본 형식",
+    "to": "변환할 형식",
+    "go": "방법 보기"
+  },
+  "proof": {
+    "stars": "GitHub 스타",
+    "downloads": "다운로드",
+    "formats": "형식",
+    "languages": "언어"
   },
   "demo": {
     "label": "여기서 직접 해보세요",
@@ -97,6 +110,9 @@
     "title": "직접 확인해 보세요",
     "lead": "앱 화면 그대로 담은 짧은 영상이에요. 태그는 각 기능이 들어온 버전이에요.",
     "since": "{release}부터",
+    "filter": "버전별 보기",
+    "all": "전체",
+    "showAll": "모두 보기",
     "items": {
       "2.7": {
         "sign": { "title": "PDF에 서명하기", "text": "서명을 그리거나 입력하거나 사진에서 가져와 페이지에 넣어요. 팔레트에서 PDF 서명을 도넛에 추가하세요. 원본 PDF는 그대로 있어요." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "끌어서 놓으면, 변환 끝.",
+    "toTop": "맨 위로",
     "license": "MIT 라이선스",
     "notices": "서드파티 고지",
     "signing": "Code signing policy",

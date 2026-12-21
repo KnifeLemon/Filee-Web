@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "Lingua",
     "menu": "Menu",
+    "more": "Altro",
     "skip": "Vai al contenuto"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS in anteprima · Gratuito",
     "sponsored": "Con il sostegno di",
     "formats": "Sfoglia {formatCount} formati"
+  },
+  "finder": {
+    "title": "Cosa vuoi convertire?",
+    "from": "Da",
+    "to": "A",
+    "go": "Scopri come"
+  },
+  "proof": {
+    "stars": "stelle su GitHub",
+    "downloads": "download",
+    "formats": "formati",
+    "languages": "lingue"
   },
   "demo": {
     "label": "Provalo qui",
@@ -97,6 +110,9 @@
     "title": "Guardalo in azione",
     "lead": "Brevi clip prese dall'app stessa. L'etichetta indica in quale versione è arrivata ogni funzione.",
     "since": "Dalla {release}",
+    "filter": "Filtra per versione",
+    "all": "Tutti",
+    "showAll": "Mostra tutti",
     "items": {
       "2.7": {
         "sign": { "title": "Firma un PDF", "text": "Disegna la firma, scrivila o prendila da una foto e mettila sulla pagina. Aggiungi Firma PDF al menu dalla tavolozza; l'originale non cambia." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "Trascina, rilascia, converti.",
+    "toTop": "Torna su",
     "license": "Licenza MIT",
     "notices": "Note di terze parti",
     "signing": "Criteri di firma del codice",

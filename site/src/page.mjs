@@ -2,13 +2,14 @@
 // Texts come from i18n/<lang>.json, every format fact and count from catalog.mjs.
 
 import {
-  CATEGORIES, DEMO_DONUTS, ENGINES, FAQ, MARQUEE, PAIRS, VERSION, L, countFormats, enginesOf, fill, label, vars,
+  CATEGORIES, DEMO_DONUTS, ENGINES, FAQ, MARQUEE, PAIRS, VERSION, L, countFormats, enginesOf, fill, label, pairSlug, vars,
 } from './catalog.mjs';
 import {
   DOWNLOAD, REPO, SITE, alternatesOf, brandLogo, downloadCard, engineBadge, escape, icon, pairLinks, paths, renderDocument,
 } from './layout.mjs';
 import { NOBODY, heroSponsors, supportersSection } from './sponsors.mjs';
-import { LANGUAGE } from './languages.mjs';
+import { LANGUAGE, LANGUAGES } from './languages.mjs';
+import { proofStrip } from './proof.mjs';
 import { md, terminal } from './cli-page.mjs';
 
 export { DOWNLOAD, INLINE_SCRIPTS, REPO, SITE } from './layout.mjs';
@@ -215,7 +216,7 @@ function featureVideos(t) {
   if (texts.join() !== shown.join()) throw new Error(`featureVideos: texts for ${texts.join(', ')}; clips ${shown.join(', ')}`);
   const cards = FEATURE_VIDEOS.flatMap(({ release, clips }) => clips.map(name => ({ release, name, item: w.items[release][name] })))
     .map(({ release, name, item }, i) => `
-      <li class="news-card" data-reveal style="--i:${i % 3}">
+      <li class="news-card" data-reveal data-release="${release}" style="--i:${i % 3}">
         ${clip({ media: `/media/whats-new/${release}/${name}`, label: item.title, play: t.showcase.play, size: WIDE_CLIP, className: 'clip-wide' })}
         <p class="news-since"><span class="tag tag-release">${escape(fill(w.since, { _lang: t.lang, release }))}</span></p>
         <h3>${escape(item.title)}</h3>
@@ -226,8 +227,12 @@ function featureVideos(t) {
       <h2>${escape(w.title)}</h2>
       <p>${escape(w.lead)}</p>
     </header>
+    <div class="clip-filter" role="group" aria-label="${escape(w.filter)}" data-clip-filter hidden>
+      ${['', ...FEATURE_VIDEOS.map(v => v.release)].map(release => `<button class="btn btn-ghost btn-small" type="button" data-release="${release}" aria-pressed="${!release}">${escape(release || w.all)}</button>`).join('')}
+    </div>
     <ul class="news-grid">${cards}
     </ul>
+    <p class="clip-more" data-clip-more hidden><button class="btn btn-ghost" type="button">${escape(w.showAll)}</button></p>
   </section>`;
 }
 
@@ -237,6 +242,26 @@ function hwpPoints(t) {
   const { sep } = t.list;
   const route = r => `${r.from.map(id => label(id, t.lang)).join(sep)} → ${r.to.map(id => label(id, t.lang)).join(sep)}`;
   return [...hwp.routes.map(route), t.hwp.quality];
+}
+
+/** "Convert [from] to [to]": picks one of the conversion guides (PAIRS). Without JavaScript the form opens the format
+ *  catalog; main.js fills the second list for the chosen source and opens the guide. */
+function formatFinder(t) {
+  const sources = [...new Set(PAIRS.map(p => p.from))];
+  const first = PAIRS[0];
+  const targets = Object.fromEntries(sources.map(from => [from,
+    PAIRS.filter(p => p.from === from).map(p => [label(p.to, t.lang), paths.convert(t, pairSlug(p))])]));
+  const option = (value, text, selected) => `<option value="${escape(value)}"${selected ? ' selected' : ''}>${escape(text)}</option>`;
+  return `<form class="finder" action="${paths.formats(t)}" data-finder data-reveal>
+        <p class="finder-title" id="finder-title">${escape(t.finder.title)}</p>
+        <div class="finder-row" role="group" aria-labelledby="finder-title">
+          <label><span class="sr-only">${escape(t.finder.from)}</span><select name="from" data-finder-from>${sources.map(f => option(f, label(f, t.lang), f === first.from)).join('')}</select></label>
+          <span class="finder-arrow" aria-hidden="true">→</span>
+          <label><span class="sr-only">${escape(t.finder.to)}</span><select name="to" data-finder-to>${targets[first.from].map(([text, href]) => option(href, text, false)).join('')}</select></label>
+          <button class="btn btn-ghost" type="submit">${escape(t.finder.go)}</button>
+        </div>
+        <script type="application/json" data-finder-targets>${JSON.stringify(targets).replaceAll('<', '\\u003c')}</script>
+      </form>`;
 }
 
 /** Renders the home page for language t; languages lists every translation (for links and hreflang). */
@@ -270,7 +295,8 @@ export function renderPage(t, languages, assets) {
         <a class="btn btn-primary btn-large" href="#download">${icon('download')}<span>${escape(t.hero.download)}</span></a>
         <a class="btn btn-ghost btn-large" href="${paths.formats(t)}">${icon('stack')}<span>${escape(f(t.hero.formats))}</span></a>
       </div>
-      <p class="cta-note" data-reveal><span data-version></span>${escape(t.hero.downloadNote)}</p>${heroSponsors(t, assets.supporters ?? NOBODY)}
+      <p class="cta-note" data-reveal><span data-version></span>${escape(t.hero.downloadNote)}</p>
+      ${proofStrip(t, assets.proof ?? {}, v.formatCount, LANGUAGES.length)}${heroSponsors(t, assets.supporters ?? NOBODY)}
     </div>
 
     <div class="demo" data-demo aria-label="${escape(t.demo.label)}">
@@ -286,6 +312,15 @@ export function renderPage(t, languages, assets) {
       </div>
       <p class="sr-only">${escape(t.demo.keyboard)}</p>
     </div>
+
+    ${formatFinder(t)}
+  </section>
+
+  <section class="section" id="how">
+    <header class="section-head" data-reveal><h2>${escape(t.how.title)}</h2></header>
+    <ol class="steps">
+      ${t.how.steps.map((step, i) => `<li class="step" data-reveal style="--i:${i}"><span class="step-number">${i + 1}</span><h3>${escape(step.title)}</h3><p>${escape(step.text)}</p></li>`).join('')}
+    </ol>
   </section>
 
   <section class="section video-section" id="video">
@@ -296,13 +331,6 @@ export function renderPage(t, languages, assets) {
     <div class="video-frame" data-reveal>
       <video class="promo" data-src="/media/promo-${t.media}.mp4" poster="/media/poster-${t.media}.jpg" muted playsinline loop controls preload="none" width="1280" height="720" aria-label="${escape(t.video.title)}"></video>
     </div>
-  </section>
-
-  <section class="section" id="how">
-    <header class="section-head" data-reveal><h2>${escape(t.how.title)}</h2></header>
-    <ol class="steps">
-      ${t.how.steps.map((step, i) => `<li class="step" data-reveal style="--i:${i}"><span class="step-number">${i + 1}</span><h3>${escape(step.title)}</h3><p>${escape(step.text)}</p></li>`).join('')}
-    </ol>
   </section>
 
   ${showcase(t, assets)}

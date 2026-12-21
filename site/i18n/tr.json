@@ -19,6 +19,7 @@
     "github": "GitHub",
     "language": "Dil",
     "menu": "Menü",
+    "more": "Daha fazla",
     "skip": "İçeriğe geç"
   },
   "hero": {
@@ -30,6 +31,18 @@
     "downloadNote": "Windows 10/11 · Linux · macOS önizleme · Ücretsiz",
     "sponsored": "Destekleyenler",
     "formats": "{formatCount} biçime göz atın"
+  },
+  "finder": {
+    "title": "Neyi dönüştürmek istiyorsunuz?",
+    "from": "Kaynak",
+    "to": "Hedef",
+    "go": "Nasıl yapılır"
+  },
+  "proof": {
+    "stars": "GitHub yıldızı",
+    "downloads": "indirme",
+    "formats": "biçim",
+    "languages": "dil"
   },
   "demo": {
     "label": "Burada deneyin",
@@ -97,6 +110,9 @@
     "title": "Nasıl çalıştığını görün",
     "lead": "Doğrudan uygulamanın kendisinden kısa klipler. Etiket, her özelliğin hangi sürümle geldiğini gösterir.",
     "since": "{release} sürümünden beri",
+    "filter": "Sürüme göre filtrele",
+    "all": "Tümü",
+    "showAll": "Tümünü göster",
     "items": {
       "2.7": {
         "sign": { "title": "PDF imzalayın", "text": "İmzanızı çizin, yazın ya da bir fotoğraftan alın ve sayfaya yerleştirin. PDF'yi imzala aracını paletten menüye ekleyin; özgün PDF değişmez." },
@@ -240,6 +256,7 @@
   },
   "footer": {
     "tagline": "Sürükle. Bırak. Dönüştür.",
+    "toTop": "Başa dön",
     "license": "MIT Lisansı",
     "notices": "Üçüncü taraf bildirimleri",
     "signing": "Kod imzalama politikası",
