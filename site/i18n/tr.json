@@ -244,6 +244,7 @@
   },
   "footer": {
     "tagline": "Sürükle. Bırak. Dönüştür.",
+    "toTop": "Başa dön",
     "license": "MIT Lisansı",
     "notices": "Üçüncü taraf bildirimleri",
     "signing": "Kod imzalama politikası",

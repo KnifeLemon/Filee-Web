@@ -282,7 +282,7 @@ ${stylesheets.map(file => `<link rel="stylesheet" href="/assets/${file}">
 `).join('')}${jsonLd.length ? `<script type="application/ld+json">${json(jsonLd.length === 1 ? jsonLd[0] : jsonLd)}</script>` : ''}
 <script type="module" src="/assets/${assets.js}"></script>
 </head>
-<body class="lang-${t.lang}${bodyClass ? ` ${bodyClass}` : ''}">
+<body id="top" class="lang-${t.lang}${bodyClass ? ` ${bodyClass}` : ''}">
 <a class="skip" href="#main">${escape(t.nav.skip)}</a>
 <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
 ${header(t, languages, alternates, nav)}
@@ -290,6 +290,7 @@ ${header(t, languages, alternates, nav)}
 ${main}
 </main>
 ${footer(t, languages, alternates)}
+<a class="to-top" href="#top" aria-label="${escape(t.footer.toTop)}" title="${escape(t.footer.toTop)}">${icon('arrow')}</a>
 <script id="page-data" type="application/json">${json(pageData)}</script>
 ${scripts}
 </body>

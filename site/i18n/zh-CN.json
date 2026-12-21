@@ -244,6 +244,7 @@
   },
   "footer": {
     "tagline": "拖一下，放一下，转好了。",
+    "toTop": "返回顶部",
     "license": "MIT 许可证",
     "notices": "第三方声明",
     "signing": "Code signing policy",

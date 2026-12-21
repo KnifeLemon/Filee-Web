@@ -244,6 +244,7 @@
   },
   "footer": {
     "tagline": "Seret, lepas, terkonversi.",
+    "toTop": "Kembali ke atas",
     "license": "Lisensi MIT",
     "notices": "Pemberitahuan pihak ketiga",
     "signing": "Kebijakan penandatanganan kode",

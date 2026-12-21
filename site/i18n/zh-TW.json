@@ -244,6 +244,7 @@
   },
   "footer": {
     "tagline": "拖一拖，放一放，轉換完成。",
+    "toTop": "回到頂端",
     "license": "MIT 授權條款",
     "notices": "第三方聲明",
     "signing": "程式碼簽章政策",

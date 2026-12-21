@@ -933,7 +933,11 @@ function setupLanguageBanner() {
 
 function setupNav() {
   const nav = document.querySelector('[data-nav]');
-  const update = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+  const toTop = document.querySelector('.to-top');
+  const update = () => {
+    nav.classList.toggle('is-scrolled', scrollY > 8);
+    toTop?.classList.toggle('is-shown', scrollY > innerHeight); // after one screen of scrolling
+  };
   addEventListener('scroll', update, { passive: true });
   update();
 

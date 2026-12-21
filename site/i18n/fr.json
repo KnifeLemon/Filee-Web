@@ -244,6 +244,7 @@
   },
   "footer": {
     "tagline": "Glissez. Déposez. Converti.",
+    "toTop": "Retour en haut",
     "license": "Licence MIT",
     "notices": "Mentions des tiers",
     "signing": "Politique de signature du code",

@@ -244,6 +244,7 @@
   },
   "footer": {
     "tagline": "Arraste. Solte. Convertido.",
+    "toTop": "Voltar ao topo",
     "license": "Licença MIT",
     "notices": "Avisos de terceiros",
     "signing": "Política de assinatura de código",
