@@ -100,18 +100,15 @@ p { margin: 0; }
 .skip:focus { inset-inline-start: 12px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
 
-/* ───────── Moving colour backdrop ───────── */
+/* ───────── Colour backdrop ─────────
+   Soft gradients that don't move. They used to be discs with filter: blur(90px) drifting for ever: every frame then
+   redrew the blur, and the backdrop-filter of each card over it, which kept the GPU busy (Filee#2393). */
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.backdrop i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: 0.55; animation: drift 26s ease-in-out infinite alternate; }
-.backdrop i:nth-child(1) { background: #b9b3f3; left: -12vmax; top: -14vmax; }
-.backdrop i:nth-child(2) { background: #a6e3cd; right: -16vmax; top: 30vh; animation-duration: 32s; animation-delay: -8s; }
-.backdrop i:nth-child(3) { background: #f3c1d3; left: 20vw; bottom: -24vmax; opacity: 0.35; animation-duration: 38s; }
+.backdrop i { position: absolute; width: calc(46vmax + 180px); height: calc(46vmax + 180px); margin: -90px; opacity: 0.55; background: radial-gradient(closest-side, var(--blob) 28%, color-mix(in srgb, var(--blob) 50%, transparent) 64%, transparent); }
+.backdrop i:nth-child(1) { --blob: #b9b3f3; left: -12vmax; top: -14vmax; }
+.backdrop i:nth-child(2) { --blob: #a6e3cd; right: -16vmax; top: 30vh; }
+.backdrop i:nth-child(3) { --blob: #f3c1d3; left: 20vw; bottom: -24vmax; opacity: 0.35; }
 @media (prefers-color-scheme: dark) { .backdrop i { opacity: 0.22; } }
-@keyframes drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
-  100% { transform: translate3d(-4vw, 8vh, 0) scale(0.96); }
-}
 
 /* ───────── Buttons ───────── */
 .btn {
@@ -555,7 +552,9 @@ kbd { display: inline-block; padding: 2px 8px; border-radius: 7px; font: 700 13p
 
 /* After a download: SmartScreen help and the way to GitHub. */
 .download-guide { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 32px 30px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: visible; }
-.download-guide::backdrop { background: rgba(15, 14, 22, 0.45); backdrop-filter: blur(4px); }
+/* No blur behind it, and the page stands still: it can stay open for as long as the download takes. */
+.download-guide::backdrop { background: rgba(15, 14, 22, 0.5); }
+html:has(.download-guide[open]) .marquee-track, html:has(.download-guide[open]) .doc-arrow .icon { animation-play-state: paused; }
 .download-guide[open] { animation: guide-in 0.5s var(--ease-spring) both; }
 @keyframes guide-in { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
 .download-guide h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; padding-inline-end: 36px; }
@@ -945,7 +944,6 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .backdrop i { animation: none; }
   .js [data-reveal] { opacity: 1; translate: none; }
 }
 

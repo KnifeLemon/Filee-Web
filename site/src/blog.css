@@ -30,7 +30,7 @@
 
 html:has(.blog-page), .blog-page { overflow-x: clip; }
 /* The site's colour backdrop, held still and faint: reading pages don't move. */
-.blog-page .backdrop i { animation: none; opacity: 0.26; }
+.blog-page .backdrop i { opacity: 0.26; }
 @media (prefers-color-scheme: dark) { .blog-page .backdrop i { opacity: 0.12; } }
 .blog-page ::selection { background: var(--accent-soft); }
 
