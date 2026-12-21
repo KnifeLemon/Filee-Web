@@ -22,6 +22,7 @@ import { llmsFullTxt, llmsTxt } from './src/llms.mjs';
 import { latestRelease, padXml } from './src/pad.mjs';
 import { loadSupporters, logoFiles } from './src/sponsors.mjs';
 import { renderNotFound, renderPage } from './src/page.mjs';
+import { loadProof } from './src/proof.mjs';
 import { LANGUAGES } from './src/languages.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -248,12 +249,12 @@ export async function build() {
   const blogJs = await readFile(join(ROOT, 'src', 'blog.js'), 'utf8');
   const gallery = await loadGallery();
   // Pages get the hashed asset names, and the supporters for the home page's sponsor section.
-  const supporters = await loadSupporters();
+  const [supporters, proof] = await Promise.all([loadSupporters(), loadProof()]);
   const vendor = await Promise.all(VENDOR.map(async ([name, path]) => {
     const text = await readFile(join(ROOT, path), 'utf8');
     return { file: `${name}.${hash(text)}.js`, text };
   }));
-  const assets = { css: `styles.${hash(css)}.css`, js: `main.${hash(js)}.js`, gallery: `gallery.${hash(galleryJs)}.js`, gsap: vendor.map(v => v.file), supporters,
+  const assets = { css: `styles.${hash(css)}.css`, js: `main.${hash(js)}.js`, gallery: `gallery.${hash(galleryJs)}.js`, gsap: vendor.map(v => v.file), supporters, proof,
     blogCss: `blog.${hash(blogCss)}.css`, blogJs: `blog.${hash(blogJs)}.js` };
   const today = new Date().toISOString().slice(0, 10);
   const pages = pageList(gallery);

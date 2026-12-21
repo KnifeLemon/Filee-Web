@@ -38,6 +38,12 @@
     "to": "Na",
     "go": "Zobacz jak"
   },
+  "proof": {
+    "stars": "gwiazdek na GitHubie",
+    "downloads": "pobrań",
+    "formats": "formatów",
+    "languages": "języków"
+  },
   "demo": {
     "label": "Wypróbuj tutaj",
     "hint": "Przeciągnij plik na scenę",

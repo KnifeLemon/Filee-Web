@@ -38,6 +38,12 @@
     "to": "To",
     "go": "Show me how"
   },
+  "proof": {
+    "stars": "GitHub stars",
+    "downloads": "downloads",
+    "formats": "formats",
+    "languages": "languages"
+  },
   "demo": {
     "label": "Try it here",
     "hint": "Drag a file onto the stage",

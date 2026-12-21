@@ -38,6 +38,12 @@
     "to": "目標格式",
     "go": "查看方法"
   },
+  "proof": {
+    "stars": "GitHub 星星",
+    "downloads": "次下載",
+    "formats": "種格式",
+    "languages": "種語言"
+  },
   "demo": {
     "label": "在這裡試試看",
     "hint": "把檔案拖到這裡",
