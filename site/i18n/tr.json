@@ -23,7 +23,7 @@
     "skip": "İçeriğe geç"
   },
   "hero": {
-    "badge": "{newIn} sürümünde yeni: PDF imzalama, kamera RAW geliştirme, kişisel bilgileri gizleme, PDF'den düzenlenebilir slaytlar ve yeni biçimler",
+    "badge": "{newIn} sürümünde yeni: fotoğraf tarihlerini düzeltme, daire biçiminde kırpma, PDF temizleme, nakış dosyalarını dönüştürme ve yeni biçimler",
     "kicker": "Windows, macOS ve Linux için ücretsiz dosya dönüştürücü",
     "title": ["Sürükle.", "Bırak.", "Dönüştür."],
     "lead": "Görselleri, PDF'leri, Word, Excel ve PowerPoint dosyalarını, videoları, müzikleri, e-kitapları, arşivleri ve daha fazlasını doğrudan bilgisayarınızda dönüştürün. Bir tuşu basılı tutun, dosyaları sürükleyin ve bir biçimin üzerine bırakın. Yükleme yok, hesap yok; ücretsiz ve açık kaynaklı.",
@@ -114,6 +114,13 @@
     "all": "Tümü",
     "showAll": "Tümünü göster",
     "items": {
+      "2.8": {
+        "shift": { "title": "Fotoğraflarınızın tarihini düzeltin", "text": "Kameranın saati yanlış mıydı? Tarihleri kaydır, tüm fotoğrafları aynı süre kadar ya da başka bir saat dilimine taşır. Paletin Düzenleme sekmesindedir." },
+        "circle": { "title": "Daire biçiminde kırpın", "text": "Kırpma çubuğunda Daire'ye basın ve yerine koyun. Kaydedilen resmin dairenin dışı saydam, kenarı yumuşaktır." },
+        "pdf": { "title": "Paylaşmadan önce PDF'yi temizleyin", "text": "PDF'yi temizle; yazarı, yorumları, ekleri ve betikleri kaldırır. PDF'yi resme dönüştür, sayfaları resim yapar. İkisini de paletten ekleyin." },
+        "embroidery": { "title": "Her makineye uygun nakış", "text": "Desenleri kendi halkasında DST, JEF ve PES arasında dönüştürün. Resim, PDF ve SVG'de iplikler parlak, pullar altın renginde görünür." },
+        "formats": { "title": "Yeni biçimler ve biraz daha fazlası", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx ve yazı tipi koleksiyonları. Uygulama ayarları da dışa aktarılır." }
+      },
       "2.7": {
         "sign": { "title": "PDF imzalayın", "text": "İmzanızı çizin, yazın ya da bir fotoğraftan alın ve sayfaya yerleştirin. PDF'yi imzala aracını paletten menüye ekleyin; özgün PDF değişmez." },
         "raw": { "title": "Kamera RAW geliştirin", "text": "Fotoğrafın önceki ve sonraki hâlini görerek beyaz dengesi, pozlama, gölgeler ve daha fazlasını ayarlayın. Görüntü ön ayarının RAW kartında." },

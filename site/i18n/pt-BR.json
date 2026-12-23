@@ -23,7 +23,7 @@
     "skip": "Pular para o conteúdo"
   },
   "hero": {
-    "badge": "Novidades da {newIn}: assinar PDF, revelar RAW da câmera, ocultar dados pessoais, slides editáveis de um PDF e novos formatos",
+    "badge": "Novidades da {newIn}: corrigir datas de fotos, cortar em círculo, limpar PDF, converter bordados e novos formatos",
     "kicker": "Conversor de arquivos grátis para Windows, macOS e Linux",
     "title": ["Arraste.", "Solte.", "Convertido."],
     "lead": "Converta imagens, PDFs, arquivos de Word, Excel e PowerPoint, vídeos, músicas, e-books, arquivos compactados e muito mais, direto no seu PC. Segure uma tecla, arraste os arquivos e solte num formato. Sem upload, sem conta, grátis e de código aberto.",
@@ -114,6 +114,13 @@
     "all": "Todos",
     "showAll": "Mostrar todos",
     "items": {
+      "2.8": {
+        "shift": { "title": "Corrija as datas das fotos", "text": "O relógio da câmera estava errado? Deslocar datas move todas as fotos pelo mesmo tempo ou para outro fuso. Está na aba Editar da paleta." },
+        "circle": { "title": "Corte em círculo", "text": "Toque em Círculo na barra de corte e posicione. A imagem salva fica transparente em volta, com a borda suave." },
+        "pdf": { "title": "Limpe um PDF antes de compartilhar", "text": "Limpar PDF remove autor, comentários, anexos e scripts. Rasterizar PDF transforma as páginas em imagens. Adicione-os pela paleta." },
+        "embroidery": { "title": "Bordados para cada máquina", "text": "Converta desenhos entre DST, JEF e PES no menu próprio. Imagens, PDF e SVG mostram os fios com brilho e lantejoulas douradas." },
+        "formats": { "title": "Novos formatos e um pouco mais", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx e coleções de fontes. Você também pode exportar as configurações." }
+      },
       "2.7": {
         "sign": { "title": "Assine um PDF", "text": "Desenhe sua assinatura, digite ou tire de uma foto e coloque na página. Adicione Assinar PDF ao menu pela paleta; o original não muda." },
         "raw": { "title": "Revele RAW da câmera", "text": "Ajuste balanço de branco, exposição, sombras e mais vendo a foto antes e depois. Fica no cartão RAW de uma predefinição de imagem." },

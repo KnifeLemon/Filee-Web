@@ -23,7 +23,7 @@
     "skip": "Lewati ke konten"
   },
   "hero": {
-    "badge": "Baru di {newIn}: tanda tangani PDF, cuci RAW kamera, sembunyikan info pribadi, slide yang dapat diedit dari PDF, dan format baru",
+    "badge": "Baru di {newIn}: perbaiki tanggal foto, pangkas jadi lingkaran, bersihkan PDF, konversi desain bordir, dan format baru",
     "kicker": "Konverter file gratis untuk Windows, macOS, dan Linux",
     "title": ["Seret.", "Lepas.", "Terkonversi."],
     "lead": "Konversi gambar, PDF, file Word, Excel, dan PowerPoint, video, musik, e-book, arsip, dan lainnya, langsung di PC Anda. Tahan sebuah tombol, seret file, lalu lepaskan di sebuah format. Tanpa unggahan, tanpa akun, gratis, dan open source.",
@@ -114,6 +114,13 @@
     "all": "Semua",
     "showAll": "Tampilkan semua",
     "items": {
+      "2.8": {
+        "shift": { "title": "Perbaiki tanggal foto", "text": "Jam kamera salah? Geser tanggal memindahkan semua foto dengan waktu yang sama atau ke zona waktu lain. Ada di tab Edit pada palet." },
+        "circle": { "title": "Potong menjadi lingkaran", "text": "Tekan Lingkaran di bilah potong dan atur letaknya. Gambar yang disimpan transparan di sekelilingnya, dengan tepi halus." },
+        "pdf": { "title": "Bersihkan PDF sebelum dibagikan", "text": "Bersihkan PDF menghapus penulis, komentar, lampiran, dan skrip. Rasterkan PDF mengubah halaman menjadi gambar. Tambahkan dari palet." },
+        "embroidery": { "title": "Bordir untuk setiap mesin", "text": "Ubah desain antara DST, JEF, dan PES di donatnya sendiri. Gambar, PDF, dan SVG menampilkan benang mengilap dan payet emas." },
+        "formats": { "title": "Format baru, dan sedikit lagi", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx, dan koleksi font. Pengaturan aplikasi juga bisa diekspor." }
+      },
       "2.7": {
         "sign": { "title": "Tanda tangani PDF", "text": "Gambar tanda tangan, ketik, atau ambil dari foto, lalu taruh di halaman. Tambahkan Tanda tangani PDF ke donat dari palet; PDF asli tidak berubah." },
         "raw": { "title": "Cuci RAW kamera", "text": "Atur keseimbangan putih, pencahayaan, bayangan, dan lainnya sambil melihat foto sebelum dan sesudah. Ada di kartu RAW pada preset gambar." },

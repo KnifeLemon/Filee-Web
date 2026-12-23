@@ -23,7 +23,7 @@
     "skip": "Saltar para o conteúdo"
   },
   "hero": {
-    "badge": "Novidades da {newIn}: assinar PDF, revelar RAW da câmara, ocultar dados pessoais, diapositivos editáveis de um PDF e novos formatos",
+    "badge": "Novidades da {newIn}: corrigir datas de fotos, recortar em círculo, limpar PDF, converter bordados e novos formatos",
     "kicker": "Conversor de ficheiros gratuito para Windows, macOS e Linux",
     "title": ["Arrasta.", "Larga.", "Já está."],
     "lead": "Converte imagens, PDF, ficheiros de Word, Excel e PowerPoint, vídeos, músicas, livros digitais, ficheiros comprimidos e muito mais, diretamente no teu computador. Mantém uma tecla premida, arrasta os ficheiros e larga-os num formato. Sem envios, sem conta, gratuito e de código aberto.",
@@ -114,6 +114,13 @@
     "all": "Todos",
     "showAll": "Mostrar todos",
     "items": {
+      "2.8": {
+        "shift": { "title": "Corrija as datas das fotos", "text": "O relógio da câmara estava errado? Deslocar datas move todas as fotos o mesmo tempo ou para outro fuso. Está no separador Edição da paleta." },
+        "circle": { "title": "Recorte em círculo", "text": "Prima Círculo na barra de recorte e posicione-o. A imagem guardada fica transparente à volta, com a margem suave." },
+        "pdf": { "title": "Limpe um PDF antes de o partilhar", "text": "Limpar PDF remove autor, comentários, anexos e scripts. Rasterizar PDF transforma as páginas em imagens. Adicione-os pela paleta." },
+        "embroidery": { "title": "Bordados para cada máquina", "text": "Converta desenhos entre DST, JEF e PES no menu próprio. Imagens, PDF e SVG mostram os fios com brilho e lantejoulas douradas." },
+        "formats": { "title": "Novos formatos e mais algumas novidades", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx e coleções de tipos de letra. Também pode exportar as definições." }
+      },
       "2.7": {
         "sign": { "title": "Assine um PDF", "text": "Desenhe a sua assinatura, escreva-a ou retire-a de uma foto e coloque-a na página. Adicione Assinar PDF ao menu pela paleta; o original não muda." },
         "raw": { "title": "Revele RAW da câmara", "text": "Ajuste o balanço de brancos, a exposição, as sombras e mais, vendo a foto antes e depois. Está no cartão RAW de uma predefinição de imagem." },
