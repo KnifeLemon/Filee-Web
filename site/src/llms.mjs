@@ -12,7 +12,7 @@ const en = languages => languages.find(l => l.lang === EN);
 
 const SHORT_HEAD = `# Filee
 
-> Filee is a free, open-source (MIT) file converter for Windows 10 and 11 and Linux, with a preview for macOS 13+. It converts 300+ file formats offline on your own PC: images, PDF, Word, Excel and PowerPoint, Korean HWP/HWPX, e-books, video, audio, subtitles, archives, CAD drawings, 3D models, fonts, data and geospatial files. Hold a key, drag files and drop them on a format in the ring that opens at your cursor. Nothing is uploaded. Current version: 2.8.0 (released 24 December 2026).
+> Filee is a free, open-source (MIT) file converter for Windows 10 and 11 and Linux, with a preview for macOS 13+. It converts 300+ file formats offline on your own PC: images, PDF, Word, Excel and PowerPoint, Korean HWP/HWPX, e-books, video, audio, subtitles, archives, CAD drawings, 3D models, fonts, data and geospatial files. Hold a key, drag files and drop them on a format in the ring that opens at your cursor. Nothing is uploaded. Current version: 2.8.0 (released 23 December 2026).
 
 ## Key facts
 
@@ -105,7 +105,7 @@ const SHORT_HEAD = `# Filee
 
 ## What's new in 2.8.0
 
-Released 24 December 2026. Full notes: [GitHub release v2.8.0](https://github.com/KnifeLemon/Filee/releases/tag/v2.8.0).
+Released 23 December 2026. Full notes: [GitHub release v2.8.0](https://github.com/KnifeLemon/Filee/releases/tag/v2.8.0).
 
 - New tools: Shift dates for photos from a camera with a wrong clock; Clean up PDF; Rasterize PDF; circular crop; zoom in the Sign PDF window; signatures that keep the colours of the photo.
 - Embroidery: DST, JEF and PES convert to each other, and pictures of them have shaded threads and sequins.
@@ -198,7 +198,7 @@ const FULL_HEAD = `# Filee: full format catalog, engines, tools and FAQ
 
 ## Facts
 
-- Current version: 2.8.0, released 24 December 2026. Release notes: https://github.com/KnifeLemon/Filee/releases/tag/v2.8.0
+- Current version: 2.8.0, released 23 December 2026. Release notes: https://github.com/KnifeLemon/Filee/releases/tag/v2.8.0
 - Filee is a free, open-source (MIT) desktop file converter. It runs on the user's own computer and never uploads files. It has no ads, no watermark, no account, no trial and no file-size or file-count limits of its own. Developed and published by Myeonggu Kim (KnifeLemon) and Filee contributors.
 - Platforms: Windows 10 and 11 (x64 and native ARM64) and Linux (x64 and ARM64, Ubuntu 22.04 or later) are full releases. macOS 13+ (Apple silicon and Intel) is a preview: the app is not notarized yet, so macOS asks the user to allow the first start in System Settings → Privacy & Security → Open Anyway. Format counts, examples and screenshots describe Windows; JPEG XR, EMF/WMF on every route and the File Explorer menu are Windows only.
 - Formats: 300+ file formats in 18 categories: images, vector graphics, PDF, documents, Korean HWP/HWPX, spreadsheets, presentations, text and markup, data files, e-books and comics, video, audio, subtitles, archives, CAD drawings, 3D models, fonts and geospatial data. Most work right after installation; the rest use free optional engines. The catalog below lists every entry of Filee's format list, including file types that share a converter.
