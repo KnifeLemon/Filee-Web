@@ -23,7 +23,7 @@
     "skip": "Vai al contenuto"
   },
   "hero": {
-    "badge": "Novità della {newIn}: firmare i PDF, sviluppare i RAW, nascondere i dati personali, diapositive modificabili dai PDF e nuovi formati",
+    "badge": "Novità della {newIn}: correggere le date delle foto, ritagliare a cerchio, pulire i PDF, convertire i ricami e nuovi formati",
     "kicker": "Convertitore di file gratuito per Windows, macOS e Linux",
     "title": ["Trascina.", "Rilascia.", "Converti."],
     "lead": "Converti immagini, PDF, file Word, Excel e PowerPoint, video, musica, e-book, archivi e molto altro, direttamente sul tuo PC. Tieni premuto un tasto, trascina i file e rilasciali su un formato. Nessun caricamento, nessun account, gratuito e open source.",
@@ -114,6 +114,13 @@
     "all": "Tutti",
     "showAll": "Mostra tutti",
     "items": {
+      "2.8": {
+        "shift": { "title": "Correggi le date delle foto", "text": "L'orologio della fotocamera era sbagliato? Sposta date muove tutte le foto dello stesso tempo o in un altro fuso. È nella scheda Modifica della tavolozza." },
+        "circle": { "title": "Ritaglia in un cerchio", "text": "Premi Cerchio nella barra di ritaglio e posizionalo. L'immagine salvata è trasparente intorno, con il bordo morbido." },
+        "pdf": { "title": "Pulisci un PDF prima di condividerlo", "text": "Pulisci PDF toglie autore, commenti, allegati e script. Rasterizza PDF trasforma le pagine in immagini. Aggiungili dalla tavolozza." },
+        "embroidery": { "title": "Ricami per ogni macchina", "text": "Converti i disegni tra DST, JEF e PES nel loro menu. Immagini, PDF e SVG mostrano i fili lucidi e le paillettes dorate." },
+        "formats": { "title": "Nuovi formati e qualcosa in più", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx e raccolte di font. Puoi anche esportare le impostazioni." }
+      },
       "2.7": {
         "sign": { "title": "Firma un PDF", "text": "Disegna la firma, scrivila o prendila da una foto e mettila sulla pagina. Aggiungi Firma PDF al menu dalla tavolozza; l'originale non cambia." },
         "raw": { "title": "Sviluppa i RAW", "text": "Regola bilanciamento del bianco, esposizione, ombre e altro vedendo la foto prima e dopo. È nella scheda RAW di un preset immagine." },

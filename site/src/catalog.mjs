@@ -16,9 +16,9 @@ export { LANGS };
  * The latest release, set from GitHub at build time (useVersion); this value is the fallback when GitHub can't be
  * reached.
  */
-export let VERSION = '2.7.0';
+export let VERSION = '2.8.0';
 /** The release the hero badge's "New in …" list (hero.badge) is about. Update both together at a release. */
-export const NEW_IN = '2.7';
+export const NEW_IN = '2.8';
 
 /** Sets VERSION to the latest release before the pages are rendered (build.mjs). */
 export function useVersion(version) {
@@ -482,6 +482,8 @@ export const CATEGORIES = [
       fmt('exe', 'EXE', ['exe', 'dll'], { display: 'EXE/DLL', brand: 'Windows program icon (read, never run)' }),
       fmt('cal', 'CALS', ['cal', 'cals'], { brand: 'scanned drawings from engineering and defence archives (Type 1)' }),
       fmt('fits', 'FITS', ['fits', 'fts'], { brand: 'astronomy pictures from telescope cameras' }),
+      fmt('aseprite', 'Aseprite', ['aseprite'], { brand: 'pixel art sprites and animations' }),
+      fmt('ilbm', 'ILBM', ['lbm', 'ilbm', 'iff'], { display: 'LBM/IFF', brand: 'Deluxe Paint pictures (Amiga and MS-DOS)' }),
       fmt('kra', 'KRA', ['kra', 'kra~'], { brand: 'Krita (its merged picture)' }),
       ...RAW.map(([id, label, brand]) => fmt(id, label, [id], { brand, raw: true, ...RAW_ABOUT[id] })),
     ],
@@ -494,6 +496,7 @@ export const CATEGORIES = [
       { from: [...IMG_READ, ...RAW_IDS], to: ['svg'], engine: 'builtin', extras: ['trace'] },
       { from: [...IMG_READ.filter(id => id !== 'heic'), ...RAW_IDS, 'jxr'], to: ['heic'],
         engine: 'ffmpeg', extras: ['quality', 'resize', 'metadata'] },
+      { from: ['aseprite', 'ilbm'], to: IMG_WRITE, engine: 'builtin', extras: ['quality', 'resize'] },
       { from: ['jxr'], to: [...IMG_WRITE, 'svg'], engine: 'builtin', via: 'Windows Imaging Component', extras: ['hdrTone', 'quality', 'resize'],
         note: T('Windows only', 'Windows 전용', '仅限 Windows') },
       { from: ['livp'], to: IMG_WRITE, engine: 'builtin', via: 'ImageMagick', extras: ['quality', 'resize', 'metadata'],
@@ -553,6 +556,7 @@ export const CATEGORIES = [
         note: T('AI files saved with PDF content (Illustrator\'s default)', 'PDF 내용을 함께 저장한 AI 파일(일러스트레이터 기본값)', '包含 PDF 内容的 AI 文件（Illustrator 默认设置）') },
       { from: ['eps', 'ps'], to: ['pdf', 'png'], engine: 'ghostscript', extras: ['vectorPdf'] },
       { from: ['cdr', 'cgm', 'vsd', 'odg', 'fodg'], to: ['pdf', 'svg', 'png'], engine: 'libreoffice' },
+      { from: ['jef', 'dst', 'pes'], to: ['jef', 'dst', 'pes'], engine: 'builtin' },
       { from: ['jef', 'dst', 'pes'], to: ['png', 'jpg', 'pdf', 'svg'], engine: 'builtin' },
       { from: ['xmind'], to: ['pdf', 'png', 'jpg', 'svg', 'md'], engine: 'builtin' },
       { from: ['drawio', 'mol'], to: ['pdf', 'png', 'jpg', 'svg'], engine: 'builtin' },
@@ -783,7 +787,7 @@ export const CATEGORIES = [
       '把纯文本、Markdown、HTML 和保存的网页（MHTML）转成 PDF、Word、HWPX 和 EPUB。LaTeX、reStructuredText、Org、AsciiDoc、Typst、Jupyter 等标记语言使用可选引擎 Pandoc，它还能把 Markdown 转成 PowerPoint 幻灯片。'),
     formats: [
       fmt('txt', 'TXT', ['txt', 'log', 'cxlog', 'py', 'pac', 'bat', 'cmd', 'command', 'ps1', 'lua', 'css', 'sql', 'hql', 'dbml', 'ahk', 'ini', 'rsc',
-        'c', 'h', 'cpp', 'cc', 'cxx', 'hpp', 'hh', 'hxx', 'cs', 'dart', 'java', 'ino', 'pde', 'jsp', 'jsx'], {
+        'c', 'h', 'cpp', 'cc', 'cxx', 'hpp', 'hh', 'hxx', 'cs', 'dart', 'java', 'ino', 'pde', 'jsp', 'jsx', 'tsx'], {
         name: T('Plain text', '텍스트 파일', '纯文本'),
         about: T('TXT is plain text without any formatting, the simplest and most portable document format. The only thing that can differ is the character encoding (UTF-8, UTF-16 or a legacy code page).',
           'TXT는 서식이 전혀 없는 순수 텍스트로, 가장 단순하고 어디서나 열리는 문서 형식입니다. 다를 수 있는 건 문자 인코딩(UTF-8, UTF-16, CP949 같은 옛 코드 페이지)뿐입니다.',
@@ -866,6 +870,8 @@ export const CATEGORIES = [
       fmt('act', 'ACT', ['act'], { brand: 'Adobe Color Table' }),
       fmt('nex', 'NEXUS', ['nex', 'nxs', 'nexus'], { brand: 'sequence alignments' }),
       fmt('fasta', 'FASTA', ['fasta', 'fa', 'fas', 'fna', 'faa'], { brand: 'sequence alignments' }),
+      fmt('dna', 'SnapGene', ['dna'], { brand: 'annotated DNA sequences', koJong: 0 }),
+      fmt('gb', 'GenBank', ['gb', 'gbk', 'genbank'], { brand: 'annotated DNA sequences', koJong: 2 }),
       fmt('phy', 'PHYLIP', ['phy', 'phylip'], { brand: 'sequence alignments', koJong: 1 }),
       fmt('ics', 'iCalendar', ['ics', 'ical'], { brand: 'calendar events', koJong: 0 }),
       fmt('har', 'HAR', ['har'], { brand: 'browser network log (HTTP Archive)' }),
@@ -886,6 +892,7 @@ export const CATEGORIES = [
       { from: ['har'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml', 'csv'], engine: 'builtin' },
       { from: ['plist'], to: ['json', 'jsonl', 'yaml', 'toml', 'xml', 'csv', 'txt'], engine: 'builtin' },
       { from: ['pal', 'gpl', 'act'], to: ['gpl', 'act', 'txt', 'json', 'png', 'svg', 'pdf'], engine: 'builtin' },
+      { from: ['dna'], to: ['fasta', 'gb'], engine: 'builtin' },
       { from: ['nex', 'fasta', 'phy'], to: ['nex', 'fasta', 'phy'], engine: 'builtin' },
     ],
   },
@@ -1246,6 +1253,7 @@ export const CATEGORIES = [
           'DXF（Drawing Exchange Format）是 Autodesk 制定的 CAD 图纸交换格式，激光切割、CNC 软件和大多数 CAD 程序都能读取，常用于在不同软件之间传递图纸。'),
       }),
       fmt('gerber', 'Gerber', ['gbr', 'ger', 'gtl', 'gbl', 'gto', 'gbo', 'gts', 'gbs', 'gtp', 'gbp', 'gko', 'gm1'], { brand: 'PCB layers (RS-274X, Gerber X2)' }),
+      fmt('dwfx', 'DWFx', ['dwfx'], { brand: '2D sheets from AutoCAD and Design Review' }),
       fmt('gcode', 'G-code', ['gcode', 'gco', 'ngc'], { brand: '3D printer and CNC toolpaths' }),
     ],
     routes: [
@@ -1253,6 +1261,7 @@ export const CATEGORIES = [
       { from: ['dxf'], to: ['dwg'], engine: 'builtin', extras: ['noAutocad'] },
       { from: ['dwg', 'dxf'], to: ['pdf', 'svg', 'png'], engine: 'builtin', extras: ['noAutocad', 'merge'] },
       { from: ['gerber'], to: ['svg', 'pdf', 'png', 'jpg', 'dxf', 'dwg'], engine: 'builtin', extras: ['vectorPdf'] },
+      { from: ['dwfx'], to: ['pdf', 'png', 'jpg'], engine: 'builtin', extras: ['noAutocad'] },
       { from: ['gcode'], to: ['png', 'jpg'], engine: 'builtin' },
     ],
   },
@@ -1322,10 +1331,11 @@ export const CATEGORIES = [
           'WOFF2 是所有现代浏览器都支持的压缩网页字体格式，通常比 WOFF 小约 30%，网页加载更快。'),
       }),
       fmt('eot', 'EOT', ['eot'], { brand: 'Internet Explorer' }),
+      fmt('ttc', 'TTC', ['ttc', 'otc'], { display: 'TTC/OTC', brand: 'font collection (one file per font)' }),
       fmt('fon', 'FON', ['fon'], { brand: 'Windows bitmap font (one font per size)' }),
     ],
     routes: [
-      { from: ['ttf', 'otf', 'woff', 'woff2', 'eot', 'fon'], to: ['ttf', 'otf', 'woff', 'woff2', 'eot'], engine: 'builtin' },
+      { from: ['ttf', 'otf', 'woff', 'woff2', 'eot', 'fon', 'ttc'], to: ['ttf', 'otf', 'woff', 'woff2', 'eot'], engine: 'builtin' },
     ],
   },
   {

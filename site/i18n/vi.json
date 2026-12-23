@@ -23,7 +23,7 @@
     "skip": "Chuyển đến nội dung"
   },
   "hero": {
-    "badge": "Mới trong {newIn}: ký tệp PDF, xử lý ảnh RAW, che thông tin cá nhân, trang chiếu sửa được từ PDF và định dạng mới",
+    "badge": "Mới trong {newIn}: sửa ngày của ảnh, cắt ảnh hình tròn, dọn dẹp PDF, chuyển đổi mẫu thêu và định dạng mới",
     "kicker": "Trình chuyển đổi tệp miễn phí cho Windows, macOS và Linux",
     "title": ["Kéo.", "Thả.", "Xong."],
     "lead": "Chuyển đổi ảnh, PDF, tệp Word, Excel và PowerPoint, video, nhạc, sách điện tử, tệp nén và nhiều loại khác ngay trên máy tính của bạn. Giữ một phím, kéo tệp rồi thả vào một định dạng. Không tải lên, không cần tài khoản, miễn phí và mã nguồn mở.",
@@ -114,6 +114,13 @@
     "all": "Tất cả",
     "showAll": "Xem tất cả",
     "items": {
+      "2.8": {
+        "shift": { "title": "Sửa ngày của ảnh", "text": "Đồng hồ máy ảnh bị sai? Dời ngày chuyển mọi ảnh đi cùng một khoảng thời gian hoặc sang múi giờ khác. Có trong thẻ Chỉnh sửa của bảng chọn." },
+        "circle": { "title": "Cắt thành hình tròn", "text": "Nhấn Hình tròn trên thanh cắt rồi đặt vào chỗ cần. Ảnh đã lưu trong suốt ở phía ngoài, với viền mịn." },
+        "pdf": { "title": "Dọn dẹp PDF trước khi chia sẻ", "text": "Dọn dẹp PDF xóa tác giả, nhận xét, tệp đính kèm và tập lệnh. Chuyển trang PDF thành ảnh biến các trang thành ảnh. Thêm từ bảng chọn." },
+        "embroidery": { "title": "Mẫu thêu cho mọi loại máy", "text": "Chuyển đổi mẫu giữa DST, JEF và PES trong vòng tròn riêng. Ảnh, PDF và SVG hiển thị sợi chỉ bóng và kim sa vàng." },
+        "formats": { "title": "Định dạng mới, và thêm một chút nữa", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx và bộ phông chữ. Bạn cũng có thể xuất cài đặt ứng dụng." }
+      },
       "2.7": {
         "sign": { "title": "Ký tệp PDF", "text": "Vẽ chữ ký, gõ tên hoặc lấy từ ảnh rồi đặt lên trang. Thêm Ký PDF vào vòng tròn từ bảng chọn; tệp PDF gốc vẫn giữ nguyên." },
         "raw": { "title": "Xử lý ảnh RAW", "text": "Chỉnh cân bằng trắng, độ phơi sáng, vùng tối và hơn thế, vừa chỉnh vừa xem ảnh trước và sau. Có trong thẻ RAW của thiết lập ảnh." },

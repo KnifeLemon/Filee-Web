@@ -23,7 +23,7 @@
     "skip": "Saltar al contenido"
   },
   "hero": {
-    "badge": "Novedades de la {newIn}: firmar PDF, revelar RAW de cámara, ocultar datos personales, diapositivas editables desde PDF y nuevos formatos",
+    "badge": "Novedades de la {newIn}: corregir fechas de fotos, recortar en círculo, limpiar PDF, convertir bordados y nuevos formatos",
     "kicker": "Conversor de archivos gratis para Windows, macOS y Linux",
     "title": ["Arrastra.", "Suelta.", "Convertido."],
     "lead": "Convierte imágenes, PDF, archivos de Word, Excel y PowerPoint, vídeos, música, libros electrónicos, archivos comprimidos y mucho más, directamente en tu PC. Mantén pulsada una tecla, arrastra los archivos y suéltalos sobre un formato. Sin subidas, sin cuenta, gratis y de código abierto.",
@@ -114,6 +114,13 @@
     "all": "Todos",
     "showAll": "Ver todos",
     "items": {
+      "2.8": {
+        "shift": { "title": "Corrige las fechas de tus fotos", "text": "¿El reloj de la cámara iba mal? Desplazar fechas mueve todas las fotos el mismo tiempo o a otra zona horaria. Está en la pestaña Editar de la paleta." },
+        "circle": { "title": "Recorta en círculo", "text": "Pulsa Círculo en la barra de recorte y colócalo. La imagen guardada es transparente alrededor, con el borde suave." },
+        "pdf": { "title": "Limpia un PDF antes de compartirlo", "text": "Limpiar PDF quita el autor, los comentarios, los adjuntos y los scripts. Rasterizar PDF convierte las páginas en imágenes. Añádelos desde la paleta." },
+        "embroidery": { "title": "Bordados para cada máquina", "text": "Convierte diseños entre DST, JEF y PES en su propio menú. Las imágenes, PDF y SVG muestran los hilos con brillo y lentejuelas doradas." },
+        "formats": { "title": "Nuevos formatos y un poco más", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx y colecciones de fuentes. También puedes exportar los ajustes." }
+      },
       "2.7": {
         "sign": { "title": "Firma un PDF", "text": "Dibuja tu firma, escríbela o sácala de una foto y ponla en la página. Añade Firmar PDF al menú desde la paleta; el original no cambia." },
         "raw": { "title": "Revela RAW de cámara", "text": "Ajusta el balance de blancos, la exposición, las sombras y más mientras ves la foto antes y después. Está en la tarjeta RAW de un preajuste de imagen." },

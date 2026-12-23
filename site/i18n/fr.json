@@ -23,7 +23,7 @@
     "skip": "Aller au contenu"
   },
   "hero": {
-    "badge": "Nouveau dans la {newIn} : signer un PDF, développer les RAW, masquer les infos privées, diapositives modifiables depuis un PDF et nouveaux formats",
+    "badge": "Nouveau dans la {newIn} : corriger les dates des photos, recadrer en cercle, nettoyer un PDF, convertir des broderies et nouveaux formats",
     "kicker": "Convertisseur de fichiers gratuit pour Windows, macOS et Linux",
     "title": ["Glissez.", "Déposez.", "Converti."],
     "lead": "Convertissez images, PDF, fichiers Word, Excel et PowerPoint, vidéos, musique, livres numériques, archives et bien plus, directement sur votre PC. Maintenez une touche, faites glisser les fichiers et déposez-les sur un format. Aucun envoi en ligne, aucun compte, gratuit et open source.",
@@ -114,6 +114,13 @@
     "all": "Tous",
     "showAll": "Tout afficher",
     "items": {
+      "2.8": {
+        "shift": { "title": "Corrigez les dates de vos photos", "text": "L'horloge de l'appareil était fausse ? « Décaler les dates » déplace toutes les photos du même temps ou de fuseau. Dans la palette, onglet « Édition »." },
+        "circle": { "title": "Recadrer en cercle", "text": "Appuyez sur Cercle dans la barre de recadrage et placez-le. L'image enregistrée est transparente autour, avec un bord lisse." },
+        "pdf": { "title": "Nettoyez un PDF avant de l'envoyer", "text": "« Nettoyer le PDF » retire auteur, commentaires, pièces jointes et scripts. « Pixelliser le PDF » change les pages en images. Ajoutez-les depuis la palette." },
+        "embroidery": { "title": "La broderie, d'une machine à l'autre", "text": "Convertissez vos motifs entre DST, JEF et PES dans leur propre menu. Images, PDF et SVG montrent des fils brillants et des paillettes dorées." },
+        "formats": { "title": "Nouveaux formats, et encore un peu plus", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx et collections de polices. Vos réglages s'exportent aussi." }
+      },
       "2.7": {
         "sign": { "title": "Signer un PDF", "text": "Dessinez votre signature, tapez-la ou prenez-la sur une photo. Ajoutez « Signer le PDF » au menu depuis la palette ; l'original reste intact." },
         "raw": { "title": "Développer les RAW", "text": "Réglez la balance des blancs, l'exposition, les ombres et plus en voyant la photo avant et après, dans la carte RAW d'un préréglage d'image." },

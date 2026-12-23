@@ -23,7 +23,7 @@
     "skip": "Skip to content"
   },
   "hero": {
-    "badge": "New in {newIn}: sign PDFs, develop camera RAW, hide personal info in pictures, editable slides from PDFs and new formats",
+    "badge": "New in {newIn}: fix photo dates, crop to a circle, clean up PDFs, convert embroidery designs and new formats",
     "kicker": "Free file converter for Windows, macOS and Linux",
     "title": ["Drag.", "Drop.", "Converted."],
     "lead": "Convert images, PDFs, Word, Excel and PowerPoint files, videos, music, e-books, archives and more, right on your PC. Hold a key, drag the files and drop them on a format. No upload, no account, free and open source.",
@@ -114,6 +114,13 @@
     "all": "All",
     "showAll": "Show all",
     "items": {
+      "2.8": {
+        "shift": { "title": "Fix the dates of your photos", "text": "Was the camera's clock wrong? Shift dates moves all photos by the same time or to another time zone. Add it to a donut from the palette's Edit tab." },
+        "circle": { "title": "Crop to a circle", "text": "Press Circle in Crop's toolbar and place the circle. The saved picture is transparent around it, with a smooth edge." },
+        "pdf": { "title": "Clean up a PDF before you share it", "text": "Clean up PDF removes the author, comments, attachments and scripts. Rasterize PDF turns the pages into pictures. Add them to a donut from the palette." },
+        "embroidery": { "title": "Embroidery, from machine to machine", "text": "Convert designs between DST, JEF and PES on their own donut. Pictures, PDF and SVG show the stitches as shaded threads, with golden sequins." },
+        "formats": { "title": "New formats, and a little more", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx and font collections. You can also export your app settings." }
+      },
       "2.7": {
         "sign": { "title": "Sign a PDF", "text": "Draw your signature, type it or take it from a photo, and put it on the page. Add Sign PDF to a donut from the palette; the original PDF stays as it is." },
         "raw": { "title": "Develop camera RAW", "text": "Set white balance, exposure, shadows and more while you see the photo before and after. It's in the Camera RAW card of an image preset." },

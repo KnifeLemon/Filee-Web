@@ -23,7 +23,7 @@
     "skip": "Przejdź do treści"
   },
   "hero": {
-    "badge": "Nowość w {newIn}: podpisywanie PDF, wywoływanie plików RAW, ukrywanie danych osobowych, edytowalne slajdy z PDF i nowe formaty",
+    "badge": "Nowość w {newIn}: poprawianie dat zdjęć, kadrowanie do koła, czyszczenie PDF, konwersja haftów i nowe formaty",
     "kicker": "Darmowy konwerter plików dla Windows, macOS i Linuksa",
     "title": ["Przeciągnij.", "Upuść.", "Gotowe."],
     "lead": "Konwertuj obrazy, pliki PDF, Word, Excel i PowerPoint, filmy, muzykę, e-booki, archiwa i nie tylko – prosto na swoim komputerze. Przytrzymaj klawisz, przeciągnij pliki i upuść je na format. Bez przesyłania, bez konta, za darmo i open source.",
@@ -114,6 +114,13 @@
     "all": "Wszystkie",
     "showAll": "Pokaż wszystkie",
     "items": {
+      "2.8": {
+        "shift": { "title": "Popraw daty zdjęć", "text": "Zegar aparatu był źle ustawiony? „Przesuń daty” przesuwa wszystkie zdjęcia o ten sam czas lub do innej strefy. Znajdziesz to w palecie, na karcie „Edycja”." },
+        "circle": { "title": "Kadruj do okręgu", "text": "Wybierz Okrąg na pasku kadrowania i ustaw go. Zapisany obraz jest dookoła przezroczysty i ma gładką krawędź." },
+        "pdf": { "title": "Wyczyść PDF przed wysłaniem", "text": "„Wyczyść PDF” usuwa autora, komentarze, załączniki i skrypty. „Rasteryzuj PDF” zamienia strony w obrazy. Dodasz je z palety." },
+        "embroidery": { "title": "Hafty na każdą maszynę", "text": "Zamieniaj wzory między DST, JEF i PES w osobnym menu. Obrazy, PDF i SVG pokazują błyszczące nici i złote cekiny." },
+        "formats": { "title": "Nowe formaty i jeszcze trochę", "text": "Aseprite, SnapGene (.dna), Deluxe Paint, DWFx i kolekcje czcionek. Można też wyeksportować ustawienia." }
+      },
       "2.7": {
         "sign": { "title": "Podpisz PDF", "text": "Narysuj podpis, wpisz go lub weź ze zdjęcia i umieść na stronie. Dodaj „Podpisz PDF” do menu z palety; oryginał się nie zmienia." },
         "raw": { "title": "Wywołuj pliki RAW", "text": "Ustaw balans bieli, ekspozycję, cienie i więcej, widząc zdjęcie przed i po. Znajdziesz to w karcie RAW ustawienia obrazu." },
