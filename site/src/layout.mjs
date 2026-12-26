@@ -29,7 +29,7 @@ const STORE_BADGE_LANG = { mn: 'en', uk: 'en' };
  * anywhere).
  */
 const SPONSOR = { ko: 'https://fairy.hada.io/@filee', default: 'https://github.com/sponsors/KnifeLemon' };
-const sponsorUrl = t => SPONSOR[t.lang] ?? SPONSOR.default;
+export const sponsorUrl = t => SPONSOR[t.lang] ?? SPONSOR.default;
 const ALTERNATIVETO = 'https://alternativeto.net/software/filee-1/about/?utm_source=badge&utm_medium=referral';
 /** Filee's LinkedIn page (footer badge next to AlternativeTo). */
 const LINKEDIN = 'https://www.linkedin.com/company/filee-sh/';
@@ -210,6 +210,7 @@ export const paths = {
   cli: t => `${t.path}cli/`,
   presets: t => `${t.path}presets/`,
   preset: (t, id) => `${t.path}presets/${id}/`,
+  sponsors: t => `${t.path}sponsors/`,
   convert: (t, slug) => `${t.path}convert/${slug}/`,
   // Rendered by the Worker from D1 (worker/blog.mjs, src/blog-paths.mjs), not by the build.
   blog: t => `${t.path}blog/`,
@@ -378,6 +379,7 @@ function footer(t, languages, alternates) {
     ${column(t.footer.openSource, [
       [REPO, 'GitHub'],
       [`${REPO}/issues`, t.footer.issues],
+      [paths.sponsors(t), t.supporters.title],
       [sponsorUrl(t), t.footer.sponsor, true],
       [`${REPO}/blob/main/LICENSE`, t.footer.license],
       [`${REPO}/blob/main/THIRD-PARTY-NOTICES.md`, t.footer.notices],

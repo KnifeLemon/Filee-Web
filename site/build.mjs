@@ -21,6 +21,7 @@ import { DOWNLOAD, INLINE_SCRIPTS, REPO, SITE, paths } from './src/layout.mjs';
 import { llmsFullTxt, llmsTxt } from './src/llms.mjs';
 import { latestRelease, padXml } from './src/pad.mjs';
 import { loadSupporters, logoFiles } from './src/sponsors.mjs';
+import { renderSponsorsPage } from './src/sponsors-page.mjs';
 import { renderNotFound, renderPage } from './src/page.mjs';
 import { loadProof } from './src/proof.mjs';
 import { LANGUAGES } from './src/languages.mjs';
@@ -84,6 +85,7 @@ function pageList(gallery) {
       render: (t, languages, assets) => renderPresetPage(t, languages, assets, preset),
       priority: '0.6',
     })),
+    { pathOf: paths.sponsors, render: renderSponsorsPage, priority: '0.4' },
     ...PAIRS.map(pair => ({
       pathOf: l => paths.convert(l, pairSlug(pair)),
       render: (t, languages, assets) => renderConvertPage(t, languages, assets, pair),

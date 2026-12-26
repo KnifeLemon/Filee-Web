@@ -115,7 +115,7 @@ async function main() {
       }
     }
     const expected = path.includes('/convert/') ? ['HowTo', 'BreadcrumbList'] : path.endsWith('/formats/') ? ['CollectionPage', 'BreadcrumbList']
-      : path.endsWith('/cli/') ? ['TechArticle', 'BreadcrumbList'] : path.endsWith('/presets/') ? ['CollectionPage', 'BreadcrumbList']
+      : path.endsWith('/cli/') ? ['TechArticle', 'BreadcrumbList'] : path.endsWith('/presets/') || path.endsWith('/sponsors/') ? ['CollectionPage', 'BreadcrumbList']
       : path.includes('/presets/') ? ['CreativeWork', 'BreadcrumbList'] : ['SoftwareApplication', 'FAQPage'];
     for (const type of expected) if (!types.includes(type)) error(path, `JSON-LD type ${type} missing`);
 
