@@ -297,7 +297,7 @@ export function renderPage(t, languages, assets) {
         <a class="btn btn-ghost btn-large" href="${paths.formats(t)}">${icon('stack')}<span>${escape(f(t.hero.formats))}</span></a>
       </div>
       <p class="cta-note" data-reveal><span data-version></span>${escape(t.hero.downloadNote)}</p>
-      ${proofStrip(t, assets.proof ?? {}, v.formatCount, LANGUAGES.length)}${heroSponsors(t, assets.supporters ?? NOBODY)}
+      ${heroSponsors(t, assets.supporters ?? NOBODY)}
     </div>
 
     <div class="demo" data-demo aria-label="${escape(t.demo.label)}">
@@ -313,6 +313,8 @@ export function renderPage(t, languages, assets) {
       </div>
       <p class="sr-only">${escape(t.demo.keyboard)}</p>
     </div>
+
+    ${proofStrip(t, assets.proof ?? {}, v.formatCount, LANGUAGES.length)}
 
     ${formatFinder(t)}
   </section>
