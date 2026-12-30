@@ -7,19 +7,14 @@
     "keywords": "dosya dönüştürücü, ücretsiz dosya dönüştürücü, çevrimdışı dosya dönüştürücü, Windows dosya dönüştürücü, görsel dönüştürücü, resim dönüştürücü, PDF dönüştürücü, video dönüştürücü, ses dönüştürücü, HEIC JPG dönüştürme, PDF Word dönüştürme, HWP dönüştürücü"
   },
   "nav": {
-    "features": "Özellikler",
-    "how": "Nasıl çalışır",
     "formats": "Biçimler",
     "cli": "Komut satırı",
     "presets": "Ön ayarlar",
-    "hwp": "HWP",
-    "faq": "SSS",
     "blog": "Blog ve haberler",
     "download": "İndir",
     "github": "GitHub",
     "language": "Dil",
     "menu": "Menü",
-    "more": "Daha fazla",
     "skip": "İçeriğe geç"
   },
   "hero": {
@@ -276,6 +271,7 @@
     "cli": "Komut satırı",
     "presets": "Ön ayar galerisi",
     "blog": "Blog ve haberler",
+    "faq": "SSS",
     "popular": "Popüler dönüştürmeler"
   },
   "common": {

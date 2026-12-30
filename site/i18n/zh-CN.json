@@ -7,19 +7,14 @@
     "keywords": "文件转换器, 格式转换器, 免费格式转换, 离线文件转换, 图片格式转换, PDF 转换, 视频格式转换, 音频转换, HEIC 转 JPG, PDF 转 Word"
   },
   "nav": {
-    "features": "功能",
-    "how": "使用方法",
     "formats": "支持格式",
     "cli": "命令行",
     "presets": "预设",
-    "hwp": "HWP",
-    "faq": "常见问题",
     "blog": "博客与新闻",
     "download": "下载",
     "github": "GitHub",
     "language": "语言",
     "menu": "菜单",
-    "more": "更多",
     "skip": "跳到正文"
   },
   "hero": {
@@ -276,6 +271,7 @@
     "cli": "命令行",
     "presets": "预设广场",
     "blog": "博客与新闻",
+    "faq": "常见问题",
     "popular": "热门转换"
   },
   "common": {

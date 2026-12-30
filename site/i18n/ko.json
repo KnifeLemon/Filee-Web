@@ -7,19 +7,14 @@
     "keywords": "파일 변환기, 파일 변환 프로그램, 무료 파일 변환, 확장자 변환, 이미지 변환, PDF 변환, 동영상 변환, HWP 변환, HEIC JPG 변환, 한글 PDF 변환"
   },
   "nav": {
-    "features": "기능",
-    "how": "사용법",
     "formats": "지원 형식",
     "cli": "명령줄",
     "presets": "프리셋",
-    "hwp": "한글 파일",
-    "faq": "자주 묻는 질문",
     "blog": "블로그 & 뉴스",
     "download": "다운로드",
     "github": "GitHub",
     "language": "언어",
     "menu": "메뉴",
-    "more": "더 보기",
     "skip": "본문으로 건너뛰기"
   },
   "hero": {
@@ -276,6 +271,7 @@
     "cli": "명령줄",
     "presets": "프리셋 갤러리",
     "blog": "블로그 & 뉴스",
+    "faq": "자주 묻는 질문",
     "popular": "많이 찾는 변환"
   },
   "common": {
