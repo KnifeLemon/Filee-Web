@@ -309,26 +309,19 @@ function languageMenu(t, languages, alternates, extra = '') {
       </details>`;
 }
 
-// Header links that sit in "More" on desktop; the phone menu lists every link.
-const MORE = ['cli', 'presets', 'hwp'];
-
+// The header links to pages only; the home page's sections are reached by scrolling (and the FAQ from the footer).
 function header(t, languages, alternates, current) {
   const home = paths.home(t);
   const link = ([href, text, key]) => `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${escape(text)}</a>`;
   const links = [
-    [`${home}#how`, t.nav.how, 'how'], [`${home}#features`, t.nav.features, 'features'], [paths.formats(t), t.nav.formats, 'formats'],
-    [paths.cli(t), t.nav.cli, 'cli'], [paths.presets(t), t.nav.presets, 'presets'], [`${home}#hwp`, t.nav.hwp, 'hwp'],
-    [`${home}#faq`, t.nav.faq, 'faq'], [paths.blog(t), t.nav.blog, 'blog'],
+    [paths.formats(t), t.nav.formats, 'formats'], [paths.presets(t), t.nav.presets, 'presets'],
+    [paths.cli(t), t.nav.cli, 'cli'], [paths.blog(t), t.nav.blog, 'blog'],
   ];
   return `<header class="nav" data-nav>
   <div class="nav-inner">
     <a class="brand" href="${home}" aria-label="Filee">${brandLogo('nav')}<span>Filee</span></a>
     <nav class="nav-links" aria-label="${escape(t.nav.menu)}">
-      ${links.filter(l => !MORE.includes(l[2])).map(link).join('\n      ')}
-      <details class="nav-more">
-        <summary>${escape(t.nav.more)}${icon('chevron')}</summary>
-        <ul>${links.filter(l => MORE.includes(l[2])).map(l => `<li>${link(l)}</li>`).join('')}</ul>
-      </details>
+      ${links.map(link).join('\n      ')}
     </nav>
     <div class="nav-actions">
       ${languageMenu(t, languages, alternates)}
@@ -372,6 +365,7 @@ function footer(t, languages, alternates) {
       [paths.cli(t), t.footer.cli],
       [paths.presets(t), t.footer.presets],
       [paths.blog(t), t.footer.blog],
+      [`${paths.home(t)}#faq`, t.footer.faq],
       [`${REPO}/releases`, t.download.all],
       [`${REPO}#code-signing-policy`, t.footer.signing],
     ])}

@@ -7,19 +7,14 @@
     "keywords": "convertitore di file, convertitore di file gratuito, convertitore di file offline, convertitore di file Windows, convertitore di immagini, convertitore PDF, convertitore video, convertitore audio, HEIC in JPG, PDF in Word, convertitore HWP"
   },
   "nav": {
-    "features": "Funzioni",
-    "how": "Come funziona",
     "formats": "Formati",
     "cli": "Riga di comando",
     "presets": "Preset",
-    "hwp": "HWP",
-    "faq": "FAQ",
     "blog": "Blog e notizie",
     "download": "Scarica",
     "github": "GitHub",
     "language": "Lingua",
     "menu": "Menu",
-    "more": "Altro",
     "skip": "Vai al contenuto"
   },
   "hero": {
@@ -276,6 +271,7 @@
     "cli": "Riga di comando",
     "presets": "Galleria dei preset",
     "blog": "Blog e notizie",
+    "faq": "FAQ",
     "popular": "Conversioni più usate"
   },
   "common": {
