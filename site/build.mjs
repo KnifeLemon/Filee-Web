@@ -29,7 +29,10 @@ import { LANGUAGES } from './src/languages.mjs';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
 
-const hash = text => createHash('sha256').update(text).digest('hex').slice(0, 10);
+// The names of the files in /assets. Raise NAMES to give all of them new names: browsers that kept a wrong answer for an
+// old name (2: a 404, cached for a year until 2026-12-31) then ask again.
+const NAMES = 2;
+const hash = text => createHash('sha256').update(`${NAMES}\n${text}`).digest('hex').slice(0, 10);
 
 /**
  * Third-party scripts kept in vendor/, served from the site's own origin (the Content-Security-Policy allows no
