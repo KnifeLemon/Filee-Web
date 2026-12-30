@@ -685,6 +685,7 @@ body:has(.lang-banner.is-visible) .to-top { bottom: calc(max(20px, env(safe-area
 .supporters { max-width: 880px; margin: 0 auto; text-align: center; }
 .supporters ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
 .supporters-logos { gap: 14px; }
+.supporters-logos small { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
 .supporter-logo { display: flex; align-items: center; justify-content: center; min-width: 160px; height: 88px; padding: 18px 26px; border-radius: 18px; background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color 0.2s, transform 0.2s; }
 a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-2px); }
 .supporter-logo img { display: block; height: 48px; width: auto; max-width: 220px; object-fit: contain; }
@@ -1076,3 +1077,18 @@ pre.code { direction: ltr; text-align: left; margin-top: 12px; padding: 14px 16p
   .cli-table th { width: auto; white-space: normal; }
   .terminal pre, pre.code { font-size: 12.5px; }
 }
+
+/* Sponsors page (/sponsors/) */
+.sponsor-top { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.sponsor-top h2 { margin: 14px 0 12px; font-size: clamp(34px, 4.6vw, 58px); font-weight: 800; }
+.sponsor-top h2.sponsor-logo { margin: 24px 0 22px; }
+.sponsor-logo img { display: block; width: min(300px, 80%); height: auto; }
+.sponsor-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 22px; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); }
+.sponsor-offer b { color: var(--accent-strong); }
+.sponsor-offer code { padding: 2px 10px; border: 1px dashed currentColor; border-radius: 8px; font-weight: 700; user-select: all; }
+.sponsor-facts th { width: 1%; min-width: 7em; padding-inline-end: 24px; }
+.sponsor-entry > h3 { margin: clamp(44px, 6vw, 72px) 0 20px; font-size: clamp(24px, 2.6vw, 32px); }
+.sponsor-entry .step h4 { margin: 22px 0 10px; font-size: 21px; }
+.sponsor-notes h3 + p { margin-top: 14px; }
+.sponsor-notes { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; margin-top: 20px; align-items: start; }
+@media (max-width: 860px) { .sponsor-top, .sponsor-notes { grid-template-columns: 1fr; } }
