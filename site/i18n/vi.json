@@ -7,19 +7,14 @@
     "keywords": "chuyển đổi tệp, phần mềm chuyển đổi tệp miễn phí, chuyển đổi tệp ngoại tuyến, chuyển đổi tệp trên Windows, chuyển đổi ảnh, chuyển đổi PDF, chuyển đổi video, chuyển đổi âm thanh, HEIC sang JPG, PDF sang Word, chuyển đổi HWP"
   },
   "nav": {
-    "features": "Tính năng",
-    "how": "Cách hoạt động",
     "formats": "Định dạng",
     "cli": "Dòng lệnh",
     "presets": "Cấu hình sẵn",
-    "hwp": "HWP",
-    "faq": "Hỏi đáp",
     "blog": "Blog & Tin tức",
     "download": "Tải xuống",
     "github": "GitHub",
     "language": "Ngôn ngữ",
     "menu": "Menu",
-    "more": "Thêm",
     "skip": "Chuyển đến nội dung"
   },
   "hero": {
@@ -276,6 +271,7 @@
     "cli": "Dòng lệnh",
     "presets": "Thư viện cấu hình sẵn",
     "blog": "Blog & Tin tức",
+    "faq": "Hỏi đáp",
     "popular": "Chuyển đổi phổ biến"
   },
   "common": {

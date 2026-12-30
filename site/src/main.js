@@ -943,10 +943,10 @@ function setupNav() {
 
   // The header's "More", the phone menu and the language menus: a click outside or Escape closes the open one; opening one
   // closes the other. "More" and the phone menu close too when one of their links is chosen (most are links to this page's sections).
-  const menus = [...document.querySelectorAll('.lang-menu, .nav-more, .nav-menu')];
+  const menus = [...document.querySelectorAll('.lang-menu, .nav-menu')];
   if (!menus.length) return;
   document.addEventListener('click', e => {
-    for (const menu of menus) if (menu.open && (!menu.contains(e.target) || (menu.matches('.nav-menu, .nav-more') && e.target.closest('a')))) menu.open = false;
+    for (const menu of menus) if (menu.open && (!menu.contains(e.target) || (menu.matches('.nav-menu') && e.target.closest('a')))) menu.open = false;
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;

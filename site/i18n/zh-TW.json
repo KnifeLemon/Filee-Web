@@ -7,19 +7,14 @@
     "keywords": "檔案轉換器, 格式轉換器, 免費檔案轉換, 離線檔案轉換, Windows 檔案轉換, 圖片格式轉換, PDF 轉換, 影片格式轉換, 音訊轉換, HEIC 轉 JPG, PDF 轉 Word, HWP 轉換"
   },
   "nav": {
-    "features": "功能",
-    "how": "使用方式",
     "formats": "支援格式",
     "cli": "命令列",
     "presets": "預設",
-    "hwp": "HWP",
-    "faq": "常見問題",
     "blog": "部落格與新聞",
     "download": "下載",
     "github": "GitHub",
     "language": "語言",
     "menu": "選單",
-    "more": "更多",
     "skip": "跳到主要內容"
   },
   "hero": {
@@ -276,6 +271,7 @@
     "cli": "命令列",
     "presets": "預設廣場",
     "blog": "部落格與新聞",
+    "faq": "常見問題",
     "popular": "熱門轉換"
   },
   "common": {

@@ -7,19 +7,14 @@
     "keywords": "konverter file, konverter file gratis, konverter file offline, konverter file Windows, konverter gambar, konverter PDF, konverter video, konverter audio, HEIC ke JPG, PDF ke Word, konverter HWP"
   },
   "nav": {
-    "features": "Fitur",
-    "how": "Cara kerja",
     "formats": "Format",
     "cli": "Baris perintah",
     "presets": "Preset",
-    "hwp": "HWP",
-    "faq": "FAQ",
     "blog": "Blog & Berita",
     "download": "Unduh",
     "github": "GitHub",
     "language": "Bahasa",
     "menu": "Menu",
-    "more": "Lainnya",
     "skip": "Lewati ke konten"
   },
   "hero": {
@@ -276,6 +271,7 @@
     "cli": "Baris perintah",
     "presets": "Galeri preset",
     "blog": "Blog & Berita",
+    "faq": "FAQ",
     "popular": "Konversi populer"
   },
   "common": {
