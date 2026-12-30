@@ -188,13 +188,17 @@ function securityHeaders() {
   };
 }
 
-/** Security and caching headers (Cloudflare Workers static assets read _headers from the assets directory). */
+/**
+ * Security and caching headers (Cloudflare Workers static assets read _headers from the assets directory). These rules
+ * also apply to 404s. While a deployment spreads, a new page can ask a server that still has the old version for its
+ * stylesheet and get one, so /assets must not be cached for long: a year ("immutable") left the page unstyled there.
+ */
 function headers() {
   return `/*
 ${Object.entries(securityHeaders()).map(([name, value]) => `  ${name}: ${value}`).join('\n')}
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600
 
 /media/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
