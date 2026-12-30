@@ -207,10 +207,10 @@ a.badge:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent)
 }
 @keyframes word-in { from { opacity: 0; transform: translateY(0.45em); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); max-width: 34em; }
-/* Proof strip: big number, small label, under the download buttons. */
-.proof { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
-.proof li { display: flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 600; }
-.proof strong { color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+/* Proof strip: big number, small label. A row of its own under the hero's two columns, always on one line. */
+.proof { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: clamp(28px, 5vw, 72px); }
+.proof li { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.proof strong { color: var(--ink); font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .cta-note { margin-top: 14px; color: var(--muted); font-size: 14px; }
 /* Format finder: "Convert [from] → [to]", a row of its own under the hero's two columns. */
@@ -927,7 +927,13 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
   .hero { grid-template-columns: 1fr; overflow-x: clip; }
   .hero-copy { text-align: center; }
   .lead { margin: 0 auto; }
-  .cta, .proof, .hero-sponsors, .hero-sponsors ul { justify-content: center; }
+  .cta, .hero-sponsors, .hero-sponsors ul { justify-content: center; }
+  /* One column: the figures stay under the download buttons, before the demo. */
+  .hero-copy, .proof { order: -1; }
+  /* Still one line: each label goes under its number, and the columns are as wide as their texts need. */
+  .proof { width: 100%; max-width: 560px; margin: 0 auto; justify-content: space-between; gap: 16px; }
+  .proof li { flex-direction: column; align-items: center; gap: 2px; font-size: 14px; line-height: 1.3; text-align: center; white-space: normal; }
+  .proof strong { line-height: 1.2; }
   /* "Sponsored by" on its own line above the logos. */
   .hero-sponsors { flex-direction: column; gap: 10px; }
   .demo { max-width: 560px; margin: 0 auto; width: 100%; }
@@ -956,6 +962,9 @@ a.supporter-logo:hover { border-color: color-mix(in srgb, var(--accent) 45%, tra
   /* GitHub stays on phones, as a compact icon with the star count */
   .nav .github { padding: 7px 11px; gap: 6px; font-size: 13px; }
   .hero, .section { padding-left: 16px; padding-right: 16px; }
+  .proof { gap: 8px; }
+  .proof li { font-size: 12px; }
+  .proof strong { font-size: clamp(16px, 5vw, 24px); }
   .steps, .bento, .gallery, .specs { grid-template-columns: 1fr; }
   /* Phones: one row of cards to swipe through instead of a column of every clip. */
   .news-grid { grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
