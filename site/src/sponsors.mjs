@@ -7,7 +7,8 @@
 
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { REPO, escape } from './layout.mjs';
+import { REPO, SITE, escape, paths } from './layout.mjs';
+import { TEXTS } from './sponsors-texts.mjs';
 
 const RAW = 'https://raw.githubusercontent.com/KnifeLemon/Filee/main/src/Filee.App/Assets/Sponsors/';
 
@@ -27,7 +28,7 @@ async function get(url, as) {
 }
 
 /**
- * The listed supporters, each logo with its bytes: { sponsors: [{ name, url, logo, logoDark }], backers: [{ name, url }] }
+ * The listed supporters, each logo with its bytes: { sponsors: [{ name, url, logo, logoDark, gave }], backers: [{ name, url }] }
  * where logo / logoDark are { file, bytes } or null.
  */
 export async function loadSupporters() {
@@ -35,7 +36,7 @@ export async function loadSupporters() {
     const list = await get(`${RAW}sponsors.json`, 'json');
     const named = entries => (Array.isArray(entries) ? entries : [])
       .filter(e => typeof e?.name === 'string' && e.name.trim())
-      .map(e => ({ name: e.name.trim(), url: /^https:\/\//.test(e.url ?? '') ? e.url : null, logo: logoName(e.logo), logoDark: logoName(e.logoDark) }));
+      .map(e => ({ name: e.name.trim(), url: /^https:\/\//.test(e.url ?? '') ? e.url : null, logo: logoName(e.logo), logoDark: logoName(e.logoDark), gave: e.gave }));
     const logo = async file => file ? { file, bytes: await get(RAW + file) } : null;
     const sponsors = await Promise.all(named(list.sponsors).map(async s => ({ ...s, logo: await logo(s.logo), logoDark: await logo(s.logoDark) })));
     return { sponsors, backers: named(list.backers).map(({ name, url }) => ({ name, url })) };
@@ -54,8 +55,13 @@ function pngSize(bytes) {
 /** Every logo to write under dist/media/sponsors/. */
 export const logoFiles = supporters => supporters.sponsors.flatMap(s => [s.logo, s.logoDark]).filter(Boolean);
 
-/** A supporter's link (rel="sponsored", new tab), or a plain span without a URL. */
-const link = (url, html, cls = '') => url
+/** A sponsor's link; one to our own sponsors page (as the app has it) goes to that page in the visitor's language. */
+const urlOf = (t, s) => s.url?.startsWith(`${SITE}/sponsors/`) ? paths.sponsors(t) + new URL(s.url).hash : s.url;
+
+/** A supporter's link (rel="sponsored", new tab; our own pages as an ordinary link), or a plain span without a URL. */
+const link = (url, html, cls = '') => url?.startsWith('/')
+  ? `<a${cls ? ` class="${cls}"` : ''} href="${escape(url)}">${html}</a>`
+  : url
   ? `<a${cls ? ` class="${cls}"` : ''} href="${escape(url)}" rel="sponsored noopener" target="_blank">${html}</a>`
   : `<span${cls ? ` class="${cls}"` : ''}>${html}</span>`;
 
@@ -64,6 +70,12 @@ function logo(s, { lazy = true } = {}) {
   if (!s.logo) return `<b>${escape(s.name)}</b>`;
   const size = pngSize(s.logo.bytes);
   return `<picture>${s.logoDark ? `<source srcset="/media/sponsors/${s.logoDark.file}" media="(prefers-color-scheme: dark)">` : ''}<img src="/media/sponsors/${s.logo.file}" alt="${escape(s.name)}"${size ? ` width="${size.width}" height="${size.height}"` : ''}${lazy ? ' loading="lazy"' : ''} decoding="async"></picture>`;
+}
+
+/** The logo of the sponsor called name, for the sponsors page; '' while it isn't in sponsors.json yet. */
+export function sponsorLogo(supporters, name) {
+  const s = supporters?.sponsors.find(x => x.name === name);
+  return s?.logo ? logo(s, { lazy: false }) : '';
 }
 
 /** A logo without a dark version gets a light backing in the dark theme. */
@@ -76,17 +88,17 @@ export function heroSponsors(t, supporters) {
   return `
       <div class="hero-sponsors" data-reveal>
         <span class="hero-sponsors-label">${escape(t.hero.sponsored)}</span>
-        <ul>${sponsors.map(s => `<li>${link(s.url, logo(s, { lazy: false }), lightOnly(s) ? 'hero-sponsor light-only' : 'hero-sponsor')}</li>`).join('')}</ul>
+        <ul>${sponsors.map(s => `<li>${link(urlOf(t, s), logo(s, { lazy: false }), lightOnly(s) ? 'hero-sponsor light-only' : 'hero-sponsor')}</li>`).join('')}</ul>
       </div>`;
 }
 
 /** The sponsors for the after-download dialog (main.js adds the line), or undefined while no sponsor is listed. */
-export function dialogSponsors(supporters) {
+export function dialogSponsors(t, supporters) {
   const { sponsors } = supporters;
   if (!sponsors.length) return undefined;
   return sponsors.map(s => ({
     name: s.name,
-    url: s.url,
+    url: urlOf(t, s),
     logo: s.logo ? `/media/sponsors/${s.logo.file}` : null,
     logoDark: s.logoDark ? `/media/sponsors/${s.logoDark.file}` : null,
     size: s.logo ? pngSize(s.logo.bytes) : null,
@@ -100,7 +112,7 @@ export function supportersSection(t, supporters) {
   return `<section class="section" id="sponsors">
     <header class="section-head" data-reveal><h2>${escape(t.supporters.title)}</h2><p>${escape(t.supporters.lead)}</p></header>
     <div class="supporters" data-reveal>
-      ${sponsors.length ? `<ul class="supporters-logos">${sponsors.map(s => `<li>${link(s.url, logo(s), lightOnly(s) ? 'supporter-logo light-only' : 'supporter-logo')}</li>`).join('')}</ul>` : ''}
+      ${sponsors.length ? `<ul class="supporters-logos">${sponsors.map(s => `<li>${link(urlOf(t, s), logo(s), lightOnly(s) ? 'supporter-logo light-only' : 'supporter-logo')}${s.gave === 'device' ? `<small>${escape(TEXTS[t.lang].device)}</small>` : ''}</li>`).join('')}</ul>` : ''}
       ${backers.length ? `<ul class="supporters-names">${backers.map(b => `<li>${link(b.url, escape(b.name))}</li>`).join('')}</ul>` : ''}
       <p class="supporters-join"><a href="${REPO}${t.supporters.readme}" rel="noopener">${escape(t.supporters.join)}</a></p>
     </div>

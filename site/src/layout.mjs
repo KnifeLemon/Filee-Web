@@ -241,7 +241,7 @@ export function renderDocument({ t, languages, assets, title, description, alter
     afterDownload: t.download.after,
     download: t.download,
     // The sponsors' logos for the after-download dialog; left out while no sponsor is listed.
-    sponsors: dialogSponsors(assets.supporters ?? NOBODY),
+    sponsors: dialogSponsors(t, assets.supporters ?? NOBODY),
   };
   return `<!doctype html>
 <html lang="${t.htmlLang}"${t.dir ? ` dir="${t.dir}"` : ''}>

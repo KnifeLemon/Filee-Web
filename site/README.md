@@ -29,6 +29,8 @@ site/
   src/sponsors.mjs          sponsors: the app's sponsors.json and logos, read from GitHub at build time, shown in a
                             home page section, under the hero's download button and in the after-download dialog;
                             nothing while nobody is listed (SPONSORS=<folder> reads a local copy)
+  src/sponsors-page.mjs     the sponsors page (/sponsors/): one entry per company, its referral link and offer;
+                            texts in sponsors-texts.mjs, every language
   src/styles.css            styles (light/dark, responsive, reduced motion)
   src/main.js               interactions: drag & drop demo, reveals, lazy video, the showcase's clips and scroll motion,
                             GitHub release info and installer link

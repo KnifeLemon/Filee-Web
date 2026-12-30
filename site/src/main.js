@@ -775,7 +775,7 @@ function setupDownloadGuide() {
       } else {
         content = el('b', { textContent: s.name });
       }
-      const item = s.url ? el('a', { href: s.url, target: '_blank', rel: 'sponsored noopener' }) : el('span');
+      const item = s.url ? el('a', s.url.startsWith('/') ? { href: s.url } : { href: s.url, target: '_blank', rel: 'sponsored noopener' }) : el('span');
       item.className = s.logo && !s.logoDark ? 'download-guide-sponsor light-only' : 'download-guide-sponsor';
       item.append(content);
       list.append(item);
